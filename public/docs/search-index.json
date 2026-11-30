@@ -228,6 +228,28 @@
     "status": "verified"
   },
   {
+    "id": "page:arquitetura-fluxos-negocio-pims",
+    "title": "Fluxos de Negócio por Tipo de Fluxo (PIMS e Processos)",
+    "category": "Arquitetura",
+    "kind": "page",
+    "route": "/docs/arquitetura-fluxos-negocio-pims",
+    "summary": "Mapa dos 11 fluxos de negócio documentados em docs/pims/ conectados às telas WEB/features/processos, flags de Funcionalidades por Estabelecimento e integrações externas.",
+    "tags": [
+      "pims",
+      "tipo-fluxo",
+      "processos",
+      "etanol",
+      "graos",
+      "transbordo",
+      "spot"
+    ],
+    "headings": [
+      "Mapa Consolidado de TipoFluxo (Referências docs/pims/ × Código Real)"
+    ],
+    "body": "Mapa Consolidado de TipoFluxo (Referências docs/pims/ × Código Real) Os PDFs e BPMNs em docs/pims/ servem como referência funcional de processo (alterações no sistema continuam regidas por docs/specifications/). A tabela abaixo conecta cada fluxo real às telas, flags de FuncionalidadesEstabelecimento e integrações: Fluxo (docs/pims/) Módulo WEB (features/) Flags de FuncionalidadesEstabelecimento Aplicáveis Integrações & Recursos Específicos Etanol / Etanol Próprio (Etanol Próprio.pdf) processos/etanol (11 subfeatures: analise etanol, calculo multi seta, calculo seta balanca, calculo inpm, certificado etanol, margem pesagem isotanques, regra codif) CriarProcessoOperacao, CriarAnaliseEtanolNoRegistroInicial, CalculoMultiSetaRegistroInicial, CalculoSetaBalancaRegistroFinal, CalculoLimitesIsotanque, CalcularVolumeFaturadoEtanolProprioTransbordo, AssociarTagAposCheckin SignalR /hubs/importacao regra codif, Escalation (CalculoMultiSetaReprovado, CalculoSetaBalancaReprovado) Transbordo Etanol (Transbordo Etanol.pdf) processos/transbordo (7 subfeatures) + processos/etanol (analise etanol vagao, calculo volume etanol vagao) + balanca/ordem pesagem ferroviaria TransbordoOrdemPesagem (sem fallback) , CriarAnaliseEtanolNoRegistroInicial, CalculoLimitesIsotanque, CalcularVolumeFaturadoEtanolProprioTransbordo, ChecklistVagao, SapFaturamentoFerroviarioProprio Tulha, Tolflux, Conecta Checklist Vagão, SAP Faturamento Ferroviário Transbordo Açúcar (Transbordo Açúcar.pdf) processos/acucar (lote acucar) + processos/transbordo (ordens recebimento, ordens recebimento vagao, rateio saldo, tolerancia pesagem) TransbordoOrdemPesagem (sem fallback) , CriarProcessoOperacao, ChecklistVagao, RumoIntegracao, SapFaturamentoFerroviarioProprio Outbox Rumo (DispararEventoOutbox), SAP Faturamento, parser NF e XML transbordo Milho (Recebimento / Expedição) & DDGS / WDG / Óleo processos/graos (associar indicadores, classificacao graos, ordens validacao) ClassificacaoGraosNoFluxo, CriarProcessoOperacao, ChecklistAgendamento, AssociarTagAposCheckin Cockpit Milho (sap cockpit milho), Cockpit Insumos (sap cockpit insumos), Conecta Checklist Bagaço (Bagaço.pdf) processos/bagaco (lote bagaco) CriarProcessoOperacao, AssociarTagAposCheckin Pesagem rodoviária e gestão de lotes Levedura (Levedura.pdf) processos/levedura (producao levedura) + balanca/ordem pesagem/associacao levedura + impressao bags paletes levedura CriarProcessoOperacao, AssociarTagAposCheckin (redireciona para /associacao levedura/:id) Impressão de etiquetas/tickets de bags e paletes Spot (Entrada / Saída) (Spot Entrada.pdf, Spot Saída.pdf) balanca/abrir ordem pesagem + balanca/ordem pesagem CriarProcessoOperacao, SpotPatioExternoPassagemSemPeso, AssociarTagAposCheckin Passagem sem peso em pátio externo (StatusRegistroPeso.Ignorado → TipoEvento.LiberadoPassagem)",
+    "status": "verified"
+  },
+  {
     "id": "page:frontend-arquitetura-angular",
     "title": "Arquitetura Frontend Angular",
     "category": "Frontend",
@@ -378,6 +400,29 @@
     "status": "verified"
   },
   {
+    "id": "page:frontend-catalogo-reuso-shared",
+    "title": "Catálogo de Reuso do WEB (Componentes, Pipes, Validators e Utils)",
+    "category": "Frontend",
+    "kind": "page",
+    "route": "/docs/frontend-catalogo-reuso-shared",
+    "summary": "Guia de reuso de todos os artefatos compartilhados em WEB/src/app/shared (40 componentes, 16 services, 9 pipes, 2 diretivas, 12 validators e utilitários) para evitar duplicação.",
+    "tags": [
+      "shared",
+      "componentes",
+      "pipes",
+      "validators",
+      "utils",
+      "reuso"
+    ],
+    "headings": [
+      "1. Componentes Compartilhados (WEB/src/app/shared/components/ — 40 componentes)",
+      "2. Pipes e Diretivas (shared/pipes/ e shared/directives/)",
+      "3. Validators e Utilitários (shared/utils/)"
+    ],
+    "body": "Antes de criar um novo componente, pipe, validador ou helper no ZELLA/WEB, consulte este catálogo para reutilizar o que já existe em WEB/src/app/shared/. 1. Componentes Compartilhados (WEB/src/app/shared/components/ — 40 componentes) Grupo Componentes Disponíveis Finalidade CRUD & Headers header listagem, header edicao, crud header, crud footer, custom toolbar, botao ativo, botao fullscreen, botao inforegistro, botao menu acoes Padronizam listagens, formulários e botões já integrados ao ClaimHelperService (recursoClaim, exibirNovo, habilitarConfirmar, habilitarDeletar). Formulários & Campos campo dinamico, campo obrigatorio, dropdown lazy, form conjunto, conjunto, material, smz entidade, smz quantidade, smz range date Campos reutilizáveis com lazy loading, seletores de entidade/material/quantidade e intervalos de data. Gráficos (6) grafico area, grafico barras horizontal, grafico barras ou linhas, grafico duplo, grafico pizza, grafico rosquinha Encapsulam gráficos padronizados para dashboards e relatórios. Modais & Operação modal cancelamento agendamento, modal contratos, modal esqueci minha senha, modal importacao, ocorrencia, card fluxo, detalhes doca, appointment invite Fluxos transversais reutilizados em múltiplas features. Feedback & Estados notification, badge, balao informacao, custom progress bar, message panel erro, message panel semdados, smz empty data, timer diferenca tempo Mensagens vazias, erros, badges, tooltips e contadores de tempo. 2. Pipes e Diretivas (shared/pipes/ e shared/directives/) Pipes (9): cep.pipe.ts, cnpj.pipe.ts, cpf.pipe.ts, date.pipe.ts, date24h.pipe.ts, placa.pipe.ts, safe.pipe.ts, tabela.pipe.ts (+ pipe.service.ts). Diretivas (2): date mask.directive.ts ([dateMask]) e timeline tooltip.directive.ts ([appTimelineTooltip]). (Não existem diretivas customizadas de autorização no WEB.) 3. Validators e Utilitários (shared/utils/) Validators de formulário (12): cnh.validator.ts, cnpj.validator.ts, cpf.validator.ts, documento.validator.ts, idade.validator.ts, senha.validator.ts, sequencia elemento.validator.ts, date.validator.utils.ts, limit date.valildator.ts, max dias.valildator.ts, min dias.valildator.ts, past or today.validator.ts. Utilitários principais (7): ApiErrorUtils (api error.utils.ts): normaliza Problem Details RFC 9457, extrai correlationId/traceId e mensagens de erro. FormUtils (form.utils.ts) e GenericValidator (generic.form.validator.ts): binding de erros de formulário e validação reativa. DocumentoAcessoUtils (documento acesso.utils.ts): usuarioPodeBaixarTipoDocumento(...) verificando permiteVisualizarDocumentos + documentoanexo.tipo.<id . FileValidation (file.validation.ts), ArrayUtils (array.utils.ts), imagem base64.ts e AppLocalStorage. Services compartilhados (16): BaseService, GenericService, SessionService, SessionLogoutService, StorageHelperService, ClaimHelperService, NotificationService, SignalrService, ThemeService, ExportacaoDadosService, DocumentOcrService, ZecaAccessTicketService, NotificacaoEscalationService, MobileExperienceService, AudioService e UtilsService.",
+    "status": "verified"
+  },
+  {
     "id": "page:backend-smartz-api",
     "title": "SmartZ.API e Pipeline HTTP",
     "category": "Backend",
@@ -475,6 +520,47 @@
     "status": "verified"
   },
   {
+    "id": "page:backend-regras-calculos-dominio",
+    "title": "Motor de Regras e Cálculos de Domínio (SmartZ.Domain)",
+    "category": "Backend",
+    "kind": "page",
+    "route": "/docs/backend-regras-calculos-dominio",
+    "summary": "Catálogo dos serviços de domínio e motores de cálculo em SmartZ.Domain/Services e Calculations (conversão de unidades, peso esperado, consumo de contrato, conformidade documental e faturamento ferroviário).",
+    "tags": [
+      "domain",
+      "calculos",
+      "unidade-medida",
+      "contratos",
+      "documentos"
+    ],
+    "headings": [
+      "Motores de Domínio Reutilizáveis (SmartZ.Domain/Services e Calculations)"
+    ],
+    "body": "Motores de Domínio Reutilizáveis (SmartZ.Domain/Services e Calculations) A camada SmartZ.Domain encapsula regras de negócio puras (sem dependência de ASP.NET Core ou SmartZ.Application), testadas diretamente em SmartZ.UnitTests/Domain/: Serviço / Classe Caminho Responsabilidade Principal ConversorUnidadeMedida (+ EquivalenciaContextualKg, PrecisaoUnidadeMedida, ResultadoConversaoUnidadeMedida) API/SmartZ.Domain/Services/UnidadesMedida/ Conversão de unidades de medida com equivalência contextual em quilogramas e precisão decimal(28,12) / NUMBER(28,12) (validada em UnidadeMedidaConversorTests e UnidadeMedidaPersistenceMappingTests). PoliticaAfericaoPesoEsperadoV1 API/SmartZ.Domain/Services/UnidadesMedida/ Política de cálculo e aferição do peso esperado em operações logísticas e de pesagem. ConsumoComercialContrato API/SmartZ.Domain/Services/Logistica/Contrato/ Regra de domínio para cálculo de consumo comercial e saldo disponível de contratos de transporte/fornecimento. AvaliadorExigenciasDocumentais API/SmartZ.Domain/Services/Documentos/ Avalia conformidade documental de agendamentos, veículos, motoristas e operações conforme RegraDocumento e anexos enviados. FaturamentoVagaoStatusCalculator API/SmartZ.Domain/Calculations/Processos/Transbordo/ Determina o estado consolidado de faturamento ferroviário a partir dos eventos e tentativas fiscais do vagão. ResolvedorFuncionalidadeEstabelecimento API/SmartZ.Domain/Services/Organizacao/ Resolve precedência de feature toggles (RecursoSistema → TipoOperacao → TipoFluxo). Suite Rumo (RumoPayloadFactory, RumoPayloadCodec, RumoIntegracaoHelper, RumoErroSeguro, RumoLogPayloadFormatter, RumoPayloadTipoIdentificador) API/SmartZ.Domain/Services/Integracao/Rumo/ Montagem determinística de payloads, codificação, formatação segura de logs e tratamento de erros da integração Rumo. MensageriaExtensions API/SmartZ.Domain/Services/Mensageria/ Extensões auxiliares para eventos e estados da mensageria.",
+    "status": "verified"
+  },
+  {
+    "id": "page:backend-classes-funcoes-compartilhadas",
+    "title": "Classes, Helpers e Utilitários Compartilhados da API",
+    "category": "Backend",
+    "kind": "page",
+    "route": "/docs/backend-classes-funcoes-compartilhadas",
+    "summary": "Catálogo de classes transversais reutilizáveis em SmartZ.Application/Common e SmartZ.Domain (autorização contextual, exceções, fila pós-commit, templates de e-mail, CNPJ alfanumérico e conversores).",
+    "tags": [
+      "helpers",
+      "common",
+      "reuso",
+      "application",
+      "domain"
+    ],
+    "headings": [
+      "1. Utilitários e Serviços Comuns em SmartZ.Application/Common/",
+      "2. Helpers e Extensões em SmartZ.Domain/"
+    ],
+    "body": "1. Utilitários e Serviços Comuns em SmartZ.Application/Common/ Classe / Interface Caminho Quando Reutilizar EscopoVisualizacaoUsuario Common/Authorization/EscopoVisualizacaoUsuario.cs Em qualquer Query/CommandHandler que precise restringir dados aos Estabelecimentos, Clientes, Fornecedores, Transportadores ou Materiais permitidos ao usuário (ObterEstabelecimentosAsync, ObterClientesAsync, etc.). ITransactionalCommand & ISerializableTransactionalCommand Common/Interfaces/ Interfaces marcadoras para acionar automaticamente transação raiz (ReadCommitted ou Serializable) e auditoria Transacao no TransactionBehavior. IPostCommitNotificationQueue (PostCommitNotificationQueue) Common/Services/PostCommitNotificationQueue.cs Para agendar notificações/eventos que só devem disparar após o commit efetivo da transação SQL raiz. EmailTemplateBuilder Common/EmailTemplates/EmailTemplateBuilder.cs Construção padronizada de e mails HTML do sistema (coberto por EmailTemplateBuilderTests). PasswordPolicyValidator Common/Services/PasswordPolicyValidator.cs Validação centralizada de complexidade e expiração de senha. PagedListConverter Common/Mappings/PagedListConverter.cs Conversor AutoMapper para projeções paginadas (PagedList<T ). ResultadoImportacao Common/Results/ResultadoImportacao.cs Contrato padronizado de retorno de importações de planilhas. Exceções de Aplicação (RegraNegocioException, RecursoNaoEncontradoException, ConflitoDeDominioException) Common/Exceptions/ Mapeadas automaticamente pelo ApiExceptionHandler para HTTP 400, 404 e 409 em RFC 9457 Problem Details. 2. Helpers e Extensões em SmartZ.Domain/ Classe Caminho Responsabilidade CnpjAlfanumerico SmartZ.Domain/Extensions/CnpjAlfanumerico.cs Validação e cálculo de dígito verificador compatível com o padrão de CNPJ alfanumérico (coberto por CnpjAlfanumericoTests). TextoExtensions SmartZ.Domain/Extensions/TextoExtensions.cs Manipulação, normalização e sanitização auxiliar de strings. DropdownEnumUtility SmartZ.Domain/Utilities/DropdownEnumUtility.cs Conversão de enums de domínio em listas chave/descrição para dropdowns. EvaluatorCS SmartZ.Domain/Helpers/EvaluatorCS.cs Avaliação dinâmica de expressões C via Roslyn (Microsoft.CodeAnalysis.CSharp.Scripting). RegistroLogSanitizer SmartZ.Domain/Models/Seguranca/Log/RegistroLogSanitizer.cs Sanitização obrigatória de JSON e texto livre antes de gravar ou expor logs (SanitizarJson, SanitizarTexto).",
+    "status": "verified"
+  },
+  {
     "id": "page:integracoes-workers",
     "title": "Integrações Externas, Mensageria e Workers",
     "category": "Integrações",
@@ -500,6 +586,51 @@
       "Fluxo de Mensageria Outbox e Disparo"
     ],
     "body": "Princípio de Fronteira (docs/architecture/integrations.md) As integrações seguem o fluxo Endpoint SmartZ.Mediator Handler Client / Repository. Clientes ( Client) encapsulam transporte, autenticação técnica, serialização e mapeamento de protocolo, sem acessar DbContext ou regras de domínio. Todas as chamadas HTTP registradas via HttpClientFactory propagam X Correlation ID por meio de CorrelationIdPropagationHandler. Catálogo de Integrações Ativas (Registradas em DI) Integração Clientes / Serviços Tecnologia & Resiliência APIs Externas Configuráveis (Integracao: ) ExternalHttpServiceFactory (BemBrasil, saomartinho) HttpClient + BearerLoginAuthHandler + Polly StandardResilienceHandler (15s tentativa / 45s total, 3 retries exponenciais — sem retry para saomartinho, circuit breaker 50%/10 req/60s) SAP & Node RED OrdemPesagemIntegracaoSapClient, NodeRedFaturamentoSapClient, SaomartinhoCadastroFrotaClient HTTP + tabelas Outbox de faturamento SAP rodoviário e ferroviário Logística, Ferrovia & Automação RumoIntegracaoClient, TolfluxClient, TulhaClient, MonitorAutomacaoClient (timeout 5s), ZioRepository, TicketPrinterClient HTTP / Outbox DispararEventoOutbox (Rumo) Checklists Conecta ExternalConectaChecklistClient + ClientCredentialsTokenClient OAuth2 Client Credentials (ExtApi:BaseUrl, timeout 2m), gate na Central de Integrações Fiscal (SEFAZ) & Validação SefazNfeClient, SefazCteClient, DataValidClient Zeus.Net.NFe.NFCe / Zeus.Net.CTe e HTTP ZECA AI & OCR Documental ZecaChatClient (3m), ZecaAccessTicketClient (15s, HMAC SHA256), ZecaProxy (5m), DocumentOcrClient Tickets efêmeros ≤5 min (ADR 2026 10), iframe postMessage bridge e gateway OCR (DocumentOcr:Enabled) Mensageria (E mail & WhatsApp) SmtpMessageTransport, BlipWhatsAppMessageTransport, EmailDeliveryClient, WhatsAppSender, MessageDispatcher SMTP + HTTP Blip + Outbox/Inbox OutboxMensagem Active Directory AutenticadorDominio System.DirectoryServices.AccountManagement Componente inativo (não registrado em DI): API/SmartZ.Data/External/Messaging/SMSSender.cs é um stub que lança NotImplementedException. Workers e Processamentos Assíncronos 15 BackgroundServices Ativos (BackgroundServicesExtensions.cs) Domínio Workers Registrados Mensageria (4) OutboxMensageriaWorker, DisparoMensageriaWorker, MensageriaBacklogMetricsWorker, RetencaoMensageriaWorker Integrações SAP / Rumo / São Martinho (5) EnvioRumoOutboxWorker, ProcessarOutboxFaturamentoSapWorker, ProcessarOutboxFaturamentoFerroviarioSapWorker, ReconciliacaoFaturamentoSapFerroviarioWorker, ProcessarCadastroFrotaSaomartinhoWorker Checklists (3) ValidacaoChecklistWorker, ReconciliacaoChecklistVagaoWorker, ReenvioChecklistVagaoWorker Logística / Escalation / Segurança (3) AgendamentoNoShowWorker, NotificacaoEscalationEmailWorker, AvisoExpiracaoSenhaWorker (intervalo 6h) Workers Condicionais (Hangfire — ImportacoesHangfireConfig.cs) Ativados somente quando Importacoes:Hangfire:Habilitado == true e TipoBanco == \"sqlserver\" (desabilitado por padrão em appsettings): HangfireServer (schema HangFireImportacoes, fila \"importacoes\", WorkerCount = 1, dashboard em /hangfire importacoes) ImportacoesReconciliador UsuariosImportacaoArquivoRetencao Workers Inativos no Repositório (Zero AddHostedService) ActiveUsersCollector.cs, BusinessMetricsCollector.cs e ServerMetricsCollector.cs em API/SmartZ.API/Observability/Collectors/ herdam BackgroundService, mas não estão registrados no container de DI. Fluxo de Mensageria Outbox e Disparo",
+    "status": "verified"
+  },
+  {
+    "id": "page:integracoes-ia-zeca-ocr-autoatendimento",
+    "title": "IA (ZECA), OCR Documental e Autoatendimento (Blip)",
+    "category": "Integrações",
+    "kind": "page",
+    "route": "/docs/integracoes-ia-zeca-ocr-autoatendimento",
+    "summary": "Arquitetura de integração com ZECA AI (tickets HMAC-SHA256 e iframe bridge postMessage), enriquecimento documental via OCR (ZELLA-AI) e autoatendimento de motoristas via Blip.",
+    "tags": [
+      "zeca",
+      "ia",
+      "ocr",
+      "autoatendimento",
+      "blip",
+      "iframe"
+    ],
+    "headings": [
+      "1. Assistente ZECA AI (ADR-2026-10 — Tickets HMAC + Iframe Bridge)",
+      "2. Enriquecimento Documental via OCR (DocumentOcrClient)",
+      "3. Autoatendimento de Motoristas (WhatsApp / Blip)"
+    ],
+    "body": "1. Assistente ZECA AI (ADR 2026 10 — Tickets HMAC + Iframe Bridge) O proxy antigo /api/v1/Chat/ask e /ask stream foi removido (adr 2026 10 remove zeca chat proxy.md). A arquitetura vigente funciona em 3 etapas: 1. Habilitação por perfil: AppLayoutComponent exibe o botão do ZECA somente quando perfilAcesso.permiteUtilizarIA === true; na API, os endpoints de IA usam .AddEndpointFilter<PerfilIaEndpointFilter (). 2. Bootstrap de Ticket Efêmero (ZecaAccessTicketClient, timeout 15s): o WEB chama /api/v1/ZecaAccessTicket com o cookie HttpOnly smartz.token. A API autentica o usuário e solicita via backchannel HMAC SHA256 (Zeca:ContextSecret) um ticket efêmero em memória ( ≤ 5 minutos , escopo chat ou ocr). 3. Iframe + Bridge postMessage (yms chat host.component.ts): o chat do ZECA roda em iframe isolado com protocolo smartz.chat v1 validado por origem; o cookie JWT do SmartZ nunca é exposto ao iframe. O pipeline pipeline stg web.yml valida o endpoint $API URL/zeca/chat/ e o header CSP antes de publicar o WEB em QAS. 2. Enriquecimento Documental via OCR (DocumentOcrClient) Fluxo: o navegador envia o documento para a API; uma Query via SmartZ.Mediator obtém o schema autorizado e chama DocumentOcrClient contra o gateway ZELLA AI/Ollama (o browser nunca acessa o servidor de inferência diretamente). Controles: ativado por DocumentOcr:Enabled (e classificador semântico experimental via DOCUMENT OCR SEMANTIC ENABLED, com capacidade de abstenção). Sem migration de banco. Pendência registrada: homologação em ambiente real pendente (documentos ocr.md). 3. Autoatendimento de Motoristas (WhatsApp / Blip) Entrada externa: o bot Blip aciona IntegracaoBlipAutoatendimentoEndpoints (protegido por rate limiter AutoatendimentoIntegracaoBlip 30/min e header X SmartZ Integration Key) para gerar o link público do motorista (AUTOATENDIMENTO URL PUBLICA). Tela pública: WEB/src/app/shared/chat/autoatendimento/agendamento/autoagendamento.component.ts na rota /autoatendimento/agendamento (o app.config.ts pula a chamada /api/v1/Autenticacao/me nessa rota). Segurança dedicada: o resgate (/resgatar, AllowAnonymous, rate limit 10/min) emite sessão de autoatendimento validada pelo esquema SmartZ.Autoatendimento (AutoatendimentoAuthenticationHandler via X Autoatendimento Session, Bearer ou cookie smartz.action) e pela policy AutoatendimentoAgendamento (smartz.action.scope = appointment:create:self).",
+    "status": "verified"
+  },
+  {
+    "id": "page:integracoes-importacoes-planilhas",
+    "title": "Catálogo de Importações de Planilhas Excel (docs/imports)",
+    "category": "Integrações",
+    "kind": "page",
+    "route": "/docs/integracoes-importacoes-planilhas",
+    "summary": "Distinção entre as 8 importações assíncronas via Hangfire/Central de Importações, importações com SignalR dedicado (Regra CODIF) e as demais planilhas modelo em docs/imports/.",
+    "tags": [
+      "importacoes",
+      "excel",
+      "hangfire",
+      "signalr",
+      "planilhas"
+    ],
+    "headings": [
+      "1. As 8 Importações Assíncronas (Central de Importações + Hangfire)",
+      "2. Importação com Hub SignalR Próprio",
+      "3. Demais Planilhas Modelo Versionadas (docs/imports/ — 20 modelos)"
+    ],
+    "body": "1. As 8 Importações Assíncronas (Central de Importações + Hangfire) Suportam arquivos .xlsx/.xls até 10 MB , persistem acompanhamento em Importacao, ImportacaoArquivo, ImportacaoLote e ImportacaoErro ( exclusivo SQL Server ), notificam progresso em /hubs/central importacoes (ImportacaoAtualizada) com fallback de polling a cada 30s e possuem retomada automática por lease: Entidade Endpoint de Upload (POST multipart arquivo) Planilha Modelo (docs/imports/) Clientes /api/v1/Cliente/importar [Importação] Clientes.xlsx Transportadores /api/v1/Transportador/importar (Importação) Transportadores Atualizado (2).xlsx Motoristas /api/v1/Motorista/importar [Importação] Motoristas Atualizado (2).xlsx Fornecedores /api/v1/Fornecedor/importar (Importação) Fornecedor Atualizado.xlsx Materiais /api/v1/Material/importar (Importação) Planilhas Materiais.xlsx Equipamentos /api/v1/Equipamento/importar assincrono [Importação] Equipamento1.xlsx Usuários (arquivo criptografado) /api/v1/Usuario/importar assincrono [Importação] Usuários.xlsx Categorias de Equipamento /api/v1/CategoriaEquipamento/importar assincrono [Importação] Categoria EquipamentoATT.xlsx 2. Importação com Hub SignalR Próprio Regra CODIF ([Importação] Regra CODIF.xlsx): utiliza hub dedicado /hubs/importacao regra codif (ImportacaoRegraCodifHub, único hub que aceita ?access token= na query string). (Nota: ImportacaoOrdensRecebimentoVagaoHub.cs e ImportacaoProducaoLeveduraHub.cs existem no disco, mas não possuem MapHub em Program.cs.) 3. Demais Planilhas Modelo Versionadas (docs/imports/ — 20 modelos) Utilizadas em importações síncronas/pontuais por módulo (GenericService.importarDados → POST /api/v1/{recurso}/Importar ou endpoints dedicados): Organização: Empresas, Estabelecimentos, Grupos Cliente, Grupos Empresa, Grupos Fornecedor, Grupos Transportador. Frota: Fabricantes, Modelo Carroceria, Modelos Fabricantes, Tipo Equipamento, Vagões, Veículos. Logística & Contratos: Agendamentos, Categoria Contrato, Unidade de Medida. Processos: Fator de Redução, Temperatura de Medição, Produção de Levedura.",
     "status": "verified"
   },
   {
@@ -641,6 +772,27 @@
       "3. Comparativo de CI e Validações: ZELLA vs. ZELLA-DOCS"
     ],
     "body": "1. Mapa Completo das Seções de appsettings .json (API/SmartZ.API/) Os arquivos appsettings.json, appsettings.Development.json, appsettings.Staging.json e appsettings.Production.json controlam o comportamento da SmartZ.API por ambiente. Nos pipelines IIS (pipeline prd api.yml e pipeline stg api.yml), o arquivo do ambiente substitui appsettings.json e recebe injeção de variáveis/segredos de deploy. Grupo Seções (appsettings .json) O que Configuram (Sem Expor Valores Sensíveis) Banco & Persistência TipoBanco, DefaultSchema, ConnectionStrings Seleciona provider (sqlserver padrão ou oracle), schema padrão (SMARTZ) e connection strings (DefaultConnection / OracleConnection) Autenticação & Criptografia AuthenticationSettings, Entra, SenhaExpiracao, CriptografiaDocumento, Criptografia, TDES, HashIntegracao Chave simétrica HS256/issuer/audience JWT, Entra ID condicional, política de aviso de expiração de senha (worker 6h), certificado/chaves de documentos (validado no startup) e chaves TDES/Hash CORS & Rede AllowedHosts, Cors, SignalRCorsUrl Origens permitidas (Cors:AllowedOrigins, fallback http://localhost:4200 em Dev com AllowCredentials) Observabilidade & Logs Logging, Serilog, SerilogSinkOptions, SerilogColumnOptions, LogsSmartz, Aspire Níveis de log, sinks Console e MSSqlServer (SMARTZ.Logs com coluna CorrelationId), configurações de logs internos e Aspire Importações & Hangfire Importacoes Ativação condicional do Hangfire (Importacoes:Hangfire:Habilitado=false por padrão), armazenamento de arquivos e validação no startup (ImportacoesHangfireOptions) IA, OCR & Autoatendimento Zeca, DocumentOcr, Autoatendimento, Blip URL base e segredo HMAC (Zeca:ContextSecret) para tickets ZECA, toggle DocumentOcr:Enabled, URL pública de autoatendimento e chave de integração Blip Integrações Externas Integracao, ExtApi, IntegraSAP, UrlControladorBalanca, Checklist, DataValid, ZIO, SMTP, EmailSettings Registro dinâmico de HttpClient com Polly (Integracao:BemBrasil, Integracao:saomartinho), OAuth2 Conecta (ExtApi), SAP, balanças, DataValid, ZIO e transporte SMTP 2. Validações Executadas no Startup da API CriptografiaDocumentoOptions (DependencyInjectionConfig.cs): validada na inicialização para garantir integridade da configuração de criptografia de documentos antes de atender requisições. ImportacoesHangfireOptions (ImportacoesHangfireConfig.cs): valida configurações do schema HangFireImportacoes, fila e parâmetros de worker quando habilitado em SQL Server. HealthChecksConfig.cs: disponibiliza sondas de runtime em /health, /alive, /api/v1/HealthCheck, /liveness e /readiness (incluindo MensageriaReadinessHealthCheck para ciclos Outbox/Disparo). 3. Comparativo de CI e Validações: ZELLA vs. ZELLA DOCS Validação ZELLA (.github/workflows/) ZELLA DOCS (.github/workflows/ci.yml) Deploy Contínuo (CD) Ativo em Windows IIS (CI ZELLA GERAL) para PRD e QAS com backup .zip e rollback automático na API Sem deploy automático (uso local/interno) Testes em Pull Request Apenas validate zeca integration.yml (filtro ZecaProxyTests\\ ZecaAccessTicket + ng build stg/prod) Completo: lint, architecture:check, docs:check:local, test (Vitest + node:test) e build Testes Locais Recomendados API/Scripts/Test SmartZ.ps1 Project Unit\\ Architecture\\ Integration\\ Migration + WEB: lint, test, architecture:types, i18n:validate, sdd:validate npm run lint && npm run architecture:check && npm run docs:check && npm test && npm run build",
+    "status": "verified"
+  },
+  {
+    "id": "page:devops-criptografia-runbooks",
+    "title": "Criptografia de Documentos e Runbooks Operacionais",
+    "category": "DevOps",
+    "kind": "page",
+    "route": "/docs/devops-criptografia-runbooks",
+    "summary": "Provisionamento de chaves de criptografia de documentos no IIS (API/deploy/criptografia/) e consolidação dos runbooks operacionais em docs/operations/.",
+    "tags": [
+      "criptografia",
+      "runbooks",
+      "iis",
+      "hangfire",
+      "operacoes"
+    ],
+    "headings": [
+      "1. Criptografia de Documentos no Windows / IIS (API/deploy/criptografia/)",
+      "2. Runbooks Operacionais (docs/operations/)"
+    ],
+    "body": "1. Criptografia de Documentos no Windows / IIS (API/deploy/criptografia/) Arquivos anexos e planilhas protegidas (como importação de usuários) utilizam criptografia configurada por CriptografiaDocumentoOptions (validada no startup em DependencyInjectionConfig.cs). Artefatos versionados: Gerenciar CriptografiaDocumentos.ps1, DocumentKeyManagement.psm1, DocumentKeyConsole.psm1, DocumentKeyProvisioningWindows.cs e README.md. Execução no CD: os workflows pipeline prd api.yml e pipeline stg api.yml executam automaticamente Gerenciar CriptografiaDocumentos.ps1 no runner CI ZELLA GERAL usando o segredo SMARTZ DOCUMENTOS PFX SENHA antes de reiniciar o AppPool IIS. 2. Runbooks Operacionais (docs/operations/) Runbook Finalidade Pontos Críticos Registrados deploy importacoes iis sql.md Ativação de importações assíncronas via Hangfire no IIS + SQL Server Importacoes:Hangfire:Habilitado permanece false por padrão; reciclagem de AppPool IIS pode interromper workers (mitigado por lease/heartbeat e ImportacoesReconciliador); exige aplicação prévia das migrations C1/C2 no banco alvo. dashboard transaction reconciliation.md Reconciliação somente leitura de transações de Dashboard no SQL Server Procedimento auditável sem mutação de dados para verificar paridade transacional de dashboards. document ocr.md Operação do gateway de enriquecimento documental via ZELLA AI (DocumentOcr) Controlado por DocumentOcr:Enabled; requer conectividade backchannel da API ao serviço ZELLA AI. pending rollout.md Checklist de pendências manuais/ambiente abertas (registro de 15/10/2026) (1) Confirmar aplicação das migrations de impressão de ticket em SQL Server e Oracle; (2) Validar impressão de bags/paletes e impressora física em ambiente real; (3) Reavaliar avisos antigos de compilação Angular (NG8113, budget e preloading.css).",
     "status": "verified"
   },
   {

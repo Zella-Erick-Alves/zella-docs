@@ -77,13 +77,13 @@
     "observabilidade-monitoramento"
   ],
   "prev": {
-    "id": "backend-cqrs-conceito-e-pratica",
-    "title": "CQRS na Teoria e na Prática da ZELLA",
-    "route": "/docs/backend-cqrs-conceito-e-pratica"
+    "id": "backend-classes-funcoes-compartilhadas",
+    "title": "Classes, Helpers e Utilitários Compartilhados da API",
+    "route": "/docs/backend-classes-funcoes-compartilhadas"
   },
   "next": {
-    "id": "observabilidade-monitoramento",
-    "title": "Observabilidade, Logging e Health Checks",
-    "route": "/docs/observabilidade-monitoramento"
+    "id": "integracoes-ia-zeca-ocr-autoatendimento",
+    "title": "IA (ZECA), OCR Documental e Autoatendimento (Blip)",
+    "route": "/docs/integracoes-ia-zeca-ocr-autoatendimento"
   }
 }

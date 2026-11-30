@@ -6,9 +6,9 @@
     "sourceCommit": "8bb9533a6dc21a3b8a33b162a485bfe6b9b999e2",
     "analysisDate": "2026-11-30",
     "portalVersion": "1.0.0",
-    "generatedAt": "2026-11-30T18:55:49.873Z",
-    "pageCount": 33,
-    "diagramCount": 16,
+    "generatedAt": "2026-11-30T19:03:27.778Z",
+    "pageCount": 40,
+    "diagramCount": 17,
     "moduleCount": 10,
     "adrCount": 16,
     "endpointModuleCount": 15
@@ -188,6 +188,26 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/arquitetura-classes-base-toasts-endpoints"
+        },
+        {
+          "id": "arquitetura-fluxos-negocio-pims",
+          "title": "Fluxos de Negócio por Tipo de Fluxo (PIMS e Processos)",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 8,
+          "summary": "Mapa dos 11 fluxos de negócio documentados em docs/pims/ conectados às telas WEB/features/processos, flags de Funcionalidades por Estabelecimento e integrações externas.",
+          "tags": [
+            "pims",
+            "tipo-fluxo",
+            "processos",
+            "etanol",
+            "graos",
+            "transbordo",
+            "spot"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-fluxos-negocio-pims"
         }
       ]
     },
@@ -306,6 +326,25 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/frontend-i18n-acessibilidade"
+        },
+        {
+          "id": "frontend-catalogo-reuso-shared",
+          "title": "Catálogo de Reuso do WEB (Componentes, Pipes, Validators e Utils)",
+          "section": "frontend",
+          "sectionLabel": "Frontend",
+          "order": 7,
+          "summary": "Guia de reuso de todos os artefatos compartilhados em WEB/src/app/shared (40 componentes, 16 services, 9 pipes, 2 diretivas, 12 validators e utilitários) para evitar duplicação.",
+          "tags": [
+            "shared",
+            "componentes",
+            "pipes",
+            "validators",
+            "utils",
+            "reuso"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/frontend-catalogo-reuso-shared"
         }
       ]
     },
@@ -389,6 +428,42 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/backend-cqrs-conceito-e-pratica"
+        },
+        {
+          "id": "backend-regras-calculos-dominio",
+          "title": "Motor de Regras e Cálculos de Domínio (SmartZ.Domain)",
+          "section": "backend",
+          "sectionLabel": "Backend",
+          "order": 5,
+          "summary": "Catálogo dos serviços de domínio e motores de cálculo em SmartZ.Domain/Services e Calculations (conversão de unidades, peso esperado, consumo de contrato, conformidade documental e faturamento ferroviário).",
+          "tags": [
+            "domain",
+            "calculos",
+            "unidade-medida",
+            "contratos",
+            "documentos"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/backend-regras-calculos-dominio"
+        },
+        {
+          "id": "backend-classes-funcoes-compartilhadas",
+          "title": "Classes, Helpers e Utilitários Compartilhados da API",
+          "section": "backend",
+          "sectionLabel": "Backend",
+          "order": 6,
+          "summary": "Catálogo de classes transversais reutilizáveis em SmartZ.Application/Common e SmartZ.Domain (autorização contextual, exceções, fila pós-commit, templates de e-mail, CNPJ alfanumérico e conversores).",
+          "tags": [
+            "helpers",
+            "common",
+            "reuso",
+            "application",
+            "domain"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/backend-classes-funcoes-compartilhadas"
         }
       ]
     },
@@ -417,6 +492,43 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/integracoes-workers"
+        },
+        {
+          "id": "integracoes-ia-zeca-ocr-autoatendimento",
+          "title": "IA (ZECA), OCR Documental e Autoatendimento (Blip)",
+          "section": "integracoes",
+          "sectionLabel": "Integrações",
+          "order": 2,
+          "summary": "Arquitetura de integração com ZECA AI (tickets HMAC-SHA256 e iframe bridge postMessage), enriquecimento documental via OCR (ZELLA-AI) e autoatendimento de motoristas via Blip.",
+          "tags": [
+            "zeca",
+            "ia",
+            "ocr",
+            "autoatendimento",
+            "blip",
+            "iframe"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/integracoes-ia-zeca-ocr-autoatendimento"
+        },
+        {
+          "id": "integracoes-importacoes-planilhas",
+          "title": "Catálogo de Importações de Planilhas Excel (docs/imports)",
+          "section": "integracoes",
+          "sectionLabel": "Integrações",
+          "order": 3,
+          "summary": "Distinção entre as 8 importações assíncronas via Hangfire/Central de Importações, importações com SignalR dedicado (Regra CODIF) e as demais planilhas modelo em docs/imports/.",
+          "tags": [
+            "importacoes",
+            "excel",
+            "hangfire",
+            "signalr",
+            "planilhas"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/integracoes-importacoes-planilhas"
         }
       ]
     },
@@ -551,6 +663,24 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/devops-appsettings-ci-validacoes"
+        },
+        {
+          "id": "devops-criptografia-runbooks",
+          "title": "Criptografia de Documentos e Runbooks Operacionais",
+          "section": "devops",
+          "sectionLabel": "DevOps",
+          "order": 3,
+          "summary": "Provisionamento de chaves de criptografia de documentos no IIS (API/deploy/criptografia/) e consolidação dos runbooks operacionais em docs/operations/.",
+          "tags": [
+            "criptografia",
+            "runbooks",
+            "iis",
+            "hangfire",
+            "operacoes"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/devops-criptografia-runbooks"
         }
       ]
     },
@@ -862,6 +992,26 @@
       "route": "/docs/arquitetura-classes-base-toasts-endpoints"
     },
     {
+      "id": "arquitetura-fluxos-negocio-pims",
+      "title": "Fluxos de Negócio por Tipo de Fluxo (PIMS e Processos)",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 8,
+      "summary": "Mapa dos 11 fluxos de negócio documentados em docs/pims/ conectados às telas WEB/features/processos, flags de Funcionalidades por Estabelecimento e integrações externas.",
+      "tags": [
+        "pims",
+        "tipo-fluxo",
+        "processos",
+        "etanol",
+        "graos",
+        "transbordo",
+        "spot"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-fluxos-negocio-pims"
+    },
+    {
       "id": "frontend-arquitetura-angular",
       "title": "Arquitetura Frontend Angular",
       "section": "frontend",
@@ -972,6 +1122,25 @@
       "route": "/docs/frontend-i18n-acessibilidade"
     },
     {
+      "id": "frontend-catalogo-reuso-shared",
+      "title": "Catálogo de Reuso do WEB (Componentes, Pipes, Validators e Utils)",
+      "section": "frontend",
+      "sectionLabel": "Frontend",
+      "order": 7,
+      "summary": "Guia de reuso de todos os artefatos compartilhados em WEB/src/app/shared (40 componentes, 16 services, 9 pipes, 2 diretivas, 12 validators e utilitários) para evitar duplicação.",
+      "tags": [
+        "shared",
+        "componentes",
+        "pipes",
+        "validators",
+        "utils",
+        "reuso"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/frontend-catalogo-reuso-shared"
+    },
+    {
       "id": "backend-smartz-api",
       "title": "SmartZ.API e Pipeline HTTP",
       "section": "backend",
@@ -1047,6 +1216,42 @@
       "route": "/docs/backend-cqrs-conceito-e-pratica"
     },
     {
+      "id": "backend-regras-calculos-dominio",
+      "title": "Motor de Regras e Cálculos de Domínio (SmartZ.Domain)",
+      "section": "backend",
+      "sectionLabel": "Backend",
+      "order": 5,
+      "summary": "Catálogo dos serviços de domínio e motores de cálculo em SmartZ.Domain/Services e Calculations (conversão de unidades, peso esperado, consumo de contrato, conformidade documental e faturamento ferroviário).",
+      "tags": [
+        "domain",
+        "calculos",
+        "unidade-medida",
+        "contratos",
+        "documentos"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/backend-regras-calculos-dominio"
+    },
+    {
+      "id": "backend-classes-funcoes-compartilhadas",
+      "title": "Classes, Helpers e Utilitários Compartilhados da API",
+      "section": "backend",
+      "sectionLabel": "Backend",
+      "order": 6,
+      "summary": "Catálogo de classes transversais reutilizáveis em SmartZ.Application/Common e SmartZ.Domain (autorização contextual, exceções, fila pós-commit, templates de e-mail, CNPJ alfanumérico e conversores).",
+      "tags": [
+        "helpers",
+        "common",
+        "reuso",
+        "application",
+        "domain"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/backend-classes-funcoes-compartilhadas"
+    },
+    {
       "id": "integracoes-workers",
       "title": "Integrações Externas, Mensageria e Workers",
       "section": "integracoes",
@@ -1065,6 +1270,43 @@
       "status": "verified",
       "audience": "internal",
       "route": "/docs/integracoes-workers"
+    },
+    {
+      "id": "integracoes-ia-zeca-ocr-autoatendimento",
+      "title": "IA (ZECA), OCR Documental e Autoatendimento (Blip)",
+      "section": "integracoes",
+      "sectionLabel": "Integrações",
+      "order": 2,
+      "summary": "Arquitetura de integração com ZECA AI (tickets HMAC-SHA256 e iframe bridge postMessage), enriquecimento documental via OCR (ZELLA-AI) e autoatendimento de motoristas via Blip.",
+      "tags": [
+        "zeca",
+        "ia",
+        "ocr",
+        "autoatendimento",
+        "blip",
+        "iframe"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/integracoes-ia-zeca-ocr-autoatendimento"
+    },
+    {
+      "id": "integracoes-importacoes-planilhas",
+      "title": "Catálogo de Importações de Planilhas Excel (docs/imports)",
+      "section": "integracoes",
+      "sectionLabel": "Integrações",
+      "order": 3,
+      "summary": "Distinção entre as 8 importações assíncronas via Hangfire/Central de Importações, importações com SignalR dedicado (Regra CODIF) e as demais planilhas modelo em docs/imports/.",
+      "tags": [
+        "importacoes",
+        "excel",
+        "hangfire",
+        "signalr",
+        "planilhas"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/integracoes-importacoes-planilhas"
     },
     {
       "id": "observabilidade-monitoramento",
@@ -1175,6 +1417,24 @@
       "status": "verified",
       "audience": "internal",
       "route": "/docs/devops-appsettings-ci-validacoes"
+    },
+    {
+      "id": "devops-criptografia-runbooks",
+      "title": "Criptografia de Documentos e Runbooks Operacionais",
+      "section": "devops",
+      "sectionLabel": "DevOps",
+      "order": 3,
+      "summary": "Provisionamento de chaves de criptografia de documentos no IIS (API/deploy/criptografia/) e consolidação dos runbooks operacionais em docs/operations/.",
+      "tags": [
+        "criptografia",
+        "runbooks",
+        "iis",
+        "hangfire",
+        "operacoes"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/devops-criptografia-runbooks"
     },
     {
       "id": "qualidade-estrategia-testes",

@@ -62,9 +62,9 @@
     "engenharia-governanca-sdd-agents"
   ],
   "prev": {
-    "id": "devops-appsettings-ci-validacoes",
-    "title": "Guia de appsettings, CI/CD e Validações",
-    "route": "/docs/devops-appsettings-ci-validacoes"
+    "id": "devops-criptografia-runbooks",
+    "title": "Criptografia de Documentos e Runbooks Operacionais",
+    "route": "/docs/devops-criptografia-runbooks"
   },
   "next": {
     "id": "qualidade-testes-api",

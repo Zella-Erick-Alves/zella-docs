@@ -61,8 +61,8 @@
     "route": "/docs/devops-cicd-infraestrutura"
   },
   "next": {
-    "id": "qualidade-estrategia-testes",
-    "title": "Estratégia de Testes e Qualidade",
-    "route": "/docs/qualidade-estrategia-testes"
+    "id": "devops-criptografia-runbooks",
+    "title": "Criptografia de Documentos e Runbooks Operacionais",
+    "route": "/docs/devops-criptografia-runbooks"
   }
 }

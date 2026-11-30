@@ -90,8 +90,8 @@
     "route": "/docs/arquitetura-funcionalidades-estabelecimento"
   },
   "next": {
-    "id": "frontend-arquitetura-angular",
-    "title": "Arquitetura Frontend Angular",
-    "route": "/docs/frontend-arquitetura-angular"
+    "id": "arquitetura-fluxos-negocio-pims",
+    "title": "Fluxos de Negócio por Tipo de Fluxo (PIMS e Processos)",
+    "route": "/docs/arquitetura-fluxos-negocio-pims"
   }
 }

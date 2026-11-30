@@ -80,8 +80,8 @@
     "route": "/docs/backend-domain-data"
   },
   "next": {
-    "id": "integracoes-workers",
-    "title": "Integrações Externas, Mensageria e Workers",
-    "route": "/docs/integracoes-workers"
+    "id": "backend-regras-calculos-dominio",
+    "title": "Motor de Regras e Cálculos de Domínio (SmartZ.Domain)",
+    "route": "/docs/backend-regras-calculos-dominio"
   }
 }

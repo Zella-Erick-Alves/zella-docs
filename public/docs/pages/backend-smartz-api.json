@@ -66,9 +66,9 @@
     "seguranca-autenticacao-autorizacao"
   ],
   "prev": {
-    "id": "frontend-i18n-acessibilidade",
-    "title": "Traduções (i18n) e Acessibilidade (a11y)",
-    "route": "/docs/frontend-i18n-acessibilidade"
+    "id": "frontend-catalogo-reuso-shared",
+    "title": "Catálogo de Reuso do WEB (Componentes, Pipes, Validators e Utils)",
+    "route": "/docs/frontend-catalogo-reuso-shared"
   },
   "next": {
     "id": "backend-application-cqrs",

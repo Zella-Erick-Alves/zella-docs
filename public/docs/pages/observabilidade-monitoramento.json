@@ -63,9 +63,9 @@
     "seguranca-autenticacao-autorizacao"
   ],
   "prev": {
-    "id": "integracoes-workers",
-    "title": "Integrações Externas, Mensageria e Workers",
-    "route": "/docs/integracoes-workers"
+    "id": "integracoes-importacoes-planilhas",
+    "title": "Catálogo de Importações de Planilhas Excel (docs/imports)",
+    "route": "/docs/integracoes-importacoes-planilhas"
   },
   "next": {
     "id": "observabilidade-tipos-de-logs",

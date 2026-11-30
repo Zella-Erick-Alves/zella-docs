@@ -79,8 +79,8 @@
     "route": "/docs/frontend-telas-operacionais"
   },
   "next": {
-    "id": "backend-smartz-api",
-    "title": "SmartZ.API e Pipeline HTTP",
-    "route": "/docs/backend-smartz-api"
+    "id": "frontend-catalogo-reuso-shared",
+    "title": "Catálogo de Reuso do WEB (Componentes, Pipes, Validators e Utils)",
+    "route": "/docs/frontend-catalogo-reuso-shared"
   }
 }
