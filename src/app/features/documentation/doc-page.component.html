@@ -1,0 +1,95 @@
+<div class="zd-doc-shell">
+  <article class="zd-doc-article">
+    @if (loading()) {
+      <p class="zd-state">Carregando documento...</p>
+    } @else if (error()) {
+      <div class="zd-error-box" role="alert">
+        <h1>Documento não encontrado</h1>
+        <p>Não foi possível localizar o conteúdo para <code>{{ currentId() }}</code>.</p>
+        <a routerLink="/">Voltar ao início</a>
+      </div>
+    } @else if (page(); as doc) {
+      <nav class="zd-breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/">Início</a>
+        <zd-icon name="chevron-right" [size]="13" />
+        <span>{{ doc.sectionLabel }}</span>
+        <zd-icon name="chevron-right" [size]="13" />
+        <span aria-current="page">{{ doc.title }}</span>
+      </nav>
+
+      <header class="zd-doc-header">
+        <div class="zd-doc-header__badges">
+          <zd-status-badge [status]="doc.status" />
+          <span class="zd-audience-pill">
+            {{ doc.audience === 'internal' ? 'Documentação Interna' : 'Pública' }}
+          </span>
+        </div>
+        <h1>{{ doc.title }}</h1>
+        <p class="zd-doc-summary">{{ doc.summary }}</p>
+        @if (doc.tags.length > 0) {
+          <div class="zd-tags">
+            @for (tag of doc.tags; track tag) {
+              <span class="zd-tag">#{{ tag }}</span>
+            }
+          </div>
+        }
+      </header>
+
+      <zd-markdown-viewer [markdown]="doc.markdown" />
+
+      <zd-evidence-panel [sources]="doc.sources" />
+
+      <nav class="zd-pager" aria-label="Navegação entre páginas">
+        @if (doc.prev; as prev) {
+          <a [routerLink]="prev.route" class="zd-pager__card">
+            <span class="zd-pager__dir">Anterior</span>
+            <strong>{{ prev.title }}</strong>
+          </a>
+        } @else {
+          <span></span>
+        }
+
+        @if (doc.next; as next) {
+          <a [routerLink]="next.route" class="zd-pager__card zd-pager__card--next">
+            <span class="zd-pager__dir">Próxima</span>
+            <strong>{{ next.title }}</strong>
+          </a>
+        }
+      </nav>
+    }
+  </article>
+
+  @if (page(); as doc) {
+    <aside class="zd-toc" aria-label="Nesta página">
+      <div class="zd-toc__inner">
+        <h2 class="zd-toc__title">Nesta página</h2>
+        @if (doc.toc.length === 0) {
+          <p class="zd-toc__empty">Sem subseções</p>
+        } @else {
+          <ul class="zd-toc__list">
+            @for (item of doc.toc; track item.id) {
+              <li [class.zd-toc__item--sub]="item.level === 3">
+                <a [href]="'#' + item.id" (click)="scrollToHeading($event, item.id)">
+                  {{ item.text }}
+                </a>
+              </li>
+            }
+          </ul>
+        }
+
+        @if (doc.related.length > 0) {
+          <div class="zd-toc__related">
+            <h2 class="zd-toc__title">Relacionados</h2>
+            <ul class="zd-toc__list">
+              @for (relId of doc.related; track relId) {
+                <li>
+                  <a [routerLink]="['/docs', relId]">{{ resolveRelatedTitle(relId) }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </aside>
+  }
+</div>

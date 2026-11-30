@@ -1,0 +1,41 @@
+.zd-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.zd-badge--success {
+  background: var(--zd-success-bg);
+  border-color: var(--zd-success-border);
+  color: var(--zd-success-text);
+}
+
+.zd-badge--warn {
+  background: var(--zd-warn-bg);
+  border-color: var(--zd-warn-border);
+  color: var(--zd-warn-text);
+}
+
+.zd-badge--info {
+  background: var(--zd-info-bg);
+  border-color: var(--zd-info-border);
+  color: var(--zd-info-text);
+}
+
+.zd-badge--neutral {
+  background: var(--zd-neutral-bg);
+  border-color: var(--zd-neutral-border);
+  color: var(--zd-neutral-text);
+}
+
+.zd-badge--danger {
+  background: var(--zd-danger-bg);
+  border-color: var(--zd-danger-border);
+  color: var(--zd-danger-text);
+}

@@ -1,0 +1,55 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Galeria de Diagramas Técnicos</h1>
+    <p>
+      Diagramas Mermaid versionáveis fundamentados no código real do ZELLA (C4, dependências
+      entre projetos, pipeline HTTP, CQRS, persistência, autenticação, integrações e CI/CD).
+      Todos oferecem modo expandido com zoom, suporte a tema claro/escuro e alternativa textual.
+    </p>
+
+    <div class="zd-filters">
+      <button
+        type="button"
+        class="zd-pill"
+        [class.zd-pill--active]="category() === 'all'"
+        (click)="category.set('all')"
+      >
+        Todos ({{ diagrams().length }})
+      </button>
+      @for (cat of categories(); track cat) {
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="category() === cat"
+          (click)="category.set(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="zd-gallery">
+    @for (item of filtered(); track item.id) {
+      <section class="zd-diagram-card">
+        <div class="zd-diagram-card__head">
+          <div>
+            <span class="zd-eyebrow">{{ item.category }}</span>
+            <h2>{{ item.title }}</h2>
+          </div>
+          <div class="zd-diagram-card__right">
+            <zd-status-badge [status]="item.status" />
+            <a [routerLink]="['/docs', item.docId]" class="zd-doc-link">Abrir documentação</a>
+          </div>
+        </div>
+        <p class="zd-diagram-card__desc">{{ item.description }}</p>
+
+        <zd-mermaid-diagram
+          [code]="item.mermaid"
+          [title]="item.title"
+          [accessibleSummary]="item.accessibleSummary"
+        />
+      </section>
+    }
+  </div>
+</div>

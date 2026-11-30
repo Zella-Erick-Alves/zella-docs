@@ -1,0 +1,55 @@
+{
+  "id": "engenharia-arquitetura-zella-docs",
+  "title": "Arquitetura do Próprio ZELLA Docs",
+  "section": "engenharia",
+  "sectionLabel": "Engenharia",
+  "order": 3,
+  "summary": "Arquitetura feature-based do portal ZELLA-DOCS, padrão obrigatório de 3 arquivos por componente, modelos separados, validação AST, Markdown/Zod e CI.",
+  "tags": [
+    "zella-docs",
+    "feature-based",
+    "angular",
+    "governanca",
+    "ci"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Arquitetura Feature-Based (`src/app/`)\n\nO portal **ZELLA Docs** utiliza **Angular 22** com organização feature-based e fronteiras verificadas automaticamente via AST (`npm run architecture:check`):\n\n```text\nsrc/app/\n  core/\n    models/       # portal-manifest.model.ts, search.model.ts, source-reference.model.ts\n    services/     # DocsDataService, MarkdownService, SearchService, ThemeService\n    types/        # doc-status.types.ts, theme-mode.types.ts\n  layout/\n    portal-shell/ # portal-shell.component.{ts,html,scss}\n  shared/\n    components/   # icon, status-badge, mermaid-diagram, markdown-viewer, evidence-panel, search-modal\n    models/       # markdown-segment.model.ts\n  features/\n    home/\n    documentation/ (+ models/doc-page.model.ts)\n    modules/       (+ models/module-catalog.model.ts)\n    endpoints/     (+ models/endpoint-catalog.model.ts)\n    decisions/     (+ models/adr-catalog.model.ts)\n    diagrams/      (+ models/diagram-catalog.model.ts)\n```\n\n## Padrão Obrigatório de Componentes e Modelos\n\n1. **Três arquivos físicos por `@Component`:** `.ts` + `.html` (`templateUrl`) + `.scss` (`styleUrl`). `template` e `styles` inline são proibidos e bloqueados por `npm run architecture:check`.\n2. **Interfaces e types separados:** declarações nomeadas de `interface` e `type` são proibidas dentro de componentes, services, guards, interceptors ou rotas; devem residir em `*.model.ts` ou `*.types.ts` próximos à feature proprietária e ser importadas com `import type`.\n3. **Angular CLI Schematics (`angular.json`):** configurado com `standalone: true`, `inlineTemplate: false`, `inlineStyle: false`, `style: \"scss\"` e `changeDetection: \"OnPush\"`.\n\n## Pipeline de Validação e CI (`.github/workflows/ci.yml`)\n\n| Comando | O que Valida |\n|---|---|\n| `npm run lint` | ESLint 10 + `angular-eslint` 22 (TypeScript, templates e acessibilidade) |\n| `npm run architecture:check` | AST TypeScript: 3 arquivos por componente, `OnPush`, modelos separados, fronteiras entre features e ausência de ciclos |\n| `npm run docs:lint` | `markdownlint-cli2` sobre `docs/content/**/*.md` |\n| `npm run docs:validate` | Schema Zod de frontmatter, IDs únicos, corpo não vazio e detecção de segredos |\n| `npm run docs:links` | Links internos `/docs/<id>` e referências `related` |\n| `npm run docs:mermaid` | Sintaxe e segurança dos blocos Mermaid em páginas e `diagrams.json` |\n| `npm run docs:references` | Existência física dos caminhos em `sources` no repositório `../ZELLA` (quando presente) |\n| `npm run docs:check` | Executa `docs:lint` + todas as validações documentais |\n| `npm run docs:check:local` | Executa em CI sem exigir clone local de `ZELLA` |\n| `npm test` | Testes unitários Vitest (`src/app/**/*.spec.ts`) + `node:test` dos scripts documentais e arquiteturais |\n| `npm run build` | Compila `public/docs/` e executa o build de produção Angular |",
+  "toc": [
+    {
+      "id": "arquitetura-feature-based-srcapp",
+      "text": "Arquitetura Feature-Based (src/app/)",
+      "level": 2
+    },
+    {
+      "id": "padrao-obrigatorio-de-componentes-e-modelos",
+      "text": "Padrão Obrigatório de Componentes e Modelos",
+      "level": 2
+    },
+    {
+      "id": "pipeline-de-validacao-e-ci-githubworkflowsciyml",
+      "text": "Pipeline de Validação e CI (.github/workflows/ci.yml)",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "note": "Regras de isolamento e leitura do repositório ZELLA"
+    }
+  ],
+  "related": [
+    "engenharia-manutencao-portal",
+    "engenharia-governanca-sdd-agents"
+  ],
+  "prev": {
+    "id": "engenharia-manutencao-portal",
+    "title": "Manutenção e Sincronização do ZELLA Docs",
+    "route": "/docs/engenharia-manutencao-portal"
+  },
+  "next": {
+    "id": "engenharia-padroes-estilo-commits",
+    "title": "Padrões de Projeto, Estilização e Padrão de Commits",
+    "route": "/docs/engenharia-padroes-estilo-commits"
+  }
+}

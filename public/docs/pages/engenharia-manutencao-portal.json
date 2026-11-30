@@ -1,0 +1,65 @@
+{
+  "id": "engenharia-manutencao-portal",
+  "title": "Manutenção e Sincronização do ZELLA Docs",
+  "section": "engenharia",
+  "sectionLabel": "Engenharia",
+  "order": 2,
+  "summary": "Como detectar drift em relação ao repositório ZELLA, validar referências/Markdown/Mermaid e evoluir o portal sem sobrescrever conteúdo editorial.",
+  "tags": [
+    "manutencao",
+    "sincronizacao",
+    "drift",
+    "scripts",
+    "markdown"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Separação entre Conteúdo Editorial e Dados Extraídos\n\nO **ZELLA Docs** separa rigorosamente:\n\n1. **Conteúdo editorial revisado (`docs/content/*.md`):** explicações arquiteturais, decisões, diagramas Mermaid e textos curados manualmente. **Scripts automáticos nunca sobrescrevem esses arquivos.**\n2. **Estado e inventários extraídos (`docs/inventory/source-state.json`, `docs/inventory/drift-report.md`):** commit Git analisado, branch, arquivos alterados no ZELLA e páginas potencialmente impactadas.\n3. **Catálogos estruturados (`docs/catalogs/*.json`):** módulos, endpoints, ADRs e galeria de diagramas compilados no build para `public/docs/`.\n\n## Comandos de Manutenção e Validação\n\nTodos os comandos rodam localmente em Node.js sem depender de APIs externas de IA:\n\n```bash\n# 1. Compara o commit atual do ZELLA (../ZELLA ou --source <path>) com o commit documentado\n#    e gera relatório de drift (docs/inventory/drift-report.md)\nnpm run docs:scan\n\n# 2. Compila Markdown + frontmatter + catálogos para public/docs/ (manifest, páginas e busca)\nnpm run docs:build\n\n# 3. Valida frontmatter, IDs únicos, links internos, sintaxe Mermaid, segredos e referências no ZELLA\nnpm run docs:check\n\n# 4. Executa scan + build + check preservando todo conteúdo editorial\nnpm run docs:sync\n```\n\n### Informando um Caminho Customizado para o ZELLA\n\n```bash\nnode scripts/documentation/docs-scan.mjs --source \"C:\\Users\\erick.alves\\Documents\\GitHub\\ZELLA\"\n```\n\n## O que `npm run docs:check` Valida Automaticamente\n\n- Frontmatter obrigatório (`id`, `title`, `section`, `order`, `summary`, `status`) em todas as páginas.\n- Ausência de IDs duplicados, títulos vazios ou páginas sem corpo.\n- Links internos (`/docs/<id>`) apontando para páginas existentes.\n- Blocos Mermaid válidos (tipo de diagrama reconhecido e sem diretivas HTML/JS inseguras).\n- Ausência de links `javascript:` ou padrões suspeitos de segredos/connection strings.\n- Existência real de cada caminho listado em `sources:` quando o repositório ZELLA está acessível no disco.\n\n## Como Adicionar Novas Páginas\n\n1. Copie um template de `docs/templates/` (`architecture-page.md`, `module-page.md`, `integration-page.md`, `workflow-page.md` ou `adr-page.md`) para `docs/content/`.\n2. Preencha os metadados YAML (`id`, `section`, `status` real e `sources`).\n3. Execute `npm run docs:build && npm run docs:check`.\n4. Verifique visualmente com `npm start` e rode `npm test`.",
+  "toc": [
+    {
+      "id": "separacao-entre-conteudo-editorial-e-dados-extraidos",
+      "text": "Separação entre Conteúdo Editorial e Dados Extraídos",
+      "level": 2
+    },
+    {
+      "id": "comandos-de-manutencao-e-validacao",
+      "text": "Comandos de Manutenção e Validação",
+      "level": 2
+    },
+    {
+      "id": "informando-um-caminho-customizado-para-o-zella",
+      "text": "Informando um Caminho Customizado para o ZELLA",
+      "level": 3
+    },
+    {
+      "id": "o-que-npm-run-docscheck-valida-automaticamente",
+      "text": "O que npm run docs:check Valida Automaticamente",
+      "level": 2
+    },
+    {
+      "id": "como-adicionar-novas-paginas",
+      "text": "Como Adicionar Novas Páginas",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "note": "Política de evidência contínua sem assumir documentação automaticamente atualizada"
+    }
+  ],
+  "related": [
+    "inicio-apresentacao",
+    "engenharia-governanca-sdd-agents"
+  ],
+  "prev": {
+    "id": "engenharia-governanca-sdd-agents",
+    "title": "Governança, .agents, ADRs e SDD",
+    "route": "/docs/engenharia-governanca-sdd-agents"
+  },
+  "next": {
+    "id": "engenharia-arquitetura-zella-docs",
+    "title": "Arquitetura do Próprio ZELLA Docs",
+    "route": "/docs/engenharia-arquitetura-zella-docs"
+  }
+}

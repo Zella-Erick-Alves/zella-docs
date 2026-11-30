@@ -1,0 +1,172 @@
+.zd-diagram {
+  margin: 1.5rem 0;
+  border: 1px solid var(--zd-border);
+  border-radius: var(--zd-radius-md);
+  background: var(--zd-bg-subtle);
+  overflow: hidden;
+}
+
+.zd-diagram__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--zd-border);
+  background: var(--zd-bg-elevated);
+}
+
+.zd-diagram__title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--zd-text);
+}
+
+.zd-diagram__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.zd-diagram__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--zd-radius-sm);
+  border: 1px solid var(--zd-border-strong);
+  background: var(--zd-bg);
+  color: var(--zd-text-secondary);
+  font-size: 0.75rem;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--zd-text);
+    border-color: var(--zd-accent);
+  }
+}
+
+.zd-diagram__canvas {
+  padding: 1.25rem;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  min-height: 90px;
+}
+
+.zd-diagram__canvas :global(svg) {
+  max-width: 100%;
+  height: auto;
+}
+
+.zd-diagram__error {
+  color: var(--zd-danger-text);
+  background: var(--zd-danger-bg);
+  border: 1px solid var(--zd-danger-border);
+  border-radius: var(--zd-radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.zd-diagram__alt {
+  border-top: 1px solid var(--zd-border);
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--zd-text-muted);
+
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  pre {
+    margin: 0.6rem 0 0;
+    padding: 0.75rem;
+    border-radius: var(--zd-radius-sm);
+    background: var(--zd-bg-code);
+    color: var(--zd-text-code);
+    overflow-x: auto;
+    font-family: var(--zd-font-mono);
+    font-size: 0.78rem;
+  }
+}
+
+.zd-diagram__summary {
+  margin: 0.5rem 0;
+  color: var(--zd-text-secondary);
+}
+
+.zd-diagram-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.zd-diagram-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  border: none;
+  background: rgba(2, 6, 23, 0.72);
+  cursor: pointer;
+}
+
+.zd-diagram-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(1280px, 96vw);
+  height: min(86vh, 900px);
+  background: var(--zd-bg);
+  border: 1px solid var(--zd-border-strong);
+  border-radius: var(--zd-radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--zd-shadow-lg);
+}
+
+.zd-diagram-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--zd-border);
+  background: var(--zd-bg-subtle);
+}
+
+.zd-diagram-modal__body {
+  flex: 1;
+  overflow: auto;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--zd-bg-subtle);
+}
+
+.zd-diagram-modal__svg {
+  transform-origin: center center;
+  transition: transform 0.15s ease;
+  min-width: 680px;
+  display: flex;
+  justify-content: center;
+
+  :global(svg) {
+    max-width: none;
+    width: auto;
+    min-width: 640px;
+    height: auto;
+  }
+}
+
+.zd-zoom-label {
+  font-size: 0.75rem;
+  font-family: var(--zd-font-mono);
+  color: var(--zd-text-muted);
+  min-width: 40px;
+  text-align: center;
+}

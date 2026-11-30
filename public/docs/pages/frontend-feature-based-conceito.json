@@ -1,0 +1,82 @@
+{
+  "id": "frontend-feature-based-conceito",
+  "title": "Arquitetura Feature-Based no Angular (Conceito e WEB Real)",
+  "section": "frontend",
+  "sectionLabel": "Frontend",
+  "order": 3,
+  "summary": "Conceito de Feature-Based Architecture, trade-offs frente à organização por tipo técnico e estudo de 3 features reais do ZELLA/WEB (checklist, organizacao e logistica).",
+  "tags": [
+    "feature-based",
+    "angular",
+    "arquitetura",
+    "frontend"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## O que é Feature-Based Architecture?\n\nNa **Arquitetura Feature-Based**, o código é organizado por **domínio ou capacidade funcional** (como `balanca`, `logistica`, `organizacao`), agrupando componentes, páginas, services, rotas, modelos e testes da mesma funcionalidade no mesmo diretório — em contraste com a organização por **tipo técnico** (`components/`, `services/`, `models/`, `pages/` globais).\n\n| Critério | Organização por Tipo Técnico | Organização Feature-Based |\n|---|---|---|\n| Localização de mudança | Exige navegar em 4–5 pastas raiz distantes | Artefatos da funcionalidade coexistem próximos |\n| Lazy loading | Difícil de particionar chunks limpos | Alinha naturalmente cada rota a um chunk lazy |\n| Escalabilidade de times | Alto conflito em pastas globais | Fronteiras claras por domínio |\n| Trade-offs / Limitações | Simples em apps muito pequenos | Risco de duplicação, uso indevido de `shared/`, acoplamento cruzado entre features e fragmentação excessiva |\n\n> **Importante:** Feature-based não é universalmente superior em todo contexto — em micro-apps de poucas telas pode adicionar burocracia desnecessária. No ZELLA (`WEB/` com 11 grandes módulos e >350 componentes), a organização por domínio é essencial para manter coesão e lazy loading.\n\n## Estrutura Real do `WEB/src/app/`\n\n```text\nWEB/src/app/\n  core/       # Interceptors (auth, language, error, policy, date), BaseGuard/DefaultGuard, GlobalErrorHandler, i18n loader\n  shared/     # 40 pastas de componentes reutilizáveis, 17 services (Session, SignalR, ClaimHelper, BaseService), layout/ e chat/\n  features/   # 11 módulos funcionais lazy-loaded\n  app.config.ts\n  app.routes.ts\n```\n\n## Estudo de 3 Features Reais no `ZELLA/WEB`\n\n### 1. Feature Simples — `checklist` (`WEB/src/app/features/checklist/`)\n\n- **Estrutura:** 2 subfeatures (`parametros`, `filial`), **3 componentes**, **0 services dedicados**, **3 specs Vitest**.\n- **Roteamento:** `checklists.routes.ts` protegido por `DefaultGuard` (inclui redirecionamento `relatorio -> /relatorios/checklist`).\n- **Lição arquitetural:** features enxutas não precisam criar pastas vazias `services/` ou `models/` artificialmente.\n\n### 2. Feature CRUD Estruturada — `organizacao` (`WEB/src/app/features/organizacao/`)\n\n- **Estrutura:** 5 entidades (`grupo`, `empresa`, `estabelecimento`, `local`, `perfil-local`), **10 componentes**, **8 services**, **17 models/enums**, **24 specs Vitest**.\n- **Padrão:** herda `ListarBaseComponent` nas telas de listagem e `BaseFormComponent` nos formulários, combinando `<app-header-listagem>` e `<app-crud-footer>` com claims por entidade (`Empresa:Consultar`, `Estabelecimento:Consultar`, etc.).\n\n### 3. Feature Complexa Multi-Subfeature — `logistica` (`WEB/src/app/features/logistica/`)\n\n- **Estrutura:** 5 agrupamentos de subdomínio (`entidades`, `materiais`, `planejamento`, `workflow`, `contratos`), **68 componentes**, **37 services**, **104 models/enums**, **113 specs Vitest**.\n- **Destaques:** combina resolvers (`MotivoOcorrenciaResolver` em `timeline/:id`), múltiplas rotas com `DefaultGuard` + claims granulares e helpers de permissão de importação (`possuiPermissaoImportacao`).\n\n> **Observação real (sem idealização):** embora o `WEB/` siga organização feature-based, ainda existem padrões legados coexistindo (como uso misto de RxJS e Signals, `strict: false` no `WEB/tsconfig.json`, e herança via `BaseFormComponent`/`ListarBaseComponent`).",
+  "toc": [
+    {
+      "id": "o-que-e-feature-based-architecture",
+      "text": "O que é Feature-Based Architecture?",
+      "level": 2
+    },
+    {
+      "id": "estrutura-real-do-websrcapp",
+      "text": "Estrutura Real do WEB/src/app/",
+      "level": 2
+    },
+    {
+      "id": "estudo-de-3-features-reais-no-zellaweb",
+      "text": "Estudo de 3 Features Reais no ZELLA/WEB",
+      "level": 2
+    },
+    {
+      "id": "1-feature-simples-checklist-websrcappfeatureschecklist",
+      "text": "1. Feature Simples — checklist (WEB/src/app/features/checklist/)",
+      "level": 3
+    },
+    {
+      "id": "2-feature-crud-estruturada-organizacao-websrcappfeaturesorganizacao",
+      "text": "2. Feature CRUD Estruturada — organizacao (WEB/src/app/features/organizacao/)",
+      "level": 3
+    },
+    {
+      "id": "3-feature-complexa-multi-subfeature-logistica-websrcappfeatureslogistica",
+      "text": "3. Feature Complexa Multi-Subfeature — logistica (WEB/src/app/features/logistica/)",
+      "level": 3
+    }
+  ],
+  "sources": [
+    {
+      "path": "WEB/src/app/app.routes.ts",
+      "note": "Roteamento lazy-loaded das features no shell autenticado"
+    },
+    {
+      "path": "WEB/src/app/features/checklist/",
+      "note": "Exemplo real de feature simples (3 componentes, 0 services próprios)"
+    },
+    {
+      "path": "WEB/src/app/features/organizacao/",
+      "note": "Exemplo real de feature CRUD (5 subfeatures, 10 componentes, 8 services, 24 specs)"
+    },
+    {
+      "path": "WEB/src/app/features/logistica/",
+      "note": "Exemplo real de feature complexa (5 agrupamentos, 68 componentes, 37 services, 113 specs)"
+    }
+  ],
+  "related": [
+    "frontend-arquitetura-angular",
+    "frontend-fluxos-e-desenvolvimento",
+    "arquitetura-web-e-api-integrados"
+  ],
+  "prev": {
+    "id": "frontend-features-catalogo",
+    "title": "Features e Fluxos do WEB",
+    "route": "/docs/frontend-features-catalogo"
+  },
+  "next": {
+    "id": "frontend-fluxos-e-desenvolvimento",
+    "title": "Fluxos Angular e Guia de Desenvolvimento WEB",
+    "route": "/docs/frontend-fluxos-e-desenvolvimento"
+  }
+}

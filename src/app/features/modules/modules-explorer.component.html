@@ -1,0 +1,154 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Explorar Módulos e Dependências</h1>
+    <p>
+      Mapa navegável entre camadas do ZELLA (<code>WEB</code> → <code>SmartZ.API</code> →
+      <code>SmartZ.Application</code> → <code>SmartZ.Domain</code> → <code>SmartZ.Data</code>).
+      Relações não confirmadas no código são marcadas explicitamente como pendentes.
+    </p>
+
+    <div class="zd-toolbar">
+      <div class="zd-search-field">
+        <zd-icon name="search" [size]="15" />
+        <input
+          type="search"
+          placeholder="Filtrar módulo, feature, rota ou worker..."
+          [value]="filter()"
+          (input)="onFilter($event)"
+          aria-label="Filtrar módulos"
+        />
+      </div>
+      <span class="zd-count">{{ filteredModules().length }} módulos</span>
+    </div>
+  </header>
+
+  <div class="zd-split">
+    <div class="zd-module-list" role="list">
+      @for (mod of filteredModules(); track mod.id) {
+        <button
+          type="button"
+          class="zd-module-card"
+          [class.zd-module-card--selected]="selected()?.id === mod.id"
+          (click)="selectedId.set(mod.id)"
+        >
+          <div class="zd-module-card__top">
+            <strong>{{ mod.name }}</strong>
+            <zd-status-badge [status]="mod.status" />
+          </div>
+          <p class="zd-module-card__desc">{{ mod.description }}</p>
+          <div class="zd-module-card__pills">
+            @if (mod.webFeature) {
+              <span>WEB: {{ mod.webFeature.componentsCount }} comp</span>
+            }
+            @if (mod.apiEndpoints) {
+              <span>API: {{ mod.apiEndpoints.fileCount }} arq</span>
+            }
+            @if (mod.applicationCqrs) {
+              <span>CQRS: {{ mod.applicationCqrs.handlers }} handlers</span>
+            }
+          </div>
+        </button>
+      }
+    </div>
+
+    @if (selected(); as mod) {
+      <section class="zd-detail" aria-label="Detalhes do módulo selecionado">
+        <div class="zd-detail__head">
+          <div>
+            <span class="zd-eyebrow">{{ mod.domainArea }}</span>
+            <h2>{{ mod.name }}</h2>
+          </div>
+          <zd-status-badge [status]="mod.status" />
+        </div>
+        <p class="zd-detail__desc">{{ mod.description }}</p>
+
+        <div class="zd-layer-grid">
+          <div class="zd-layer-box">
+            <h3>WEB (Angular 21)</h3>
+            @if (mod.webFeature; as web) {
+              <p><code>{{ web.path }}</code> · Rota <code>{{ web.route }}</code></p>
+              <p>
+                {{ web.componentsCount }} componentes · {{ web.servicesCount }} services ·
+                {{ web.specsCount }} specs Vitest
+              </p>
+              <p><strong>Guards:</strong> {{ web.guards.join(', ') }}</p>
+              @if (web.subfeatures.length > 0) {
+                <p><strong>Subfeatures:</strong> {{ web.subfeatures.join(', ') }}</p>
+              }
+            } @else {
+              <p class="zd-muted">Sem feature dedicada mapeada em <code>WEB/src/app/features</code>.</p>
+            }
+          </div>
+
+          <div class="zd-layer-box">
+            <h3>API (Minimal APIs)</h3>
+            @if (mod.apiEndpoints; as api) {
+              <p><code>{{ api.modulePath }}</code> ({{ api.fileCount }} arquivos)</p>
+              <p><strong>Rotas principais:</strong> {{ api.sampleRoutes.join(', ') }}</p>
+              <p><strong>Segurança:</strong> {{ api.auth }}</p>
+            } @else {
+              <p class="zd-muted">Sem pasta dedicada em <code>SmartZ.API/Endpoints</code>.</p>
+            }
+          </div>
+
+          <div class="zd-layer-box">
+            <h3>Application (CQRS)</h3>
+            @if (mod.applicationCqrs; as app) {
+              <p><code>{{ app.modulePath }}</code></p>
+              <p>
+                {{ app.commands }} Commands · {{ app.queries }} Queries ·
+                {{ app.handlers }} Handlers · {{ app.validators }} Validators
+              </p>
+            } @else {
+              <p class="zd-muted">Sem módulo dedicado em <code>SmartZ.Application/Features</code>.</p>
+            }
+          </div>
+
+          <div class="zd-layer-box">
+            <h3>Domain & Data / Workers</h3>
+            @if (mod.domainLayer; as dom) {
+              <p><strong>Domain:</strong> <code>{{ dom.modelsFolder }}</code> ({{ dom.fileCount }} arquivos)</p>
+            }
+            <p><strong>Persistência:</strong> {{ mod.dataLayer.notes }}</p>
+            @if (mod.dataLayer.outboxOrWorkers.length > 0) {
+              <p><strong>Workers/Outbox:</strong> {{ mod.dataLayer.outboxOrWorkers.join(', ') }}</p>
+            }
+          </div>
+        </div>
+
+        @if (mod.dependencies.length > 0) {
+          <div class="zd-detail__block">
+            <h3>Dependências Documentadas</h3>
+            <div class="zd-chips">
+              @for (dep of mod.dependencies; track dep) {
+                <span class="zd-chip">{{ dep }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        @if (mod.pendingRelations.length > 0) {
+          <div class="zd-detail__block zd-detail__block--warn">
+            <h3>Relações / Verificações Pendentes</h3>
+            <ul>
+              @for (pend of mod.pendingRelations; track pend) {
+                <li>{{ pend }}</li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (mod.relatedDocs.length > 0) {
+          <div class="zd-detail__block">
+            <h3>Documentação Relacionada</h3>
+            <div class="zd-chips">
+              @for (docId of mod.relatedDocs; track docId) {
+                <a [routerLink]="['/docs', docId]" class="zd-chip zd-chip--link">{{ docId }}</a>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+  </div>
+</div>

@@ -1,0 +1,38 @@
+@if (sources().length > 0) {
+  <section class="zd-evidence" aria-labelledby="evidence-heading">
+    <div class="zd-evidence__head">
+      <h2 id="evidence-heading" class="zd-evidence__title">
+        <zd-icon name="git-branch" [size]="16" />
+        <span>Referências e Evidências no Código ZELLA</span>
+      </h2>
+      @if (manifest()?.metadata; as meta) {
+        <span class="zd-evidence__meta">
+          Commit <code>{{ meta.sourceCommit.slice(0, 8) }}</code> ({{ meta.sourceBranch }}) ·
+          Análise {{ meta.analysisDate | zdDateBr }}
+        </span>
+      }
+    </div>
+    <ul class="zd-evidence__list">
+      @for (ref of sources(); track ref.path + (ref.symbol ?? '')) {
+        <li class="zd-evidence__item">
+          <div class="zd-evidence__path-row">
+            @if (commitUrl(ref.path); as url) {
+              <a [href]="url" target="_blank" rel="noopener noreferrer" class="zd-evidence__link">
+                <code>{{ ref.path }}</code>
+                <zd-icon name="external-link" [size]="12" />
+              </a>
+            } @else {
+              <code>{{ ref.path }}</code>
+            }
+            @if (ref.symbol) {
+              <span class="zd-evidence__symbol">{{ ref.symbol }}</span>
+            }
+          </div>
+          @if (ref.note) {
+            <p class="zd-evidence__note">{{ ref.note }}</p>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+}

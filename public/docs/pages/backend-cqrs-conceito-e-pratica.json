@@ -1,0 +1,87 @@
+{
+  "id": "backend-cqrs-conceito-e-pratica",
+  "title": "CQRS na Teoria e na Prática da ZELLA",
+  "section": "backend",
+  "sectionLabel": "Backend",
+  "order": 4,
+  "summary": "Introdução conceitual a CQRS (benefícios, trade-offs e mitos), exemplos reais de Command e Query no ZELLA, diferenciação de Results/Requests/Responses e Unit of Work.",
+  "tags": [
+    "cqrs",
+    "commands",
+    "queries",
+    "mediator",
+    "unit-of-work"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## O que é CQRS (e o que ele NÃO exige)\n\n**CQRS (Command Query Responsibility Segregation)** separa operações que **alteram estado** (**Commands**) de operações que apenas **leem dados** (**Queries**).\n\n> **Mitos comuns esclarecidos:** adotar CQRS **não** exige bancos de dados separados, microsserviços, Event Sourcing, mensageria assíncrona ou criar um DTO redundante para cada camada. No ZELLA, CQRS é aplicado **in-process** sobre um único `SmartZDbContext` usando `SmartZ.Mediator`.\n\n- **Benefícios:** casos de uso coesos e testáveis, validação por operação (`FluentValidation`), pipeline transversal único (tracing, logging, validação, transação) e evolução independente de leitura e escrita.\n- **Trade-offs:** maior número de classes/arquivos, indireção via mediator e risco de abstração excessiva se não houver convenções claras.\n\n## Exemplo Real de Command no ZELLA (`Balanca/Associacoes`)\n\n```text\nAPI/SmartZ.Application/Features/Balanca/Associacoes/Commands/AssociarEmLote/\n  AssociarEmLoteCommand.cs          # implementa ICommand<bool>, ITransactionalCommand\n  AssociarEmLoteCommandHandler.cs   # orquestra domínio e repositórios\n  AssociarEmLoteCommandValidator.cs # regras FluentValidation traduzidas via SharedResources\n```\n\nQuando o endpoint chama `mediator.Send(command, ct)`:\n\n1. `TracingBehavior` abre `Activity` em `SmartZ.Mediator`.\n2. `LoggingBehavior` registra início, duração e classificação de erro.\n3. `ValidationBehavior` executa `AssociarEmLoteCommandValidator` e retorna `400 Problem Details` em falha.\n4. `TransactionBehavior` (acionado por `ITransactionalCommand`) abre `ITransactionExecutor`, registra auditoria `Transacao`, executa o handler e faz commit + flush de `IPostCommitNotificationQueue` (ou rollback se houver inconsistências em `INotificador` ou exceção).\n\n## Queries na Prática\n\nQueries implementam `IQuery<TResponse>` e **não** implementam `ITransactionalCommand` — portanto ignoram a abertura de transação física no `TransactionBehavior`, focando em projeções leves, paginação (`X-Pagination`), filtros e isolamento contextual via `EscopoVisualizacaoUsuario`.\n\n## Diferenciação: Commands/Queries vs. Results vs. Requests/Responses\n\n| Conceito | Papel Arquitetural | Situação no ZELLA |\n|---|---|---|\n| **Command / Query** | Contrato de entrada do caso de uso na `Application` | **IMPLEMENTADO** (`ICommand<T>`, `IQuery<T>`) |\n| **Result** | Saída do caso de uso retornada pelo Handler | **PARCIAL / EM EVOLUÇÃO** (coexiste com retornos legados) |\n| **Request / Response HTTP** | Contrato de fronteira versionada (`SmartZ.API/Contracts/V1` e `V2`) | **IMPLEMENTADO** em v2.0.0 de `workspace-rules.md`; novos `DTOs` proibidos sem aprovação |\n| **Convenção formal geral** | `ADR-PROP-ARQ-CQRS-CONTRACTS` | **PROPOSTO (NÃO APROVADO)** — não declarar como padrão fechado |\n\n## Unit of Work (`ADR-ARQ-2026-11-UOW-01`)\n\nPor decisão aprovada, **não existe `IUnitOfWork`**: `SmartZDbContext` (scoped) é a unidade de persistência EF Core e `EfCoreTransactionExecutor` (`SmartZ.TransactionAbstractions`) gerencia transações físicas raiz e participação de comandos nested.",
+  "toc": [
+    {
+      "id": "o-que-e-cqrs-e-o-que-ele-nao-exige",
+      "text": "O que é CQRS (e o que ele NÃO exige)",
+      "level": 2
+    },
+    {
+      "id": "exemplo-real-de-command-no-zella-balancaassociacoes",
+      "text": "Exemplo Real de Command no ZELLA (Balanca/Associacoes)",
+      "level": 2
+    },
+    {
+      "id": "queries-na-pratica",
+      "text": "Queries na Prática",
+      "level": 2
+    },
+    {
+      "id": "diferenciacao-commandsqueries-vs-results-vs-requestsresponses",
+      "text": "Diferenciação: Commands/Queries vs. Results vs. Requests/Responses",
+      "level": 2
+    },
+    {
+      "id": "unit-of-work-adr-arq-2026-11-uow-01",
+      "text": "Unit of Work (ADR-ARQ-2026-11-UOW-01)",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "API/SmartZ.Application/Features/Balanca/Associacoes/Commands/AssociarEmLote/AssociarEmLoteCommand.cs",
+      "symbol": "AssociarEmLoteCommand",
+      "note": "Exemplo real de Command transacional (ICommand<bool>, ITransactionalCommand)"
+    },
+    {
+      "path": "API/SmartZ.Application/Features/Balanca/Associacoes/Commands/AssociarEmLote/AssociarEmLoteCommandHandler.cs",
+      "symbol": "AssociarEmLoteCommandHandler",
+      "note": "Handler focado de escrita"
+    },
+    {
+      "path": "API/SmartZ.Application/Features/Balanca/Associacoes/Commands/AssociarEmLote/AssociarEmLoteCommandValidator.cs",
+      "symbol": "AssociarEmLoteCommandValidator",
+      "note": "Validação FluentValidation executada pelo ValidationBehavior"
+    },
+    {
+      "path": "docs/architecture/proposals/ADR-PROP-ARQ-CQRS-CONTRACTS.md",
+      "symbol": "ADR-PROP-ARQ-CQRS-CONTRACTS",
+      "note": "Proposta ainda NÃO APROVADA sobre nomenclatura geral de contratos"
+    },
+    {
+      "path": "docs/architecture/decisions/adr-2026-11-unit-of-work-smartz.md",
+      "symbol": "ADR-ARQ-2026-11-UOW-01",
+      "note": "Decisão aprovada sobre Unit of Work sem IUnitOfWork"
+    }
+  ],
+  "related": [
+    "backend-application-cqrs",
+    "backend-domain-data",
+    "arquitetura-web-e-api-integrados"
+  ],
+  "prev": {
+    "id": "backend-domain-data",
+    "title": "SmartZ.Domain, SmartZ.Data e Persistência",
+    "route": "/docs/backend-domain-data"
+  },
+  "next": {
+    "id": "integracoes-workers",
+    "title": "Integrações Externas, Mensageria e Workers",
+    "route": "/docs/integracoes-workers"
+  }
+}

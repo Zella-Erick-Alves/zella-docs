@@ -1,0 +1,83 @@
+{
+  "id": "arquitetura-web-e-api-integrados",
+  "title": "Como WEB Feature-Based e API CQRS Trabalham Juntos",
+  "section": "arquitetura",
+  "sectionLabel": "Arquitetura",
+  "order": 3,
+  "summary": "Complementaridade entre Feature-Based (WEB) e CQRS (API), rastreamento ponta a ponta de OrdemPesagem e guias práticos A (leitura), B (escrita) e C (operação protegida).",
+  "tags": [
+    "full-stack",
+    "feature-based",
+    "cqrs",
+    "guias-praticos",
+    "ordem-pesagem"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Padrões Complementares, Não Concorrentes\n\n- **Feature-Based (WEB e Application/Features)** resolve **onde organizar o código** por domínio de negócio.\n- **CQRS (API / Application)** resolve **como estruturar e isolar operações** de leitura e escrita.\n\nUm modelo TypeScript em `WEB/src/app/features/<modulo>/models/` representa o **contrato JSON HTTP** consumido pela tela — **não** presume correspondência 1:1 com uma entidade de `SmartZ.Domain` ou um `Result` interno da `Application`.\n\n## Corte Vertical Real: `OrdemPesagem` (Módulo Balança)\n\n```mermaid Fluxo Ponta a Ponta — Feature OrdemPesagem (WEB -> API -> Application -> Data)\nsequenceDiagram\n  participant R as WEB Route (/balanca/ordem-pesagem)\n  participant C as OrdemPesagem Component (Angular 21)\n  participant S as OrdemPesagemService (HttpClient)\n  participant E as API Endpoint (/api/v1/OrdemPesagem)\n  participant M as SmartZ.Mediator (Behaviors)\n  participant H as Command/Query Handler + Escopo Estabelecimento\n  participant D as SmartZDbContext / SQL Server\n\n  R->>C: DefaultGuard valida OrdemPesagem:Consultar + ObterMenu\n  C->>S: Chama operação HTTP (cookie smartz.token)\n  S->>E: GET/POST /api/v1/OrdemPesagem\n  E->>E: RequireClaimPermission(\"OrdemPesagem\", ...)\n  E->>M: Send(Command ou Query, ct)\n  M->>H: Tracing -> Logging -> Validation -> Transaction\n  H->>D: Valida TodosEstabelecimentos / Estabelecimentos + persiste/consulta\n  D-->>E: Resultado + AuditLogInterceptor\n  E-->>S: 2xx { dados, notificacoes } ou RFC 9457 Problem Details\n  S-->>C: Atualiza UI / Feedback traduzido (Transloco)\n```\n\n## Guias Práticos de Implementação (Exemplos Didáticos)\n\n> Os passos abaixo consolidam o fluxo real exigido pelas regras do ZELLA para novas entregas.\n\n### Guia A — Nova Página de Leitura (Query)\n\n1. **Backend:** crie `<Operacao>Query : IQuery<TResult>` e `<Operacao>QueryHandler` em `API/SmartZ.Application/Features/<Modulo>/...`, aplicando `EscopoVisualizacaoUsuario` quando houver filtro por estabelecimento.\n2. **Endpoint:** mapeie `group.MapGet(...)` em `API/SmartZ.API/Endpoints/<Modulo>/` com `.RequireClaimPermission(\"<Recurso>\", \"Consultar\")`, retornando `Resultado(...)`.\n3. **Frontend:** crie modelo em `features/<modulo>/models/`, service HTTP, página com 3 arquivos (`.ts`/`.html`/`.scss`) e rota lazy-loaded com `DefaultGuard` + `data.claims`.\n4. **Testes:** teste unitário do QueryHandler (xUnit), integração HTTP (`WebApplicationFactory` + Testcontainers) e spec Vitest no WEB.\n\n### Guia B — Nova Operação de Escrita (Command)\n\n1. **Backend:** crie `<Operacao>Command : ICommand<TResult>, ITransactionalCommand`, `<Operacao>CommandValidator` (FluentValidation com `IStringLocalizer<SharedResources>`) e Handler em `SmartZ.Application/Features/<Modulo>/`.\n2. **Persistência:** use repositórios sobre `SmartZDbContext` (sem criar `IUnitOfWork`); o `TransactionBehavior` gerencia commit/rollback e auditoria.\n3. **Frontend:** formulário reativo herdando/validando permissões, tratamento de `Problem Details` via `errorInterceptor` e feedback traduzido nos 4 idiomas (`pt`, `en`, `es`, `fr`).\n\n### Guia C — Nova Funcionalidade Protegida\n\n1. **Defina ou reutilize a claim** (`ClaimPerfilAcesso` / seeding `CarregaPerfilAcessoADM`).\n2. **Proteja a API primeiro:** `.RequireAuthorization()` + `.RequireClaimPermission(...)` (ou `.RequireExactClaimPermission(...)`) + validação de estabelecimento no Handler.\n3. **Ajuste a UX no WEB:** `DefaultGuard` + `data.claims` na rota e `ClaimHelperService` (`validarClaims` / `CrudFooterComponent`) para ocultar ou desabilitar ações.\n4. **Atualize a rastreabilidade no `ZELLA-DOCS`:** execute `npm run docs:auth:scan && npm run docs:auth:validate && npm run docs:auth:report`.",
+  "toc": [
+    {
+      "id": "padroes-complementares-nao-concorrentes",
+      "text": "Padrões Complementares, Não Concorrentes",
+      "level": 2
+    },
+    {
+      "id": "corte-vertical-real-ordempesagem-modulo-balanca",
+      "text": "Corte Vertical Real: OrdemPesagem (Módulo Balança)",
+      "level": 2
+    },
+    {
+      "id": "guias-praticos-de-implementacao-exemplos-didaticos",
+      "text": "Guias Práticos de Implementação (Exemplos Didáticos)",
+      "level": 2
+    },
+    {
+      "id": "guia-a-nova-pagina-de-leitura-query",
+      "text": "Guia A — Nova Página de Leitura (Query)",
+      "level": 3
+    },
+    {
+      "id": "guia-b-nova-operacao-de-escrita-command",
+      "text": "Guia B — Nova Operação de Escrita (Command)",
+      "level": 3
+    },
+    {
+      "id": "guia-c-nova-funcionalidade-protegida",
+      "text": "Guia C — Nova Funcionalidade Protegida",
+      "level": 3
+    }
+  ],
+  "sources": [
+    {
+      "path": "WEB/src/app/features/balanca/ordem-pesagem/ordem-pesagem.routes.ts",
+      "note": "Rotas protegidas por DefaultGuard e claims OrdemPesagem:Consultar/Adicionar/Atualizar"
+    },
+    {
+      "path": "API/SmartZ.API/Endpoints/Balanca/",
+      "note": "Minimal APIs /api/v1/OrdemPesagem com RequireClaimPermission"
+    },
+    {
+      "path": "API/SmartZ.Application/Features/Balanca/",
+      "note": "35 Commands, 53 Queries, 89 Handlers e isolamento por Estabelecimento"
+    },
+    {
+      "path": "API/SmartZ.Domain/Models/Balanca/",
+      "note": "34 arquivos de entidades de domínio da balança"
+    }
+  ],
+  "related": [
+    "frontend-feature-based-conceito",
+    "backend-cqrs-conceito-e-pratica",
+    "seguranca-claims-permissoes"
+  ],
+  "prev": {
+    "id": "arquitetura-dependencias",
+    "title": "Mapa de Dependências entre Projetos",
+    "route": "/docs/arquitetura-dependencias"
+  },
+  "next": {
+    "id": "arquitetura-configuracoes-ambientes",
+    "title": "Configurações, Feature Toggles e Ambientes",
+    "route": "/docs/arquitetura-configuracoes-ambientes"
+  }
+}

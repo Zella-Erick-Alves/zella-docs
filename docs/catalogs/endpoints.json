@@ -1,0 +1,152 @@
+[
+  {
+    "module": "Configuracao",
+    "version": "v1",
+    "fileCount": 41,
+    "baseRoutes": ["/api/v1/Autenticacao", "/api/v1/Usuario", "/api/v1/PerfilAcesso", "/api/v1/CentralIntegracoes", "/api/v1/Mensageria", "/api/v1/Monitoramento", "/api/v1/TicketImpressao", "/api/v1/RegistroLog"],
+    "authPolicy": "RequireAuthorization + AllowAnonymous parcial (Autenticacao/Token/PoliticaSenha/Autonomo) + RateLimiter Autenticacao (10/min)",
+    "notes": "Maior módulo da API; engloba segurança, mensageria, IoT/autônomos, tabelas auxiliares e logs.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Configuracao/",
+    "relatedDocId": "seguranca-autenticacao-autorizacao"
+  },
+  {
+    "module": "Processos",
+    "version": "v1",
+    "fileCount": 38,
+    "baseRoutes": ["/api/v1/AnaliseEtanol", "/api/v1/RegraCodif", "/api/v1/ClassificacaoGraos", "/api/v1/OrdensRecebimento", "/api/v1/LoteAcucar", "/api/v1/ProducaoLevedura", "/api/v1/Checklist"],
+    "authPolicy": "RequireAuthorization + RequireClaimPermission",
+    "notes": "37 classes de endpoints para etanol, grãos, açúcar, bagaço, levedura, transbordo e checklists.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Processos/",
+    "relatedDocId": "backend-smartz-api"
+  },
+  {
+    "module": "Logistica",
+    "version": "v1",
+    "fileCount": 30,
+    "baseRoutes": ["/api/v1/Agendamento", "/api/v1/Janela", "/api/v1/Kanban", "/api/v1/Contrato", "/api/v1/Cliente", "/api/v1/Fornecedor", "/api/v1/Material", "/api/v1/FluxoProcesso"],
+    "authPolicy": "RequireAuthorization + RequireClaimPermission",
+    "notes": "Core de agendamentos, janelas, cotas, workflows, romaneios e entidades logísticas.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Logistica/",
+    "relatedDocId": "backend-application-cqrs"
+  },
+  {
+    "module": "Integracao",
+    "version": "v1/v2",
+    "fileCount": 23,
+    "baseRoutes": ["/api/v1/IntegraAgendamento", "/api/v2/integracao/agendamento", "/api/v1/FaturamentoSap", "/api/v1/IntegracaoBlipAutoatendimento", "/api/v1/RumoLogs", "/api/v1/Zio"],
+    "authPolicy": "RequireAuthorization / Claim UsuarioClaims:IntegraAgendamento / RateLimiter Blip (30/min)",
+    "notes": "Inclui endpoints V2 em Endpoints/Integracao/V2/. IntegracaoParceirosSapEndpoints.cs existe mas não é mapeado.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Integracao/",
+    "relatedDocId": "integracoes-workers"
+  },
+  {
+    "module": "Frota",
+    "version": "v1",
+    "fileCount": 23,
+    "baseRoutes": ["/api/v1/Motorista", "/api/v1/Veiculo", "/api/v1/Vagao", "/api/v1/ConjuntoFerroviario", "/api/v1/Transportador", "/api/v1/Equipamento"],
+    "authPolicy": "RequireAuthorization + RequireClaimPermission",
+    "notes": "Cadastros rodoviários e ferroviários, composições, compartimentos e identificações.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Frota/",
+    "relatedDocId": "frontend-features-catalogo"
+  },
+  {
+    "module": "Organizacao",
+    "version": "v1",
+    "fileCount": 11,
+    "baseRoutes": ["/api/v1/Empresa", "/api/v1/Estabelecimento", "/api/v1/Local", "/api/v1/PerfilLocal", "/api/v1/Entidade"],
+    "authPolicy": "RequireAuthorization + RequireClaimPermission",
+    "notes": "Estrutura organizacional, grupos e locais operacionais.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Organizacao/",
+    "relatedDocId": "backend-domain-data"
+  },
+  {
+    "module": "Dashboards",
+    "version": "v1",
+    "fileCount": 10,
+    "baseRoutes": ["/api/v1/Cockpit", "/api/v1/DashboardEsg", "/api/v1/DigitalTwin", "/api/v1/GestaoFila", "/api/v1/OperacaoPatio", "/api/v1/MonitorAutomacao"],
+    "authPolicy": "RequireAuthorization",
+    "notes": "Painéis gerenciais, indicadores de performance e Digital Twin.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Dashboards/",
+    "relatedDocId": "frontend-features-catalogo"
+  },
+  {
+    "module": "Balanca",
+    "version": "v1",
+    "fileCount": 6,
+    "baseRoutes": ["/api/v1/OrdemPesagem", "/api/v1/OrdemPesagemFerroviaria", "/api/v1/RegistroPeso", "/api/v1/Escalation", "/api/v1/EscalationWorkflow"],
+    "authPolicy": "RequireAuthorization",
+    "notes": "Operações de pesagem rodoviária/ferroviária e escalation.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Balanca/",
+    "relatedDocId": "backend-smartz-api"
+  },
+  {
+    "module": "IA",
+    "version": "v1",
+    "fileCount": 5,
+    "baseRoutes": ["/api/v1/Chat", "/api/v1/ZecaProxy", "/api/v1/ZecaAccessTicket", "/api/v1/IaConsulta", "/api/v1/AutoatendimentoAgendamento"],
+    "authPolicy": "RequireAuthorization / Policy Autoatendimento (smartz.action.scope=appointment:create:self) + RateLimiter (10/min)",
+    "notes": "Tickets HMAC para ZECA, consultas IA e autoatendimento de motoristas.",
+    "sourcePath": "API/SmartZ.API/Endpoints/IA/",
+    "relatedDocId": "integracoes-workers"
+  },
+  {
+    "module": "Sistema",
+    "version": "v1",
+    "fileCount": 4,
+    "baseRoutes": ["/api/v1/ImagensSistema", "/api/v1/EventosSistema", "/api/v1/ParametrosSistema", "/api/v1/CamposComplementares"],
+    "authPolicy": "RequireAuthorization + AllowAnonymous parcial (ImagensSistema/ParametrosSistema)",
+    "notes": "Parâmetros globais, imagens e campos complementares.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Sistema/",
+    "relatedDocId": "backend-smartz-api"
+  },
+  {
+    "module": "Documentos",
+    "version": "v1",
+    "fileCount": 3,
+    "baseRoutes": ["/api/v1/DocumentosAnexo", "/api/v1/RegrasDocumento", "/api/v1/Sefaz"],
+    "authPolicy": "RequireAuthorization",
+    "notes": "Gestão documental, conformidade e integração SEFAZ NF-e/CT-e.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Documentos/",
+    "relatedDocId": "integracoes-workers"
+  },
+  {
+    "module": "Observability & HealthChecks",
+    "version": "v1",
+    "fileCount": 3,
+    "baseRoutes": ["/health", "/alive", "/api/v1/HealthCheck", "/api/v1/HealthCheck/liveness", "/api/v1/HealthCheck/readiness", "/api/v1/observability", "/api/v1/monitoramento/tecnico"],
+    "authPolicy": "AllowAnonymous (/health, /alive, /HealthCheck*, /observability); RequireExactClaimPermission em /monitoramento/tecnico",
+    "notes": "Sondas de liveness/readiness, saúde SQL/Mensageria e endpoints da Central de Monitoramento.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Observability/",
+    "relatedDocId": "arquitetura-classes-base-toasts-endpoints"
+  },
+  {
+    "module": "OpenAPI / Swagger / Scalar",
+    "version": "v1/v2",
+    "fileCount": 1,
+    "baseRoutes": ["/scalar/v1", "/openapi/v1.json", "/openapi/v2.json", "/swagger/v1/swagger.json", "/swagger/v2/swagger.json"],
+    "authPolicy": "Somente ambiente Development (app.Environment.IsDevelopment())",
+    "notes": "SmartZ API Hub via Scalar (v1 Principal e v2 Integrações Externas) + redirects legados /swagger/*.",
+    "sourcePath": "API/SmartZ.API/Configuration/SwaggerConfig.cs",
+    "relatedDocId": "arquitetura-classes-base-toasts-endpoints"
+  },
+  {
+    "module": "Importacoes",
+    "version": "v1",
+    "fileCount": 1,
+    "baseRoutes": ["/api/v1/importacoes"],
+    "authPolicy": "RequireAuthorization + multi-claim RequireClaimPermission",
+    "notes": "Mapeado exclusivamente quando TipoBanco == sqlserver.",
+    "sourcePath": "API/SmartZ.API/Endpoints/Importacoes/",
+    "relatedDocId": "devops-cicd-infraestrutura"
+  },
+  {
+    "module": "Relatorios",
+    "version": "v1",
+    "fileCount": 1,
+    "baseRoutes": ["/api/v1/Relatorios"],
+    "authPolicy": "RequireAuthorization",
+    "notes": "Geração de relatórios operacionais e dinâmicos.",
+    "sourcePath": "API/SmartZ.API/Endpoints/RelatoriosEndpoints.cs",
+    "relatedDocId": "frontend-features-catalogo"
+  }
+]

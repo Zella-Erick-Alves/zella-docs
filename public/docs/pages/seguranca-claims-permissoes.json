@@ -1,0 +1,82 @@
+{
+  "id": "seguranca-claims-permissoes",
+  "title": "Claims, Permissões, Roles, Policies e Matriz WEB × API",
+  "section": "seguranca",
+  "sectionLabel": "Segurança",
+  "order": 2,
+  "summary": "Mapeamento completo dos mecanismos de autorização no WEB e na API do ZELLA, isolamento contextual por estabelecimento, fluxo de autorização e acesso ao catálogo interativo.",
+  "tags": [
+    "seguranca",
+    "claims",
+    "permissoes",
+    "policies",
+    "guards",
+    "matriz"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Acesso aos Catálogos Interativos\n\nOs dados reais extraídos automaticamente de `ZELLA/WEB` e `ZELLA/API` estão disponíveis em três visões navegáveis:\n\n- [Catálogo de Claims, Policies, Roles e Regras Contextuais](/seguranca/claims) — **136 permissões** com usos detalhados no WEB e na API.\n- [Matriz Cruzada WEB × API](/seguranca/matriz) — **297 relações** com linhas expansíveis e busca por tela, endpoint, módulo, claim ou Command/Query.\n- [Divergências e Achados de Autorização](/seguranca/divergencias) — **17 achados** classificados por severidade (`HIGH`, `MEDIUM`, `LOW`, `INFO`).\n\n## Arquitetura Real de Autorização no ZELLA\n\nDiferente de implementações baseadas em `IAuthorizationHandler` ou diretivas Angular customizadas, o ZELLA utiliza um modelo próprio comprovado no código:\n\n| Camada | Mecanismo Real Implementado | Evidência |\n|---|---|---|\n| **Definição de Claims** | Tabela `ClaimPerfilAcesso` (`ClaimType`, `ClaimValue` separado por vírgula) + seeding dinâmico sobre entidades `Entity` em `ModelBuilderExtensions.CarregaPerfilAcessoADM` + `ClaimTipoDocumento` (`DocumentoAnexo.Tipo.<guid>`) | `API/SmartZ.Domain/Models/Seguranca/ClaimPerfilAcesso.cs` |\n| **JWT** | `JwtTokenGenerator` emite apenas identidade (`NameIdentifier`, `Email`, `Name`, `sub`); claims de permissão são resolvidas do banco/cache (`UserClaims_{userId}`, 5 min) | `API/SmartZ.API/Services/Seguranca/JwtTokenGenerator.cs` |\n| **ASP.NET Policies** | Apenas **1 policy** registrada (`AutoatendimentoAgendamento`, exigindo esquema `SmartZ.Autoatendimento` + `smartz.action.scope = appointment:create:self`). Zero `IAuthorizationHandler` e zero `FallbackPolicy`. | `API/SmartZ.API/Configuration/Authentication.cs` |\n| **API Endpoints** | Minimal API `IEndpointFilter`: `.RequireClaimPermission(...)` (substring `Contains`, suportando alternativas `OR`), `.RequireExactClaimPermission(...)`, `.AddEndpointFilter<PerfilIaEndpointFilter>()` | `API/SmartZ.API/Extensions/Claims/ClaimsEndpointFilterExtensions.cs` |\n| **Isolamento Contextual** | `EscopoVisualizacaoUsuario` + flags `TodosEstabelecimentos`, `TodosClientes`, `TodosFornecedores`, `TodosTransportadores`, `TodosMateriais` em **108 arquivos** da `Application` | `API/SmartZ.Application/Common/Authorization/EscopoVisualizacaoUsuario.cs` |\n| **WEB Rotas & Menus** | 5 Guards (`DefaultGuard`, `BaseGuard`, `monitoramentoCentralGuard`, `ImportacoesAcessoGuard`, `MenuDashboardGuard`), 270 ocorrências `data.claims: [{ nome, valor }]` e filtro de menu via `GET /api/v1/Usuario/ObterMenu` | `WEB/src/app/core/guards/base.guard.ts` |\n| **WEB UI (Botões & Campos)** | Zero diretivas customizadas; enforcement centralizado em `ClaimHelperService`, `BaseFormComponent.setValidationForm` (desabilita `FormGroup`), `ListarBaseComponent`, `HeaderListagemComponent` e `CrudFooterComponent` | `WEB/src/app/shared/services/claim-helper.service.ts` |\n\n## Fluxo Completo de Autorização (WEB → API → Application)\n\n```mermaid Fluxo Real de Autorização no ZELLA\nflowchart TD\n  U[\"Usuário autenticado (cookie smartz.token)\"] --> G{\"DefaultGuard / BaseGuard\"}\n  G -->|\"Sem sessão\"| L[\"Redireciona /autenticacao/login\"]\n  G -->|\"Sem data.claims[0] ou fora de ObterMenu\"| D[\"Redireciona /acesso-nao-permitido\"]\n  G -->|\"Autorizado\"| T[\"Tela Angular (Feature)\"]\n  T --> UI{\"ClaimHelperService / BaseForm / CrudFooter\"}\n  UI -->|\"HIDDEN / DISABLED\"| F[\"Botão oculto ou FormGroup desabilitado\"]\n  UI -->|\"Permitido\"| H[\"HttpClient (withCredentials: true)\"]\n  H --> A{\"SmartZ.API: JwtBearer + OnTokenValidated (Sessao)\"}\n  A -->|\"401\"| R[\"errorInterceptor -> refresh token\"]\n  A -->|\"Autenticado\"| E{\"RequireClaimPermission / Policy / PerfilIaFilter\"}\n  E -->|\"403\"| P[\"RFC 9457 Problem Details (403)\"]\n  E -->|\"Permitido\"| S[\"Application Handler + EscopoVisualizacaoUsuario\"]\n  S --> OK[\"Execução autorizada no escopo do estabelecimento\"]\n```\n\n## Principais Divergências Confirmadas no Código\n\n1. **`DigitalTwinHub` sem `[Authorize]`:** único hub SignalR sem atributo declarativo de autenticação.\n2. **49 rotas sem metadata explícita:** por não existir `FallbackPolicy`, rotas sem `.RequireAuthorization()` ou `.AllowAnonymous()` exigem revisão semântica (parte usa headers customizados como `X-SmartZ-Integration-Key` no Blip).\n3. **`IsInRole` vs JWT sem roles:** `TiposMovimentacaoEndpoints.cs` consulta `IUsuarioAPI.ValidarPermissao(\"ADMINISTRADOR_...\")`, mas `JwtTokenGenerator` não inclui claims de role.\n4. **Comparação por substring e assimetria `SmartzAdm`:** `BaseGuard` e `ValidateUserClaimsAsync` usam `includes`/`Contains`, e `BaseFormComponent.verificarClaim` não aplica bypass `SmartzAdm` como `ClaimHelperService.validarClaims`.",
+  "toc": [
+    {
+      "id": "acesso-aos-catalogos-interativos",
+      "text": "Acesso aos Catálogos Interativos",
+      "level": 2
+    },
+    {
+      "id": "arquitetura-real-de-autorizacao-no-zella",
+      "text": "Arquitetura Real de Autorização no ZELLA",
+      "level": 2
+    },
+    {
+      "id": "fluxo-completo-de-autorizacao-web-api-application",
+      "text": "Fluxo Completo de Autorização (WEB → API → Application)",
+      "level": 2
+    },
+    {
+      "id": "principais-divergencias-confirmadas-no-codigo",
+      "text": "Principais Divergências Confirmadas no Código",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "API/SmartZ.API/Extensions/Claims/ClaimsEndpointFilterExtensions.cs",
+      "symbol": "RequireClaimPermission",
+      "note": "Minimal API IEndpointFilter para validação de claims (substring e exata)"
+    },
+    {
+      "path": "API/SmartZ.API/Extensions/Claims/CustomAuthorization.cs",
+      "symbol": "ValidateUserClaimsAsync",
+      "note": "Resolução de claims via PerfilAcesso com IMemoryCache de 5 minutos"
+    },
+    {
+      "path": "API/SmartZ.Application/Common/Authorization/EscopoVisualizacaoUsuario.cs",
+      "symbol": "EscopoVisualizacaoUsuario",
+      "note": "Isolamento contextual por Estabelecimento, Cliente, Fornecedor, Transportador e Material"
+    },
+    {
+      "path": "WEB/src/app/core/guards/base.guard.ts",
+      "symbol": "BaseGuard",
+      "note": "Validação de data.claims[0] e menu retornado por GET /api/v1/Usuario/ObterMenu"
+    },
+    {
+      "path": "WEB/src/app/shared/services/claim-helper.service.ts",
+      "symbol": "ClaimHelperService",
+      "note": "validarClaims, deveDesabilitarFormulario, obterClaimDaRota e possuiPermissaoNaRota"
+    }
+  ],
+  "related": [
+    "seguranca-autenticacao-autorizacao",
+    "arquitetura-web-e-api-integrados"
+  ],
+  "prev": {
+    "id": "seguranca-autenticacao-autorizacao",
+    "title": "Segurança, Autenticação e Autorização",
+    "route": "/docs/seguranca-autenticacao-autorizacao"
+  },
+  "next": {
+    "id": "devops-cicd-infraestrutura",
+    "title": "DevOps, CI/CD e Infraestrutura",
+    "route": "/docs/devops-cicd-infraestrutura"
+  }
+}

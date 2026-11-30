@@ -1,0 +1,97 @@
+[
+  {
+    "id": "c4-contexto",
+    "title": "Contexto do Sistema ZELLA (C4 Simplificado)",
+    "category": "Arquitetura",
+    "description": "Atores, frontend Angular 21, backend SmartZ.API (.NET 10), bancos de dados e integrações externas comprovadas.",
+    "accessibleSummary": "Operadores e motoristas acessam o ZELLA WEB (Angular 21), que se comunica via REST JSON e SignalR com a SmartZ.API (.NET 10). A API persiste em SQL Server (padrão) ou Oracle e integra-se com SAP/Node-RED, Rumo, Conecta, SEFAZ, ZECA AI/OCR e SMTP/Blip.",
+    "status": "verified",
+    "docId": "arquitetura-visao-geral",
+    "sources": [
+      { "path": "API/SmartZ.API/Program.cs" },
+      { "path": "WEB/src/app/app.config.ts" }
+    ],
+    "mermaid": "flowchart LR\n  User[\"Operadores / Gestores / Transportadoras\"] -->|\"HTTPS / Cookie JWT + SignalR\"| WEB[\"ZELLA WEB (Angular 21)\"]\n  Driver[\"Motoristas (Autoatendimento)\"] -->|\"Link Blip / WhatsApp\"| WEB\n  WEB -->|\"REST JSON / Problem Details / SignalR\"| API[\"SmartZ.API (.NET 10)\"]\n  API -->|\"EF Core / Dapper\"| DB[(\"SQL Server (Padrão) / Oracle\")]\n  API -->|\"HTTP + Polly / Outbox\"| SAP[\"SAP / Node-RED / Talend\"]\n  API -->|\"HTTP / Outbox\"| RUMO[\"Rumo / Conecta / ZIO / Balanças\"]\n  API -->|\"Zeus.Net\"| SEFAZ[\"SEFAZ (NF-e / CT-e)\"]\n  API -->|\"HMAC Tickets / HTTP\"| ZECA[\"ZECA AI / OCR\"]\n  API -->|\"SMTP / Blip HTTP\"| MSG[\"E-mail / WhatsApp\"]"
+  },
+  {
+    "id": "project-dependencies",
+    "title": "Grafo de Dependências entre Projetos .NET 10",
+    "category": "Arquitetura",
+    "description": "Referências ProjectReference reais da solution SmartZ.sln, destacando os 3 projetos folha e a exceção Application -> Data.",
+    "accessibleSummary": "SmartZ.AppHost referencia SmartZ.API. SmartZ.API referencia Application, Data, Domain, Mediator, SqlServer.Migrations, Oracle.Migrations e ServiceDefaults. Application referencia Domain, Mediator, TransactionAbstractions e mantém exceção para Data devido ao TransactionBehavior.",
+    "status": "verified",
+    "docId": "arquitetura-dependencias",
+    "sources": [
+      { "path": "API/SmartZ.sln" },
+      { "path": "docs/architecture/decisions/adr-2026-11-unit-of-work-smartz.md" }
+    ],
+    "mermaid": "flowchart TD\n  AppHost[\"SmartZ.AppHost\"] --> API[\"SmartZ.API\"]\n  API --> Application[\"SmartZ.Application\"]\n  API --> Data[\"SmartZ.Data\"]\n  API --> Domain[\"SmartZ.Domain\"]\n  API --> Mediator[\"SmartZ.Mediator\"]\n  API --> SqlMig[\"SmartZ.SqlServer.Migrations\"]\n  API --> OraMig[\"SmartZ.Oracle.Migrations\"]\n  API --> SvcDef[\"SmartZ.ServiceDefaults\"]\n  Application --> Domain\n  Application -. \"Exceção ADR UoW\" .-> Data\n  Application --> Mediator\n  Application --> TxAbs[\"SmartZ.TransactionAbstractions\"]\n  Data --> Domain\n  Data --> Mediator\n  Data --> TxAbs\n  Domain --> Mediator\n  SqlMig --> Data\n  OraMig --> Data"
+  },
+  {
+    "id": "http-pipeline",
+    "title": "Pipeline HTTP Real da SmartZ.API",
+    "category": "Backend",
+    "description": "Ordem efetiva dos middlewares configurados em API/SmartZ.API/Program.cs (linhas 147-215).",
+    "accessibleSummary": "Requisições entram em UseForwardedHeaders, SerilogRequestLogging, RequestCorrelationMiddleware, UseLocalization, UseExceptionHandler, AspireHttpBodyCapture, UseRouting, CORS, StatusCodePages, EventHandlerMiddleware, StaticFiles, Authentication, TransactionExecutionContextMiddleware, Authorization, Hangfire condicional, RateLimiter, Health/OpenAPI, Minimal APIs e 4 SignalR Hubs.",
+    "status": "verified",
+    "docId": "backend-smartz-api",
+    "sources": [{ "path": "API/SmartZ.API/Program.cs" }],
+    "mermaid": "flowchart TD\n  M1[\"1. ForwardedHeaders + SerilogRequestLogging\"] --> M2[\"2. RequestCorrelationMiddleware (X-Correlation-ID)\"]\n  M2 --> M3[\"3. UseLocalization (antes do ExceptionHandler)\"]\n  M3 --> M4[\"4. UseExceptionHandler (RFC 9457 Problem Details)\"]\n  M4 --> M5[\"5. UseRouting + CORS + StatusCodePages\"]\n  M5 --> M6[\"6. Authentication -> TransactionExecutionContext -> Authorization\"]\n  M6 --> M7[\"7. Hangfire (condicional) + RateLimiter\"]\n  M7 --> M8[\"8. Minimal APIs (14 módulos) + 4 SignalR Hubs\"]"
+  },
+  {
+    "id": "cqrs-pipeline",
+    "title": "Fluxo CQRS e Pipeline Behaviors (SmartZ.Mediator)",
+    "category": "Backend",
+    "description": "Sequência de execução de Commands e Queries através de Tracing, Logging, Validation e TransactionBehavior.",
+    "accessibleSummary": "O Endpoint envia o Command ou Query via SmartZ.Mediator. O fluxo atravessa TracingBehavior, LoggingBehavior, ValidationBehavior (FluentValidation localizado) e TransactionBehavior (para ITransactionalCommand), executa o Handler e realiza commit ou rollback com disparo de notificações pós-commit.",
+    "status": "verified",
+    "docId": "backend-application-cqrs",
+    "sources": [
+      { "path": "API/SmartZ.Application/DependencyInjection.cs" },
+      { "path": "API/SmartZ.Application/Common/Behaviors/TransactionBehavior.cs" }
+    ],
+    "mermaid": "sequenceDiagram\n  participant Ep as Endpoint\n  participant Tr as TracingBehavior\n  participant Log as LoggingBehavior\n  participant Val as ValidationBehavior\n  participant Tx as TransactionBehavior\n  participant Hnd as Handler\n  Ep->>Tr: Send(request)\n  Tr->>Log: Activity SmartZ.Mediator\n  Log->>Val: LogContext + Timer\n  Val->>Tx: FluentValidation\n  Tx->>Hnd: ITransactionExecutor (se ITransactionalCommand)\n  Hnd-->>Tx: Response\n  Tx-->>Ep: Commit + PostCommitQueue ou Rollback"
+  },
+  {
+    "id": "web-auth-refresh",
+    "title": "Autenticação Cookie HttpOnly e Refresh 401 no WEB",
+    "category": "Frontend",
+    "description": "Inicialização da sessão via /api/v1/Autenticacao/me, proteção de rotas e fila única de refresh de token no errorInterceptor.",
+    "accessibleSummary": "No startup, o app chama Autenticacao/me com credenciais de cookie para hidratar SessionService e conectar o SignalR. Em caso de HTTP 401, errorInterceptor enfileira requisições e chama atualizarToken antes de reexecutar ou redirecionar para login.",
+    "status": "verified",
+    "docId": "frontend-features-catalogo",
+    "sources": [
+      { "path": "WEB/src/app/app.config.ts" },
+      { "path": "WEB/src/app/core/interceptors/error.interceptor.ts" }
+    ],
+    "mermaid": "sequenceDiagram\n  participant App as App Initializer\n  participant Int as errorInterceptor\n  participant API as SmartZ.API\n  App->>API: GET /api/v1/Autenticacao/me (cookie smartz.token)\n  API-->>App: 200 Usuário + Claims\n  API-->>Int: 401 em chamada subsequente\n  Int->>API: Refresh Token (fila única)\n  API-->>Int: Novo cookie HttpOnly\n  Int->>API: Reexecuta request original"
+  },
+  {
+    "id": "outbox-mensageria",
+    "title": "Mensageria Assíncrona com Outbox e Workers",
+    "category": "Integrações",
+    "description": "Persistência de OutboxMensagem na mesma transação SQL e despacho assíncrono via SMTP e Blip WhatsApp.",
+    "accessibleSummary": "O Handler grava entidade e OutboxMensagem na mesma transação SQL. OutboxMensageriaWorker processa mensagens pendentes e DisparoMensageriaWorker envia e-mail SMTP ou WhatsApp Blip, atualizando status e métricas.",
+    "status": "verified",
+    "docId": "integracoes-workers",
+    "sources": [
+      { "path": "API/SmartZ.API/Extensions/BackgroundServicesExtensions.cs" },
+      { "path": "API/SmartZ.Data/Mappings/Mensageria/OutboxMensagemMapping.cs" }
+    ],
+    "mermaid": "sequenceDiagram\n  participant H as Handler\n  participant DB as SQL Server (OutboxMensagem)\n  participant OutW as OutboxMensageriaWorker\n  participant DispW as DisparoMensageriaWorker\n  participant Ext as SMTP / Blip\n  H->>DB: Grava domínio + OutboxMensagem\n  OutW->>DB: Seleciona pendentes\n  DispW->>Ext: Dispara E-mail / WhatsApp\n  Ext-->>DispW: Resultado\n  DispW->>DB: Atualiza status e métricas"
+  },
+  {
+    "id": "cicd-iis",
+    "title": "Pipeline de Deploy Contínuo IIS (GitHub Actions)",
+    "category": "DevOps",
+    "description": "Fluxo real de publicação em Windows IIS no runner CI-ZELLA-GERAL com backup, criptografia de documentos e rollback.",
+    "accessibleSummary": "Push em stg ou prd dispara notificação Teams, dotnet publish net10.0, stop do AppPool IIS, backup zip, robocopy, provisionamento de criptografia de documentos, start do AppPool e healthcheck. No QAS, o sucesso encadeia a validação do iframe ZECA e o deploy do WEB.",
+    "status": "partial",
+    "docId": "devops-cicd-infraestrutura",
+    "sources": [
+      { "path": ".github/workflows/pipeline-prd-api.yml" },
+      { "path": ".github/workflows/pipeline-stg-web.yml" }
+    ],
+    "mermaid": "flowchart LR\n  Push[\"Push stg / prd\"] --> Api[\"deploy-api (CI-ZELLA-GERAL)\"]\n  Api --> Backup[\"Stop AppPool + Backup .zip + robocopy\"]\n  Backup --> Crypto[\"Gerenciar-CriptografiaDocumentos.ps1\"]\n  Crypto --> Check[\"Start AppPool + HealthCheck\"]\n  Check -->|\"Erro\"| Rollback[\"Rollback .zip\"]\n  Check -->|\"QAS OK\"| Web[\"Gate iframe ZECA -> deploy-web IIS\"]"
+  }
+]

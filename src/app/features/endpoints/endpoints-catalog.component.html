@@ -1,0 +1,66 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Catálogo de Endpoints — SmartZ.API</h1>
+    <p>
+      14 módulos de Minimal APIs (198 arquivos em <code>API/SmartZ.API/Endpoints/</code>),
+      herdando de <code>EndpointBase</code> com envelope <code>&#123; dados, notificacoes &#125;</code>
+      em 2xx e Problem Details RFC 9457 em erros. OpenAPI/Scalar disponível em ambiente
+      Development (<code>/openapi/v1.json</code> e <code>/openapi/v2.json</code>).
+    </p>
+
+    <div class="zd-toolbar">
+      <div class="zd-search-field">
+        <zd-icon name="search" [size]="15" />
+        <input
+          type="search"
+          placeholder="Filtrar por módulo, rota ou política de autorização..."
+          [value]="filter()"
+          (input)="onFilter($event)"
+          aria-label="Filtrar endpoints"
+        />
+      </div>
+      <span class="zd-count">{{ filtered().length }} módulos de endpoints</span>
+    </div>
+  </header>
+
+  <div class="zd-table-wrap">
+    <table class="zd-table">
+      <thead>
+        <tr>
+          <th>Módulo</th>
+          <th>Versão</th>
+          <th>Arquivos</th>
+          <th>Rotas Principais</th>
+          <th>Segurança</th>
+          <th>Observações & Origem</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ep of filtered(); track ep.module) {
+          <tr>
+            <td>
+              <strong>{{ ep.module }}</strong>
+              <div>
+                <a [routerLink]="['/docs', ep.relatedDocId]" class="zd-inline-link">Ver docs</a>
+              </div>
+            </td>
+            <td><code>{{ ep.version }}</code></td>
+            <td>{{ ep.fileCount }}</td>
+            <td>
+              <div class="zd-routes">
+                @for (r of ep.baseRoutes; track r) {
+                  <code>{{ r }}</code>
+                }
+              </div>
+            </td>
+            <td>{{ ep.authPolicy }}</td>
+            <td>
+              <p class="zd-note">{{ ep.notes }}</p>
+              <code class="zd-src">{{ ep.sourcePath }}</code>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,179 @@
+<div class="zd-home">
+  <section class="zd-hero">
+    <div class="zd-hero__eyebrow">
+      <zd-icon name="layers" [size]="15" />
+      <span>Portal Independente de Arquitetura & Engenharia</span>
+    </div>
+    <h1 class="zd-hero__title">Documentação Técnica do Sistema ZELLA</h1>
+    <p class="zd-hero__lead">
+      Referência centralizada e fundamentada em evidências de código sobre a arquitetura real do
+      ZELLA: Frontend Angular 21 zoneless, Backend ASP.NET Core (.NET 10), CQRS com
+      <code>SmartZ.Mediator</code>, EF Core (SQL Server / Oracle), integrações, workers,
+      observabilidade, CI/CD IIS, ADRs e governança SDD.
+    </p>
+
+    <div class="zd-hero__actions">
+      <a routerLink="/docs/arquitetura-visao-geral" class="zd-btn zd-btn--primary">
+        <zd-icon name="book" [size]="16" />
+        <span>Visão Geral da Arquitetura</span>
+      </a>
+      <a routerLink="/explorar/modulos" class="zd-btn zd-btn--secondary">
+        <zd-icon name="boxes" [size]="16" />
+        <span>Explorar Módulos</span>
+      </a>
+      <a routerLink="/arquitetura/diagramas" class="zd-btn zd-btn--secondary">
+        <zd-icon name="layers" [size]="16" />
+        <span>Galeria de Diagramas</span>
+      </a>
+    </div>
+
+    @if (meta(); as m) {
+      <div class="zd-meta-strip">
+        <span>Commit fonte: <code>{{ m.sourceCommit.slice(0, 10) }}</code></span>
+        <span>Branch: <code>{{ m.sourceBranch }}</code></span>
+        <span>Data da análise: <strong>{{ m.analysisDate | zdDateBr }}</strong></span>
+        <span>Páginas: <strong>{{ m.pageCount }}</strong></span>
+        <span>Diagramas Mermaid: <strong>{{ m.diagramCount }}</strong></span>
+      </div>
+    }
+  </section>
+
+  <section class="zd-stats" aria-label="Indicadores do inventário ZELLA">
+    <a routerLink="/docs/arquitetura-dependencias" class="zd-stat-card">
+      <span class="zd-stat-card__value">15</span>
+      <span class="zd-stat-card__label">Projetos .NET 10 em <code>SmartZ.sln</code></span>
+      <span class="zd-stat-card__cta">Ver dependências</span>
+    </a>
+    <a routerLink="/docs/frontend-features-catalogo" class="zd-stat-card">
+      <span class="zd-stat-card__value">11</span>
+      <span class="zd-stat-card__label">Features Angular 21 em <code>WEB/</code></span>
+      <span class="zd-stat-card__cta">Ver features WEB</span>
+    </a>
+    <a routerLink="/explorar/endpoints" class="zd-stat-card">
+      <span class="zd-stat-card__value">198</span>
+      <span class="zd-stat-card__label">Arquivos de Minimal APIs (14 módulos)</span>
+      <span class="zd-stat-card__cta">Explorar endpoints</span>
+    </a>
+    <a routerLink="/docs/integracoes-workers" class="zd-stat-card">
+      <span class="zd-stat-card__value">15 + 3</span>
+      <span class="zd-stat-card__label">Workers ativos + 3 condicionais Hangfire</span>
+      <span class="zd-stat-card__cta">Ver integrações</span>
+    </a>
+    <a routerLink="/engenharia/decisoes" class="zd-stat-card">
+      <span class="zd-stat-card__value">12 / 4</span>
+      <span class="zd-stat-card__label">ADRs catalogados e 4 propostas pendentes</span>
+      <span class="zd-stat-card__cta">Explorar ADRs</span>
+    </a>
+    <a routerLink="/seguranca/matriz" class="zd-stat-card">
+      <span class="zd-stat-card__value">136 / 297</span>
+      <span class="zd-stat-card__label">Claims e relações na Matriz WEB × API</span>
+      <span class="zd-stat-card__cta">Abrir matriz</span>
+    </a>
+  </section>
+
+  <section class="zd-grid-section" aria-labelledby="quick-access-heading">
+    <h2 id="quick-access-heading">Trilhas de Navegação</h2>
+    <div class="zd-card-grid">
+      <a routerLink="/docs/frontend-arquitetura-angular" class="zd-card">
+        <div class="zd-card__head">
+          <zd-icon name="code" [size]="18" />
+          <zd-status-badge status="verified" />
+        </div>
+        <h3>Frontend Angular 21</h3>
+        <p>
+          Aplicação zoneless standalone, PrimeNG 21, Transloco (4 idiomas), interceptors,
+          SignalR e inventário das 11 features.
+        </p>
+      </a>
+
+      <a routerLink="/docs/backend-smartz-api" class="zd-card">
+        <div class="zd-card__head">
+          <zd-icon name="cpu" [size]="18" />
+          <zd-status-badge status="verified" />
+        </div>
+        <h3>Backend SmartZ.API</h3>
+        <p>
+          Pipeline HTTP real em 21 etapas, Minimal APIs com <code>EndpointBase</code>, Problem
+          Details RFC 9457, Scalar/OpenAPI e Health Checks.
+        </p>
+      </a>
+
+      <a routerLink="/docs/backend-application-cqrs" class="zd-card">
+        <div class="zd-card__head">
+          <zd-icon name="git-branch" [size]="18" />
+          <zd-status-badge status="verified" />
+        </div>
+        <h3>Application & CQRS</h3>
+        <p>
+          <code>SmartZ.Mediator</code> proprietário, ordem de behaviors
+          (<code>Tracing -> Logging -> Validation -> Transaction</code>) e estado do ADR CQRS.
+        </p>
+      </a>
+
+      <a routerLink="/docs/backend-domain-data" class="zd-card">
+        <div class="zd-card__head">
+          <zd-icon name="database" [size]="18" />
+          <zd-status-badge status="verified" />
+        </div>
+        <h3>Domain, Data & UoW</h3>
+        <p>
+          <code>SmartZDbContext</code>, <code>EfCoreTransactionExecutor</code>,
+          <code>AuditLogInterceptor</code>, Outbox, SQL Server e exceção Application -> Data.
+        </p>
+      </a>
+
+      <a routerLink="/docs/integracoes-workers" class="zd-card">
+        <div class="zd-card__head">
+          <zd-icon name="activity" [size]="18" />
+          <zd-status-badge status="verified" />
+        </div>
+        <h3>Integrações & Workers</h3>
+        <p>
+          SAP/Node-RED, Rumo, Conecta, SEFAZ, ZECA/OCR, Mensageria/Blip, Hangfire e distinção
+          entre componentes ativos e inativos.
+        </p>
+      </a>
+
+      <a routerLink="/docs/devops-cicd-infraestrutura" class="zd-card">
+        <div class="zd-card__head">
+          <zd-icon name="terminal" [size]="18" />
+          <zd-status-badge status="partial" />
+        </div>
+        <h3>DevOps, CI/CD & Testes</h3>
+        <p>
+          Deploy IIS em <code>CI-ZELLA-GERAL</code>, ausência de CI geral de testes, suítes
+          xUnit/Testcontainers/Vitest/Cypress.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <section class="zd-callout" aria-labelledby="attention-heading">
+    <div class="zd-callout__head">
+      <zd-icon name="alert" [size]="18" />
+      <h2 id="attention-heading">Pontos de Atenção e Decisões Pendentes Verificadas</h2>
+    </div>
+    <ul>
+      <li>
+        <strong>ADR de Contratos CQRS (<code>ADR-PROP-ARQ-CQRS-CONTRACTS</code>):</strong>
+        permanece <em>Proposto (não aprovado)</em> — consultar
+        <a routerLink="/engenharia/decisoes">Catálogo de ADRs</a>.
+      </li>
+      <li>
+        <strong>Exceção <code>SmartZ.Application -> SmartZ.Data</code>:</strong> preservada
+        conforme <code>ADR-ARQ-2026-11-UOW-01</code> (apenas <code>TransactionBehavior.cs</code>
+        consome <code>SmartZDbContext</code> na Application).
+      </li>
+      <li>
+        <strong>CI de Testes Ausente:</strong> os workflows de deploy IIS não executam as suítes
+        <code>Unit</code>, <code>Architecture</code>, <code>Integration</code>,
+        <code>Migration</code> ou <code>npm test</code>.
+      </li>
+      <li>
+        <strong>Oracle sem validação runtime:</strong> assembly
+        <code>SmartZ.Oracle.Migrations</code> versionado, porém sem fixture Oracle executada em
+        testes automatizados.
+      </li>
+    </ul>
+  </section>
+</div>

@@ -1,0 +1,1308 @@
+{
+  "metadata": {
+    "sourceRepoName": "ZELLA",
+    "sourceRemoteUrl": "https://github.com/Zella-Sistemas/ZELLA",
+    "sourceBranch": "stg",
+    "sourceCommit": "8bb9533a6dc21a3b8a33b162a485bfe6b9b999e2",
+    "analysisDate": "2026-11-30",
+    "portalVersion": "1.0.0",
+    "generatedAt": "2026-11-30T18:55:49.873Z",
+    "pageCount": 33,
+    "diagramCount": 16,
+    "moduleCount": 10,
+    "adrCount": 16,
+    "endpointModuleCount": 15
+  },
+  "sections": [
+    {
+      "key": "inicio",
+      "label": "Início",
+      "order": 1,
+      "icon": "book",
+      "items": [
+        {
+          "id": "inicio-apresentacao",
+          "title": "Apresentação do ZELLA Docs",
+          "section": "inicio",
+          "sectionLabel": "Início",
+          "order": 1,
+          "summary": "Propósito do portal independente ZELLA Docs, metodologia baseada em evidências de código e mapa de navegação.",
+          "tags": [
+            "visao-geral",
+            "onboarding",
+            "portal"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/inicio-apresentacao"
+        },
+        {
+          "id": "inicio-comecando",
+          "title": "Começando no Projeto ZELLA",
+          "section": "inicio",
+          "sectionLabel": "Início",
+          "order": 2,
+          "summary": "Pré-requisitos de ambiente, estrutura dos repositórios e comandos verificados para executar e testar API e WEB localmente.",
+          "tags": [
+            "setup",
+            "onboarding",
+            "dotnet",
+            "angular",
+            "aspire"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/inicio-comecando"
+        }
+      ]
+    },
+    {
+      "key": "arquitetura",
+      "label": "Arquitetura",
+      "order": 2,
+      "icon": "layers",
+      "items": [
+        {
+          "id": "arquitetura-visao-geral",
+          "title": "Visão Geral da Arquitetura",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 1,
+          "summary": "Contexto do sistema ZELLA, containers principais, responsabilidades por camada e fluxo ponta a ponta entre WEB, API, Application, Domain e Data.",
+          "tags": [
+            "arquitetura",
+            "c4",
+            "containers",
+            "dotnet",
+            "angular"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-visao-geral"
+        },
+        {
+          "id": "arquitetura-dependencias",
+          "title": "Mapa de Dependências entre Projetos",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 2,
+          "summary": "Grafo verificado de referências ProjectReference na solution SmartZ.sln, explicação da exceção Application -> Data e projetos auxiliares.",
+          "tags": [
+            "dependencias",
+            "csproj",
+            "uow",
+            "arquitetura"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-dependencias"
+        },
+        {
+          "id": "arquitetura-web-e-api-integrados",
+          "title": "Como WEB Feature-Based e API CQRS Trabalham Juntos",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 3,
+          "summary": "Complementaridade entre Feature-Based (WEB) e CQRS (API), rastreamento ponta a ponta de OrdemPesagem e guias práticos A (leitura), B (escrita) e C (operação protegida).",
+          "tags": [
+            "full-stack",
+            "feature-based",
+            "cqrs",
+            "guias-praticos",
+            "ordem-pesagem"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-web-e-api-integrados"
+        },
+        {
+          "id": "arquitetura-configuracoes-ambientes",
+          "title": "Configurações, Feature Toggles e Ambientes",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 4,
+          "summary": "Mapa completo de WEB/src/environments, telas de configuração (Parâmetros, Funcionalidades por Estabelecimento, Central de Integrações, Modelo Agendamento, IoT, Mensageria) e subsistemas API/Configuration.",
+          "tags": [
+            "configuracoes",
+            "feature-toggles",
+            "environments",
+            "iot",
+            "mensageria"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-configuracoes-ambientes"
+        },
+        {
+          "id": "arquitetura-bibliotecas-dependencias",
+          "title": "Catálogo de Bibliotecas e Pacotes (API e WEB)",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 5,
+          "summary": "Inventário completo das bibliotecas NuGet (.NET 10 / Directory.Packages.props) e pacotes npm (Angular 21 / WEB/package.json) usados no ZELLA e o papel prático de cada um.",
+          "tags": [
+            "bibliotecas",
+            "nuget",
+            "npm",
+            "dependencias",
+            "stack"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-bibliotecas-dependencias"
+        },
+        {
+          "id": "arquitetura-funcionalidades-estabelecimento",
+          "title": "Funcionalidades por Estabelecimento (Regras e Validações)",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 6,
+          "summary": "Guia completo das 14 flags da tela Funcionalidades por Estabelecimento, ordem de precedência, fallbacks e todas as validações, cálculos e comportamentos habilitados ou desabilitados na API e no WEB.",
+          "tags": [
+            "funcionalidades-estabelecimento",
+            "feature-toggles",
+            "validacoes",
+            "balanca",
+            "etanol",
+            "checklists"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-funcionalidades-estabelecimento"
+        },
+        {
+          "id": "arquitetura-classes-base-toasts-endpoints",
+          "title": "Classes Base, Toasts (WEB/API) e Endpoints de HealthCheck / Scalar",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 7,
+          "summary": "Explicação prática das classes genéricas (EndpointBase, RepositoryBase, BaseService, GenericService, BaseFormComponent, ListarBaseComponent), mapeamento de Toasts entre API e WEB e endpoints de HealthCheck e OpenAPI/Scalar.",
+          "tags": [
+            "endpoint-base",
+            "generic-service",
+            "toasts",
+            "healthcheck",
+            "swagger",
+            "scalar"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-classes-base-toasts-endpoints"
+        }
+      ]
+    },
+    {
+      "key": "frontend",
+      "label": "Frontend",
+      "order": 3,
+      "icon": "code",
+      "items": [
+        {
+          "id": "frontend-arquitetura-angular",
+          "title": "Arquitetura Frontend Angular",
+          "section": "frontend",
+          "sectionLabel": "Frontend",
+          "order": 1,
+          "summary": "Estrutura feature-first do WEB (Angular 21.2.25 zoneless), bootstrap, interceptors, guards, Transloco, PrimeNG 21, SignalR e convenções.",
+          "tags": [
+            "angular",
+            "frontend",
+            "signals",
+            "transloco",
+            "primeng",
+            "signalr"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/frontend-arquitetura-angular"
+        },
+        {
+          "id": "frontend-features-catalogo",
+          "title": "Features e Fluxos do WEB",
+          "section": "frontend",
+          "sectionLabel": "Frontend",
+          "order": 2,
+          "summary": "Inventário das 11 features em WEB/src/app/features com rotas, subfeatures, guards, contagens de artefatos e diagramas de fluxos comprovados.",
+          "tags": [
+            "features",
+            "rotas",
+            "guards",
+            "autenticacao",
+            "signalr"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/frontend-features-catalogo"
+        },
+        {
+          "id": "frontend-feature-based-conceito",
+          "title": "Arquitetura Feature-Based no Angular (Conceito e WEB Real)",
+          "section": "frontend",
+          "sectionLabel": "Frontend",
+          "order": 3,
+          "summary": "Conceito de Feature-Based Architecture, trade-offs frente à organização por tipo técnico e estudo de 3 features reais do ZELLA/WEB (checklist, organizacao e logistica).",
+          "tags": [
+            "feature-based",
+            "angular",
+            "arquitetura",
+            "frontend"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/frontend-feature-based-conceito"
+        },
+        {
+          "id": "frontend-fluxos-e-desenvolvimento",
+          "title": "Fluxos Angular e Guia de Desenvolvimento WEB",
+          "section": "frontend",
+          "sectionLabel": "Frontend",
+          "order": 4,
+          "summary": "Fluxos reais de navegação, dados, Signals/RxJS, erros e guia prático passo a passo para criar novas features respeitando as diferenças entre ZELLA/WEB e ZELLA-DOCS.",
+          "tags": [
+            "angular",
+            "signals",
+            "rxjs",
+            "guia-desenvolvimento",
+            "interceptors"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/frontend-fluxos-e-desenvolvimento"
+        },
+        {
+          "id": "frontend-telas-operacionais",
+          "title": "Como Funcionam as Principais Telas Operacionais do WEB",
+          "section": "frontend",
+          "sectionLabel": "Frontend",
+          "order": 5,
+          "summary": "Funcionamento real das telas-chave do ZELLA WEB (Agendamento, Grade de Operação, Timeline, Kanban, Digital Twin, Cockpit, Balança Rodoviária/Ferroviária e Central de Importações).",
+          "tags": [
+            "telas-operacionais",
+            "agendamento",
+            "kanban",
+            "digital-twin",
+            "balanca",
+            "importacoes",
+            "signalr"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/frontend-telas-operacionais"
+        },
+        {
+          "id": "frontend-i18n-acessibilidade",
+          "title": "Traduções (i18n) e Acessibilidade (a11y)",
+          "section": "frontend",
+          "sectionLabel": "Frontend",
+          "order": 6,
+          "summary": "Padrão normativo de localização em 4 idiomas (Transloco no WEB e SharedResources na API), validação automatizada i18n:validate e requisitos de acessibilidade (a11y).",
+          "tags": [
+            "i18n",
+            "transloco",
+            "acessibilidade",
+            "a11y",
+            "localizacao"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/frontend-i18n-acessibilidade"
+        }
+      ]
+    },
+    {
+      "key": "backend",
+      "label": "Backend",
+      "order": 4,
+      "icon": "cpu",
+      "items": [
+        {
+          "id": "backend-smartz-api",
+          "title": "SmartZ.API e Pipeline HTTP",
+          "section": "backend",
+          "sectionLabel": "Backend",
+          "order": 1,
+          "summary": "Composição do host ASP.NET Core (.NET 10), sequência exata de 21 etapas do pipeline HTTP em Program.cs, Minimal APIs, Problem Details e OpenAPI/Scalar.",
+          "tags": [
+            "api",
+            "dotnet",
+            "minimal-apis",
+            "middleware",
+            "problem-details",
+            "openapi"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/backend-smartz-api"
+        },
+        {
+          "id": "backend-application-cqrs",
+          "title": "SmartZ.Application e CQRS",
+          "section": "backend",
+          "sectionLabel": "Backend",
+          "order": 2,
+          "summary": "Mediator customizado SmartZ.Mediator, cadeia de 4 Pipeline Behaviors, catálogo de módulos CQRS e estado atual do ADR-PROP-ARQ-CQRS-CONTRACTS.",
+          "tags": [
+            "cqrs",
+            "application",
+            "mediator",
+            "fluentvalidation",
+            "transactions"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/backend-application-cqrs"
+        },
+        {
+          "id": "backend-domain-data",
+          "title": "SmartZ.Domain, SmartZ.Data e Persistência",
+          "section": "backend",
+          "sectionLabel": "Backend",
+          "order": 3,
+          "summary": "Estrutura de Domain (26 pastas, 144 enums, Value Objects) e Data (SmartZDbContext, SQL Server/Oracle, AuditLogInterceptor, EfCoreTransactionExecutor e Outbox).",
+          "tags": [
+            "domain",
+            "data",
+            "ef-core",
+            "sql-server",
+            "oracle",
+            "unit-of-work",
+            "outbox"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/backend-domain-data"
+        },
+        {
+          "id": "backend-cqrs-conceito-e-pratica",
+          "title": "CQRS na Teoria e na Prática da ZELLA",
+          "section": "backend",
+          "sectionLabel": "Backend",
+          "order": 4,
+          "summary": "Introdução conceitual a CQRS (benefícios, trade-offs e mitos), exemplos reais de Command e Query no ZELLA, diferenciação de Results/Requests/Responses e Unit of Work.",
+          "tags": [
+            "cqrs",
+            "commands",
+            "queries",
+            "mediator",
+            "unit-of-work"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/backend-cqrs-conceito-e-pratica"
+        }
+      ]
+    },
+    {
+      "key": "integracoes",
+      "label": "Integrações",
+      "order": 5,
+      "icon": "activity",
+      "items": [
+        {
+          "id": "integracoes-workers",
+          "title": "Integrações Externas, Mensageria e Workers",
+          "section": "integracoes",
+          "sectionLabel": "Integrações",
+          "order": 1,
+          "summary": "Inventário de clientes HTTP/integrações ativas (SAP, Rumo, Conecta, SEFAZ, ZECA/OCR, Blip/SMTP), componentes inativos e 15+3 BackgroundServices/Hangfire.",
+          "tags": [
+            "integracoes",
+            "workers",
+            "outbox",
+            "hangfire",
+            "sap",
+            "rumo",
+            "zeca"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/integracoes-workers"
+        }
+      ]
+    },
+    {
+      "key": "observabilidade",
+      "label": "Observabilidade",
+      "order": 6,
+      "icon": "activity",
+      "items": [
+        {
+          "id": "observabilidade-monitoramento",
+          "title": "Observabilidade, Logging e Health Checks",
+          "section": "observabilidade",
+          "sectionLabel": "Observabilidade",
+          "order": 1,
+          "summary": "Serilog estruturado, OpenTelemetry (SmartZ.ServiceDefaults), rastreio via X-Correlation-ID do WEB à API, Health Checks e lacunas observadas.",
+          "tags": [
+            "observabilidade",
+            "serilog",
+            "opentelemetry",
+            "correlation-id",
+            "health-checks"
+          ],
+          "status": "partial",
+          "audience": "internal",
+          "route": "/docs/observabilidade-monitoramento"
+        },
+        {
+          "id": "observabilidade-tipos-de-logs",
+          "title": "Tipos de Logs, Auditoria CRUD e Central de Monitoramento",
+          "section": "observabilidade",
+          "sectionLabel": "Observabilidade",
+          "order": 2,
+          "summary": "Classificação completa das 4 categorias de logs do ZELLA (Técnicos Serilog, Auditoria CRUD, Operacionais e Integração/Mensageria), sanitização RegistroLogSanitizer e as 13 abas da Central de Monitoramento.",
+          "tags": [
+            "logs",
+            "auditoria",
+            "serilog",
+            "monitoramento",
+            "sanitizacao"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/observabilidade-tipos-de-logs"
+        }
+      ]
+    },
+    {
+      "key": "seguranca",
+      "label": "Segurança",
+      "order": 7,
+      "icon": "shield",
+      "items": [
+        {
+          "id": "seguranca-autenticacao-autorizacao",
+          "title": "Segurança, Autenticação e Autorização",
+          "section": "seguranca",
+          "sectionLabel": "Segurança",
+          "order": 1,
+          "summary": "JWT Bearer via cookie HttpOnly, validação de sessão ativa no banco, esquema Autoatendimento, Entra opcional, RBAC por claims, isolamento e lacunas registradas.",
+          "tags": [
+            "seguranca",
+            "jwt",
+            "rbac",
+            "claims",
+            "autenticacao"
+          ],
+          "status": "partial",
+          "audience": "internal",
+          "route": "/docs/seguranca-autenticacao-autorizacao"
+        },
+        {
+          "id": "seguranca-claims-permissoes",
+          "title": "Claims, Permissões, Roles, Policies e Matriz WEB × API",
+          "section": "seguranca",
+          "sectionLabel": "Segurança",
+          "order": 2,
+          "summary": "Mapeamento completo dos mecanismos de autorização no WEB e na API do ZELLA, isolamento contextual por estabelecimento, fluxo de autorização e acesso ao catálogo interativo.",
+          "tags": [
+            "seguranca",
+            "claims",
+            "permissoes",
+            "policies",
+            "guards",
+            "matriz"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/seguranca-claims-permissoes"
+        }
+      ]
+    },
+    {
+      "key": "devops",
+      "label": "DevOps",
+      "order": 8,
+      "icon": "terminal",
+      "items": [
+        {
+          "id": "devops-cicd-infraestrutura",
+          "title": "DevOps, CI/CD e Infraestrutura",
+          "section": "devops",
+          "sectionLabel": "DevOps",
+          "order": 1,
+          "summary": "Inventário dos 6 workflows GitHub Actions, deploy IIS via runner CI-ZELLA-GERAL, ausência de CI geral de testes e distinção entre Docker versionado e IIS implantado.",
+          "tags": [
+            "devops",
+            "ci-cd",
+            "github-actions",
+            "iis",
+            "docker",
+            "infraestrutura"
+          ],
+          "status": "partial",
+          "audience": "internal",
+          "route": "/docs/devops-cicd-infraestrutura"
+        },
+        {
+          "id": "devops-appsettings-ci-validacoes",
+          "title": "Guia de appsettings, CI/CD e Validações",
+          "section": "devops",
+          "sectionLabel": "DevOps",
+          "order": 2,
+          "summary": "Explicação detalhada de todas as seções de appsettings*.json da SmartZ.API (sem segredos), validações de startup, arquitetura de CI/CD e validações automatizadas.",
+          "tags": [
+            "appsettings",
+            "configuracoes",
+            "ci-cd",
+            "validacoes",
+            "devops"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/devops-appsettings-ci-validacoes"
+        }
+      ]
+    },
+    {
+      "key": "qualidade",
+      "label": "Qualidade",
+      "order": 9,
+      "icon": "check",
+      "items": [
+        {
+          "id": "qualidade-estrategia-testes",
+          "title": "Estratégia de Testes e Qualidade",
+          "section": "qualidade",
+          "sectionLabel": "Qualidade",
+          "order": 1,
+          "summary": "Inventário completo das suítes de testes backend (.NET xUnit, Testcontainers, NetArchTest, BenchmarkDotNet) e frontend (Vitest, Cypress, Stryker, ESLint, SDD/i18n).",
+          "tags": [
+            "testes",
+            "xunit",
+            "testcontainers",
+            "vitest",
+            "cypress",
+            "stryker",
+            "qualidade"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/qualidade-estrategia-testes"
+        },
+        {
+          "id": "qualidade-testes-api",
+          "title": "Catálogo Detalhado de Testes da API (.NET 10)",
+          "section": "qualidade",
+          "sectionLabel": "Qualidade",
+          "order": 2,
+          "summary": "Explicação detalhada de todos os 6 projetos em API/Tests (UnitTests, as 21 regras de ArchitectureTests, IntegrationTests, MigrationTests, PerformanceTests e ImportacaoWorkerHarness).",
+          "tags": [
+            "testes-api",
+            "xunit",
+            "netarchtest",
+            "testcontainers",
+            "benchmarkdotnet"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/qualidade-testes-api"
+        },
+        {
+          "id": "qualidade-testes-web",
+          "title": "Catálogo Detalhado de Testes do WEB (Angular 21)",
+          "section": "qualidade",
+          "sectionLabel": "Qualidade",
+          "order": 3,
+          "summary": "Detalhamento completo das camadas de teste do ZELLA WEB — Vitest (506 specs), Cypress E2E (28 specs), Cypress Component (37 specs), Stryker Mutation Testing e Storybook (51 stories).",
+          "tags": [
+            "testes-web",
+            "vitest",
+            "cypress",
+            "stryker",
+            "storybook"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/qualidade-testes-web"
+        }
+      ]
+    },
+    {
+      "key": "engenharia",
+      "label": "Engenharia",
+      "order": 10,
+      "icon": "git-branch",
+      "items": [
+        {
+          "id": "engenharia-governanca-sdd-agents",
+          "title": "Governança, .agents, ADRs e SDD",
+          "section": "engenharia",
+          "sectionLabel": "Engenharia",
+          "order": 1,
+          "summary": "Hierarquia normativa do ZELLA (.agents v2.1.0), 5 skills, processo SDD (níveis 1-3, estados independentes, IDs), inventário de 110 specs e conflitos documentais abertos.",
+          "tags": [
+            "governanca",
+            "agents",
+            "sdd",
+            "adrs",
+            "skills"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/engenharia-governanca-sdd-agents"
+        },
+        {
+          "id": "engenharia-manutencao-portal",
+          "title": "Manutenção e Sincronização do ZELLA Docs",
+          "section": "engenharia",
+          "sectionLabel": "Engenharia",
+          "order": 2,
+          "summary": "Como detectar drift em relação ao repositório ZELLA, validar referências/Markdown/Mermaid e evoluir o portal sem sobrescrever conteúdo editorial.",
+          "tags": [
+            "manutencao",
+            "sincronizacao",
+            "drift",
+            "scripts",
+            "markdown"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/engenharia-manutencao-portal"
+        },
+        {
+          "id": "engenharia-arquitetura-zella-docs",
+          "title": "Arquitetura do Próprio ZELLA Docs",
+          "section": "engenharia",
+          "sectionLabel": "Engenharia",
+          "order": 3,
+          "summary": "Arquitetura feature-based do portal ZELLA-DOCS, padrão obrigatório de 3 arquivos por componente, modelos separados, validação AST, Markdown/Zod e CI.",
+          "tags": [
+            "zella-docs",
+            "feature-based",
+            "angular",
+            "governanca",
+            "ci"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/engenharia-arquitetura-zella-docs"
+        },
+        {
+          "id": "engenharia-padroes-estilo-commits",
+          "title": "Padrões de Projeto, Estilização e Padrão de Commits",
+          "section": "engenharia",
+          "sectionLabel": "Engenharia",
+          "order": 4,
+          "summary": "Padrões de projeto realmente implementados no ZELLA (com exemplos de código), arquitetura de estilização SCSS/PrimeNG e convenção obrigatória de commits (commitlint SMZ/ZIA).",
+          "tags": [
+            "padroes-projeto",
+            "design-system",
+            "scss",
+            "commits",
+            "clean-code"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/engenharia-padroes-estilo-commits"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "inicio-apresentacao",
+      "title": "Apresentação do ZELLA Docs",
+      "section": "inicio",
+      "sectionLabel": "Início",
+      "order": 1,
+      "summary": "Propósito do portal independente ZELLA Docs, metodologia baseada em evidências de código e mapa de navegação.",
+      "tags": [
+        "visao-geral",
+        "onboarding",
+        "portal"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/inicio-apresentacao"
+    },
+    {
+      "id": "inicio-comecando",
+      "title": "Começando no Projeto ZELLA",
+      "section": "inicio",
+      "sectionLabel": "Início",
+      "order": 2,
+      "summary": "Pré-requisitos de ambiente, estrutura dos repositórios e comandos verificados para executar e testar API e WEB localmente.",
+      "tags": [
+        "setup",
+        "onboarding",
+        "dotnet",
+        "angular",
+        "aspire"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/inicio-comecando"
+    },
+    {
+      "id": "arquitetura-visao-geral",
+      "title": "Visão Geral da Arquitetura",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 1,
+      "summary": "Contexto do sistema ZELLA, containers principais, responsabilidades por camada e fluxo ponta a ponta entre WEB, API, Application, Domain e Data.",
+      "tags": [
+        "arquitetura",
+        "c4",
+        "containers",
+        "dotnet",
+        "angular"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-visao-geral"
+    },
+    {
+      "id": "arquitetura-dependencias",
+      "title": "Mapa de Dependências entre Projetos",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 2,
+      "summary": "Grafo verificado de referências ProjectReference na solution SmartZ.sln, explicação da exceção Application -> Data e projetos auxiliares.",
+      "tags": [
+        "dependencias",
+        "csproj",
+        "uow",
+        "arquitetura"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-dependencias"
+    },
+    {
+      "id": "arquitetura-web-e-api-integrados",
+      "title": "Como WEB Feature-Based e API CQRS Trabalham Juntos",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 3,
+      "summary": "Complementaridade entre Feature-Based (WEB) e CQRS (API), rastreamento ponta a ponta de OrdemPesagem e guias práticos A (leitura), B (escrita) e C (operação protegida).",
+      "tags": [
+        "full-stack",
+        "feature-based",
+        "cqrs",
+        "guias-praticos",
+        "ordem-pesagem"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-web-e-api-integrados"
+    },
+    {
+      "id": "arquitetura-configuracoes-ambientes",
+      "title": "Configurações, Feature Toggles e Ambientes",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 4,
+      "summary": "Mapa completo de WEB/src/environments, telas de configuração (Parâmetros, Funcionalidades por Estabelecimento, Central de Integrações, Modelo Agendamento, IoT, Mensageria) e subsistemas API/Configuration.",
+      "tags": [
+        "configuracoes",
+        "feature-toggles",
+        "environments",
+        "iot",
+        "mensageria"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-configuracoes-ambientes"
+    },
+    {
+      "id": "arquitetura-bibliotecas-dependencias",
+      "title": "Catálogo de Bibliotecas e Pacotes (API e WEB)",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 5,
+      "summary": "Inventário completo das bibliotecas NuGet (.NET 10 / Directory.Packages.props) e pacotes npm (Angular 21 / WEB/package.json) usados no ZELLA e o papel prático de cada um.",
+      "tags": [
+        "bibliotecas",
+        "nuget",
+        "npm",
+        "dependencias",
+        "stack"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-bibliotecas-dependencias"
+    },
+    {
+      "id": "arquitetura-funcionalidades-estabelecimento",
+      "title": "Funcionalidades por Estabelecimento (Regras e Validações)",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 6,
+      "summary": "Guia completo das 14 flags da tela Funcionalidades por Estabelecimento, ordem de precedência, fallbacks e todas as validações, cálculos e comportamentos habilitados ou desabilitados na API e no WEB.",
+      "tags": [
+        "funcionalidades-estabelecimento",
+        "feature-toggles",
+        "validacoes",
+        "balanca",
+        "etanol",
+        "checklists"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-funcionalidades-estabelecimento"
+    },
+    {
+      "id": "arquitetura-classes-base-toasts-endpoints",
+      "title": "Classes Base, Toasts (WEB/API) e Endpoints de HealthCheck / Scalar",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 7,
+      "summary": "Explicação prática das classes genéricas (EndpointBase, RepositoryBase, BaseService, GenericService, BaseFormComponent, ListarBaseComponent), mapeamento de Toasts entre API e WEB e endpoints de HealthCheck e OpenAPI/Scalar.",
+      "tags": [
+        "endpoint-base",
+        "generic-service",
+        "toasts",
+        "healthcheck",
+        "swagger",
+        "scalar"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-classes-base-toasts-endpoints"
+    },
+    {
+      "id": "frontend-arquitetura-angular",
+      "title": "Arquitetura Frontend Angular",
+      "section": "frontend",
+      "sectionLabel": "Frontend",
+      "order": 1,
+      "summary": "Estrutura feature-first do WEB (Angular 21.2.25 zoneless), bootstrap, interceptors, guards, Transloco, PrimeNG 21, SignalR e convenções.",
+      "tags": [
+        "angular",
+        "frontend",
+        "signals",
+        "transloco",
+        "primeng",
+        "signalr"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/frontend-arquitetura-angular"
+    },
+    {
+      "id": "frontend-features-catalogo",
+      "title": "Features e Fluxos do WEB",
+      "section": "frontend",
+      "sectionLabel": "Frontend",
+      "order": 2,
+      "summary": "Inventário das 11 features em WEB/src/app/features com rotas, subfeatures, guards, contagens de artefatos e diagramas de fluxos comprovados.",
+      "tags": [
+        "features",
+        "rotas",
+        "guards",
+        "autenticacao",
+        "signalr"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/frontend-features-catalogo"
+    },
+    {
+      "id": "frontend-feature-based-conceito",
+      "title": "Arquitetura Feature-Based no Angular (Conceito e WEB Real)",
+      "section": "frontend",
+      "sectionLabel": "Frontend",
+      "order": 3,
+      "summary": "Conceito de Feature-Based Architecture, trade-offs frente à organização por tipo técnico e estudo de 3 features reais do ZELLA/WEB (checklist, organizacao e logistica).",
+      "tags": [
+        "feature-based",
+        "angular",
+        "arquitetura",
+        "frontend"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/frontend-feature-based-conceito"
+    },
+    {
+      "id": "frontend-fluxos-e-desenvolvimento",
+      "title": "Fluxos Angular e Guia de Desenvolvimento WEB",
+      "section": "frontend",
+      "sectionLabel": "Frontend",
+      "order": 4,
+      "summary": "Fluxos reais de navegação, dados, Signals/RxJS, erros e guia prático passo a passo para criar novas features respeitando as diferenças entre ZELLA/WEB e ZELLA-DOCS.",
+      "tags": [
+        "angular",
+        "signals",
+        "rxjs",
+        "guia-desenvolvimento",
+        "interceptors"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/frontend-fluxos-e-desenvolvimento"
+    },
+    {
+      "id": "frontend-telas-operacionais",
+      "title": "Como Funcionam as Principais Telas Operacionais do WEB",
+      "section": "frontend",
+      "sectionLabel": "Frontend",
+      "order": 5,
+      "summary": "Funcionamento real das telas-chave do ZELLA WEB (Agendamento, Grade de Operação, Timeline, Kanban, Digital Twin, Cockpit, Balança Rodoviária/Ferroviária e Central de Importações).",
+      "tags": [
+        "telas-operacionais",
+        "agendamento",
+        "kanban",
+        "digital-twin",
+        "balanca",
+        "importacoes",
+        "signalr"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/frontend-telas-operacionais"
+    },
+    {
+      "id": "frontend-i18n-acessibilidade",
+      "title": "Traduções (i18n) e Acessibilidade (a11y)",
+      "section": "frontend",
+      "sectionLabel": "Frontend",
+      "order": 6,
+      "summary": "Padrão normativo de localização em 4 idiomas (Transloco no WEB e SharedResources na API), validação automatizada i18n:validate e requisitos de acessibilidade (a11y).",
+      "tags": [
+        "i18n",
+        "transloco",
+        "acessibilidade",
+        "a11y",
+        "localizacao"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/frontend-i18n-acessibilidade"
+    },
+    {
+      "id": "backend-smartz-api",
+      "title": "SmartZ.API e Pipeline HTTP",
+      "section": "backend",
+      "sectionLabel": "Backend",
+      "order": 1,
+      "summary": "Composição do host ASP.NET Core (.NET 10), sequência exata de 21 etapas do pipeline HTTP em Program.cs, Minimal APIs, Problem Details e OpenAPI/Scalar.",
+      "tags": [
+        "api",
+        "dotnet",
+        "minimal-apis",
+        "middleware",
+        "problem-details",
+        "openapi"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/backend-smartz-api"
+    },
+    {
+      "id": "backend-application-cqrs",
+      "title": "SmartZ.Application e CQRS",
+      "section": "backend",
+      "sectionLabel": "Backend",
+      "order": 2,
+      "summary": "Mediator customizado SmartZ.Mediator, cadeia de 4 Pipeline Behaviors, catálogo de módulos CQRS e estado atual do ADR-PROP-ARQ-CQRS-CONTRACTS.",
+      "tags": [
+        "cqrs",
+        "application",
+        "mediator",
+        "fluentvalidation",
+        "transactions"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/backend-application-cqrs"
+    },
+    {
+      "id": "backend-domain-data",
+      "title": "SmartZ.Domain, SmartZ.Data e Persistência",
+      "section": "backend",
+      "sectionLabel": "Backend",
+      "order": 3,
+      "summary": "Estrutura de Domain (26 pastas, 144 enums, Value Objects) e Data (SmartZDbContext, SQL Server/Oracle, AuditLogInterceptor, EfCoreTransactionExecutor e Outbox).",
+      "tags": [
+        "domain",
+        "data",
+        "ef-core",
+        "sql-server",
+        "oracle",
+        "unit-of-work",
+        "outbox"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/backend-domain-data"
+    },
+    {
+      "id": "backend-cqrs-conceito-e-pratica",
+      "title": "CQRS na Teoria e na Prática da ZELLA",
+      "section": "backend",
+      "sectionLabel": "Backend",
+      "order": 4,
+      "summary": "Introdução conceitual a CQRS (benefícios, trade-offs e mitos), exemplos reais de Command e Query no ZELLA, diferenciação de Results/Requests/Responses e Unit of Work.",
+      "tags": [
+        "cqrs",
+        "commands",
+        "queries",
+        "mediator",
+        "unit-of-work"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/backend-cqrs-conceito-e-pratica"
+    },
+    {
+      "id": "integracoes-workers",
+      "title": "Integrações Externas, Mensageria e Workers",
+      "section": "integracoes",
+      "sectionLabel": "Integrações",
+      "order": 1,
+      "summary": "Inventário de clientes HTTP/integrações ativas (SAP, Rumo, Conecta, SEFAZ, ZECA/OCR, Blip/SMTP), componentes inativos e 15+3 BackgroundServices/Hangfire.",
+      "tags": [
+        "integracoes",
+        "workers",
+        "outbox",
+        "hangfire",
+        "sap",
+        "rumo",
+        "zeca"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/integracoes-workers"
+    },
+    {
+      "id": "observabilidade-monitoramento",
+      "title": "Observabilidade, Logging e Health Checks",
+      "section": "observabilidade",
+      "sectionLabel": "Observabilidade",
+      "order": 1,
+      "summary": "Serilog estruturado, OpenTelemetry (SmartZ.ServiceDefaults), rastreio via X-Correlation-ID do WEB à API, Health Checks e lacunas observadas.",
+      "tags": [
+        "observabilidade",
+        "serilog",
+        "opentelemetry",
+        "correlation-id",
+        "health-checks"
+      ],
+      "status": "partial",
+      "audience": "internal",
+      "route": "/docs/observabilidade-monitoramento"
+    },
+    {
+      "id": "observabilidade-tipos-de-logs",
+      "title": "Tipos de Logs, Auditoria CRUD e Central de Monitoramento",
+      "section": "observabilidade",
+      "sectionLabel": "Observabilidade",
+      "order": 2,
+      "summary": "Classificação completa das 4 categorias de logs do ZELLA (Técnicos Serilog, Auditoria CRUD, Operacionais e Integração/Mensageria), sanitização RegistroLogSanitizer e as 13 abas da Central de Monitoramento.",
+      "tags": [
+        "logs",
+        "auditoria",
+        "serilog",
+        "monitoramento",
+        "sanitizacao"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/observabilidade-tipos-de-logs"
+    },
+    {
+      "id": "seguranca-autenticacao-autorizacao",
+      "title": "Segurança, Autenticação e Autorização",
+      "section": "seguranca",
+      "sectionLabel": "Segurança",
+      "order": 1,
+      "summary": "JWT Bearer via cookie HttpOnly, validação de sessão ativa no banco, esquema Autoatendimento, Entra opcional, RBAC por claims, isolamento e lacunas registradas.",
+      "tags": [
+        "seguranca",
+        "jwt",
+        "rbac",
+        "claims",
+        "autenticacao"
+      ],
+      "status": "partial",
+      "audience": "internal",
+      "route": "/docs/seguranca-autenticacao-autorizacao"
+    },
+    {
+      "id": "seguranca-claims-permissoes",
+      "title": "Claims, Permissões, Roles, Policies e Matriz WEB × API",
+      "section": "seguranca",
+      "sectionLabel": "Segurança",
+      "order": 2,
+      "summary": "Mapeamento completo dos mecanismos de autorização no WEB e na API do ZELLA, isolamento contextual por estabelecimento, fluxo de autorização e acesso ao catálogo interativo.",
+      "tags": [
+        "seguranca",
+        "claims",
+        "permissoes",
+        "policies",
+        "guards",
+        "matriz"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/seguranca-claims-permissoes"
+    },
+    {
+      "id": "devops-cicd-infraestrutura",
+      "title": "DevOps, CI/CD e Infraestrutura",
+      "section": "devops",
+      "sectionLabel": "DevOps",
+      "order": 1,
+      "summary": "Inventário dos 6 workflows GitHub Actions, deploy IIS via runner CI-ZELLA-GERAL, ausência de CI geral de testes e distinção entre Docker versionado e IIS implantado.",
+      "tags": [
+        "devops",
+        "ci-cd",
+        "github-actions",
+        "iis",
+        "docker",
+        "infraestrutura"
+      ],
+      "status": "partial",
+      "audience": "internal",
+      "route": "/docs/devops-cicd-infraestrutura"
+    },
+    {
+      "id": "devops-appsettings-ci-validacoes",
+      "title": "Guia de appsettings, CI/CD e Validações",
+      "section": "devops",
+      "sectionLabel": "DevOps",
+      "order": 2,
+      "summary": "Explicação detalhada de todas as seções de appsettings*.json da SmartZ.API (sem segredos), validações de startup, arquitetura de CI/CD e validações automatizadas.",
+      "tags": [
+        "appsettings",
+        "configuracoes",
+        "ci-cd",
+        "validacoes",
+        "devops"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/devops-appsettings-ci-validacoes"
+    },
+    {
+      "id": "qualidade-estrategia-testes",
+      "title": "Estratégia de Testes e Qualidade",
+      "section": "qualidade",
+      "sectionLabel": "Qualidade",
+      "order": 1,
+      "summary": "Inventário completo das suítes de testes backend (.NET xUnit, Testcontainers, NetArchTest, BenchmarkDotNet) e frontend (Vitest, Cypress, Stryker, ESLint, SDD/i18n).",
+      "tags": [
+        "testes",
+        "xunit",
+        "testcontainers",
+        "vitest",
+        "cypress",
+        "stryker",
+        "qualidade"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/qualidade-estrategia-testes"
+    },
+    {
+      "id": "qualidade-testes-api",
+      "title": "Catálogo Detalhado de Testes da API (.NET 10)",
+      "section": "qualidade",
+      "sectionLabel": "Qualidade",
+      "order": 2,
+      "summary": "Explicação detalhada de todos os 6 projetos em API/Tests (UnitTests, as 21 regras de ArchitectureTests, IntegrationTests, MigrationTests, PerformanceTests e ImportacaoWorkerHarness).",
+      "tags": [
+        "testes-api",
+        "xunit",
+        "netarchtest",
+        "testcontainers",
+        "benchmarkdotnet"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/qualidade-testes-api"
+    },
+    {
+      "id": "qualidade-testes-web",
+      "title": "Catálogo Detalhado de Testes do WEB (Angular 21)",
+      "section": "qualidade",
+      "sectionLabel": "Qualidade",
+      "order": 3,
+      "summary": "Detalhamento completo das camadas de teste do ZELLA WEB — Vitest (506 specs), Cypress E2E (28 specs), Cypress Component (37 specs), Stryker Mutation Testing e Storybook (51 stories).",
+      "tags": [
+        "testes-web",
+        "vitest",
+        "cypress",
+        "stryker",
+        "storybook"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/qualidade-testes-web"
+    },
+    {
+      "id": "engenharia-governanca-sdd-agents",
+      "title": "Governança, .agents, ADRs e SDD",
+      "section": "engenharia",
+      "sectionLabel": "Engenharia",
+      "order": 1,
+      "summary": "Hierarquia normativa do ZELLA (.agents v2.1.0), 5 skills, processo SDD (níveis 1-3, estados independentes, IDs), inventário de 110 specs e conflitos documentais abertos.",
+      "tags": [
+        "governanca",
+        "agents",
+        "sdd",
+        "adrs",
+        "skills"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/engenharia-governanca-sdd-agents"
+    },
+    {
+      "id": "engenharia-manutencao-portal",
+      "title": "Manutenção e Sincronização do ZELLA Docs",
+      "section": "engenharia",
+      "sectionLabel": "Engenharia",
+      "order": 2,
+      "summary": "Como detectar drift em relação ao repositório ZELLA, validar referências/Markdown/Mermaid e evoluir o portal sem sobrescrever conteúdo editorial.",
+      "tags": [
+        "manutencao",
+        "sincronizacao",
+        "drift",
+        "scripts",
+        "markdown"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/engenharia-manutencao-portal"
+    },
+    {
+      "id": "engenharia-arquitetura-zella-docs",
+      "title": "Arquitetura do Próprio ZELLA Docs",
+      "section": "engenharia",
+      "sectionLabel": "Engenharia",
+      "order": 3,
+      "summary": "Arquitetura feature-based do portal ZELLA-DOCS, padrão obrigatório de 3 arquivos por componente, modelos separados, validação AST, Markdown/Zod e CI.",
+      "tags": [
+        "zella-docs",
+        "feature-based",
+        "angular",
+        "governanca",
+        "ci"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/engenharia-arquitetura-zella-docs"
+    },
+    {
+      "id": "engenharia-padroes-estilo-commits",
+      "title": "Padrões de Projeto, Estilização e Padrão de Commits",
+      "section": "engenharia",
+      "sectionLabel": "Engenharia",
+      "order": 4,
+      "summary": "Padrões de projeto realmente implementados no ZELLA (com exemplos de código), arquitetura de estilização SCSS/PrimeNG e convenção obrigatória de commits (commitlint SMZ/ZIA).",
+      "tags": [
+        "padroes-projeto",
+        "design-system",
+        "scss",
+        "commits",
+        "clean-code"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/engenharia-padroes-estilo-commits"
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "logistica",
+    "name": "Logística & Planejamento",
+    "domainArea": "Core Operacional",
+    "description": "Agendamentos, janelas, faixas, vagas, cotas, redistribuição, timeline, workflows de operação, contratos e cadastros de clientes, fornecedores e materiais.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/features/logistica",
+      "route": "/logistica",
+      "subfeatures": ["entidades", "materiais", "planejamento (janela/agendamento/cotas/timeline)", "workflow", "contratos"],
+      "componentsCount": 68,
+      "servicesCount": 37,
+      "specsCount": 113,
+      "guards": ["DefaultGuard", "MotivoOcorrenciaResolver"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Logistica",
+      "fileCount": 30,
+      "sampleRoutes": ["/api/v1/Agendamento", "/api/v1/Janela", "/api/v1/Kanban", "/api/v1/Contrato", "/api/v1/Cliente", "/api/v1/Fornecedor", "/api/v1/Material"],
+      "auth": "RequireAuthorization + RequireClaimPermission"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Logistica",
+      "commands": 147,
+      "queries": 224,
+      "handlers": 371,
+      "validators": 98
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Logistica",
+      "fileCount": 104
+    },
+    "dataLayer": {
+      "notes": "SmartZDbContext + repositórios EF Core + auditoria AuditLogInterceptor",
+      "outboxOrWorkers": ["AgendamentoNoShowWorker", "IPostCommitNotificationQueue"]
+    },
+    "dependencies": ["Organizacao", "Frota", "Configuracao", "Integracao", "Mensageria"],
+    "relatedDocs": ["arquitetura-visao-geral", "frontend-features-catalogo", "backend-application-cqrs"],
+    "pendingRelations": ["SPEC-LOG-confiabilidade-efeitos-externos: entrega durável pós-commit pendente de decisão"]
+  },
+  {
+    "id": "balanca",
+    "name": "Balança & Pesagem",
+    "domainArea": "Operação de Pátio",
+    "description": "Ordens de pesagem rodoviária e ferroviária, abertura de pesagem, registro de peso, associação tag-tanque e regras/workflows de escalation.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/features/balanca",
+      "route": "/balanca (preload)",
+      "subfeatures": ["ordem-pesagem", "abrir-ordem-pesagem", "ordem-pesagem-ferroviaria"],
+      "componentsCount": 14,
+      "servicesCount": 8,
+      "specsCount": 19,
+      "guards": ["DefaultGuard (OrdemPesagem:Consultar)"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Balanca",
+      "fileCount": 6,
+      "sampleRoutes": ["/api/v1/OrdemPesagem", "/api/v1/OrdemPesagemFerroviaria", "/api/v1/RegistroPeso", "/api/v1/Escalation", "/api/v1/EscalationWorkflow"],
+      "auth": "RequireAuthorization + claims"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Balanca",
+      "commands": 35,
+      "queries": 53,
+      "handlers": 89,
+      "validators": 17
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Balanca",
+      "fileCount": 34
+    },
+    "dataLayer": {
+      "notes": "Persistência de ordens de pesagem, registros de peso e vínculo Escalation (ADR-2026-10)",
+      "outboxOrWorkers": ["NotificacaoEscalationEmailWorker", "OrdemPesagemIntegracaoSapClient"]
+    },
+    "dependencies": ["Logistica", "Processos", "Frota", "Integracao (SAP/Automação)"],
+    "relatedDocs": ["backend-smartz-api", "integracoes-workers"],
+    "pendingRelations": ["OrdemPesagemFerroviariaEndpoints ainda possui acesso direto legado a repositório"]
+  },
+  {
+    "id": "processos",
+    "name": "Processos Industriais",
+    "domainArea": "Qualidade e Operação",
+    "description": "Fluxos especializados de Etanol (análises, certificados, setas, CODIF, isotanques), Grãos (classificação, validação), Açúcar, Bagaço, Levedura e Transbordo.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/features/processos",
+      "route": "/processos",
+      "subfeatures": ["etanol (11)", "graos (3)", "bagaco", "acucar", "levedura", "transbordo (7)", "dados-auxiliares"],
+      "componentsCount": 54,
+      "servicesCount": 35,
+      "specsCount": 25,
+      "guards": ["DefaultGuard + claims em rotas filhas"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Processos",
+      "fileCount": 38,
+      "sampleRoutes": ["/api/v1/AnaliseEtanol", "/api/v1/RegraCodif", "/api/v1/ClassificacaoGraos", "/api/v1/OrdensRecebimento", "/api/v1/ProducaoLevedura"],
+      "auth": "RequireAuthorization"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Processos",
+      "commands": 97,
+      "queries": 100,
+      "handlers": 189,
+      "validators": 63
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Processos",
+      "fileCount": 100
+    },
+    "dataLayer": {
+      "notes": "SmartZDbContext.Processos.cs + SignalR /hubs/importacao-regra-codif",
+      "outboxOrWorkers": ["ImportacaoRegraCodifHub (ativo)", "ImportacaoOrdensRecebimentoVagaoHub (inativo)"]
+    },
+    "dependencies": ["Logistica", "Balanca", "Checklists", "Frota"],
+    "relatedDocs": ["backend-domain-data", "frontend-features-catalogo"],
+    "pendingRelations": ["3 contratos legados de Etanol/Cancelamento ainda expõem IDbContextTransaction"]
+  },
+  {
+    "id": "configuracao",
+    "name": "Configuração, Segurança & Mensageria",
+    "domainArea": "Plataforma",
+    "description": "Usuários, perfis de acesso, autenticação, política de senha, central de integrações, mensageria, monitoramento, IoT/autônomos, tabelas auxiliares e central de importações.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/features/configuracao",
+      "route": "/configuracao",
+      "subfeatures": ["central-integracoes", "escalation", "iot", "mensageria", "monitoramento", "seguranca/logs", "seguranca/usuarios", "tabelas-auxiliares", "importacoes/central"],
+      "componentsCount": 74,
+      "servicesCount": 48,
+      "specsCount": 83,
+      "guards": ["DefaultGuard", "ImportacoesAcessoGuard", "monitoramentoCentralGuard"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Configuracao",
+      "fileCount": 41,
+      "sampleRoutes": ["/api/v1/Autenticacao", "/api/v1/Usuario", "/api/v1/CentralIntegracoes", "/api/v1/Mensageria", "/api/v1/Monitoramento", "/api/v1/TicketImpressao"],
+      "auth": "RequireAuthorization + AllowAnonymous parcial (Login/Token/PoliticaSenha/Autonomo)"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Configuracao",
+      "commands": 145,
+      "queries": 168,
+      "handlers": 308,
+      "validators": 107
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Seguranca + Mensageria + IOT",
+      "fileCount": 102
+    },
+    "dataLayer": {
+      "notes": "SmartZDbContext (.CentralIntegracoes, .MensageriaEscalation, .Importacoes) + OutboxMensagem",
+      "outboxOrWorkers": ["OutboxMensageriaWorker", "DisparoMensageriaWorker", "MensageriaBacklogMetricsWorker", "RetencaoMensageriaWorker", "AvisoExpiracaoSenhaWorker"]
+    },
+    "dependencies": ["Organizacao", "Observabilidade", "Seguranca"],
+    "relatedDocs": ["seguranca-autenticacao-autorizacao", "integracoes-workers"],
+    "pendingRelations": ["AutenticacaoEndpoints possui acesso legado direto a repositório"]
+  },
+  {
+    "id": "gestao",
+    "name": "Gestão, Dashboards & Digital Twin",
+    "domainArea": "Monitoramento e BI Operacional",
+    "description": "Kanban, calendário de agendamentos, gestão de filas e jornadas, cockpit, painel de materiais, ESG, Digital Twin 3D (Three.js) e 5 monitores em tempo real.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/features/gestao",
+      "route": "/dashboard (preload)",
+      "subfeatures": ["planejamento (kanban/filas/jornada)", "gestao (cockpit/esg/digital-twin)", "monitores (5 monitores)"],
+      "componentsCount": 72,
+      "servicesCount": 18,
+      "specsCount": 82,
+      "guards": ["DefaultGuard", "MenuDashboardGuard"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Dashboards",
+      "fileCount": 10,
+      "sampleRoutes": ["/api/v1/Cockpit", "/api/v1/DashboardEsg", "/api/v1/DigitalTwin", "/api/v1/GestaoFila", "/api/v1/OperacaoPatio"],
+      "auth": "RequireAuthorization"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Gestao",
+      "commands": 12,
+      "queries": 33,
+      "handlers": 40,
+      "validators": 16
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Gestao + DigitalTwin",
+      "fileCount": 53
+    },
+    "dataLayer": {
+      "notes": "Consultas analíticas EF Core/Dapper + SignalR /hubs/digital-twin",
+      "outboxOrWorkers": ["DigitalTwinHub"]
+    },
+    "dependencies": ["Logistica", "Balanca", "Organizacao", "SignalR"],
+    "relatedDocs": ["frontend-features-catalogo", "backend-smartz-api"],
+    "pendingRelations": ["Handlers de DashboardLayout ainda residem parcialmente em SmartZ.API"]
+  },
+  {
+    "id": "frota",
+    "name": "Frota & Transporte (Rodoviário/Ferroviário)",
+    "domainArea": "Cadastros Logísticos",
+    "description": "Motoristas, veículos, transportadoras, equipamentos, composições, conjuntos de transporte, vagões, proprietários e conjuntos ferroviários.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/features/frota",
+      "route": "/transporte",
+      "subfeatures": ["classificacao-frota (6)", "frota-equipamentos (4)", "ferroviaria (3)", "motorista", "veiculo"],
+      "componentsCount": 34,
+      "servicesCount": 18,
+      "specsCount": 50,
+      "guards": ["DefaultGuard + claims *:Consultar por entidade"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Frota",
+      "fileCount": 23,
+      "sampleRoutes": ["/api/v1/Motorista", "/api/v1/Veiculo", "/api/v1/Vagao", "/api/v1/Transportador", "/api/v1/Equipamento"],
+      "auth": "RequireAuthorization"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Frota",
+      "commands": 78,
+      "queries": 116,
+      "handlers": 193,
+      "validators": 68
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Transporte",
+      "fileCount": 43
+    },
+    "dataLayer": {
+      "notes": "Repositórios EF Core + integração São Martinho Cadastros Frota",
+      "outboxOrWorkers": ["ProcessarCadastroFrotaSaomartinhoWorker"]
+    },
+    "dependencies": ["Organizacao", "Logistica", "Integracao"],
+    "relatedDocs": ["frontend-features-catalogo", "backend-application-cqrs"],
+    "pendingRelations": []
+  },
+  {
+    "id": "organizacao",
+    "name": "Organização & Estrutura Física",
+    "domainArea": "Cadastros Base",
+    "description": "Grupos empresariais, empresas, estabelecimentos, locais operacionais, perfis de local e entidades.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/features/organizacao",
+      "route": "/organizacao",
+      "subfeatures": ["grupo", "empresa", "estabelecimento", "local", "perfil-local"],
+      "componentsCount": 10,
+      "servicesCount": 8,
+      "specsCount": 24,
+      "guards": ["DefaultGuard + Empresa/Estabelecimento/Local/PerfilLocal:Consultar"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Organizacao",
+      "fileCount": 11,
+      "sampleRoutes": ["/api/v1/Empresa", "/api/v1/Estabelecimento", "/api/v1/Local", "/api/v1/PerfilLocal", "/api/v1/Entidade"],
+      "auth": "RequireAuthorization"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Organizacao",
+      "commands": 38,
+      "queries": 58,
+      "handlers": 98,
+      "validators": 34
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Organizacao",
+      "fileCount": 16
+    },
+    "dataLayer": {
+      "notes": "Entidades base de isolamento multi-estabelecimento",
+      "outboxOrWorkers": []
+    },
+    "dependencies": ["Seguranca"],
+    "relatedDocs": ["seguranca-autenticacao-autorizacao", "backend-domain-data"],
+    "pendingRelations": []
+  },
+  {
+    "id": "documentos-importacoes",
+    "name": "Documentos, SEFAZ & Importações",
+    "domainArea": "Conformidade e Ingestão",
+    "description": "Central de documentos anexos, conformidade documental, tipos/regras de documentos, consulta SEFAZ NF-e/CT-e, OCR via ZELLA-AI e importação assíncrona de planilhas.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/features/documentos",
+      "route": "/documentos",
+      "subfeatures": ["central-documentos", "conformidade-documental", "seletor-documento-anexo", "tipo-documento"],
+      "componentsCount": 5,
+      "servicesCount": 1,
+      "specsCount": 9,
+      "guards": ["DefaultGuard", "ImportacoesAcessoGuard"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Documentos + Importacoes",
+      "fileCount": 4,
+      "sampleRoutes": ["/api/v1/DocumentosAnexo", "/api/v1/RegrasDocumento", "/api/v1/Sefaz", "/api/v1/importacoes"],
+      "auth": "RequireAuthorization + multi-claim em /api/v1/importacoes (SQL Server only)"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Documentos + Importacoes",
+      "commands": 11,
+      "queries": 18,
+      "handlers": 26,
+      "validators": 10
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Documentos + Importacoes",
+      "fileCount": 23
+    },
+    "dataLayer": {
+      "notes": "Criptografia de documentos (Gerenciar-CriptografiaDocumentos.ps1) + Hangfire opcional + SignalR /hubs/central-importacoes",
+      "outboxOrWorkers": ["HangfireServer (condicional)", "ImportacoesReconciliador", "UsuariosImportacaoArquivoRetencao"]
+    },
+    "dependencies": ["SEFAZ (Zeus.Net)", "ZELLA-AI (OCR)", "Hangfire (SQL Server)"],
+    "relatedDocs": ["integracoes-workers", "devops-cicd-infraestrutura"],
+    "pendingRelations": ["Hangfire desabilitado por padrão; homologação OCR em ambiente real pendente"]
+  },
+  {
+    "id": "integracao-ia",
+    "name": "Integrações Externas, IA & ZECA",
+    "domainArea": "Conectividade e Assistência",
+    "description": "Endpoints V1/V2 de integração (SAP, Talend, Rumo, Blip Autoatendimento, ZIO, TAA, BI), tickets HMAC ZECA, iframe chat e autoatendimento de motoristas.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/shared/chat + autoatendimento",
+      "route": "/autoatendimento/agendamento + Host ZECA",
+      "subfeatures": ["yms-chat-host", "autoagendamento"],
+      "componentsCount": 6,
+      "servicesCount": 4,
+      "specsCount": 12,
+      "guards": ["Rota pública /autoatendimento + política Autoatendimento na API"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Integracao + IA",
+      "fileCount": 28,
+      "sampleRoutes": ["/api/v2/integracao/agendamento", "/api/v1/FaturamentoSap", "/api/v1/IntegracaoBlipAutoatendimento", "/api/v1/ZecaAccessTicket", "/api/v1/AutoatendimentoAgendamento"],
+      "auth": "RequireAuthorization / RateLimiter / Autoatendimento policy"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Integracao + IA",
+      "commands": 55,
+      "queries": 41,
+      "handlers": 96,
+      "validators": 10
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Integracao + ZIO + TAA",
+      "fileCount": 66
+    },
+    "dataLayer": {
+      "notes": "Outbox Rumo e Faturamento SAP + clientes HTTP com Polly",
+      "outboxOrWorkers": ["EnvioRumoOutboxWorker", "ProcessarOutboxFaturamentoSapWorker", "ProcessarOutboxFaturamentoFerroviarioSapWorker", "ReconciliacaoFaturamentoSapFerroviarioWorker"]
+    },
+    "dependencies": ["SAP / Node-RED", "Rumo", "Blip", "ZECA AI"],
+    "relatedDocs": ["integracoes-workers", "seguranca-autenticacao-autorizacao"],
+    "pendingRelations": ["IntegracaoParceirosSapEndpoints existe no disco mas não é mapeado em EndpointModuleExtensions", "ChatEndpoints ainda acessa repositório diretamente"]
+  },
+  {
+    "id": "checklists-relatorios",
+    "name": "Checklists & Relatórios",
+    "domainArea": "Conformidade e Extração",
+    "description": "Checklists rodoviários e ferroviários (integração Conecta), parâmetros por filial e 10 módulos de relatórios operacionais e dinâmicos.",
+    "status": "verified",
+    "webFeature": {
+      "path": "WEB/src/app/features/checklist + relatorios",
+      "route": "/checklist e /relatorios",
+      "subfeatures": ["parametros", "filial", "10 telas de relatórios (agendamentos, cadências, pesagem, vagões, estoque)"],
+      "componentsCount": 17,
+      "servicesCount": 4,
+      "specsCount": 17,
+      "guards": ["DefaultGuard"]
+    },
+    "apiEndpoints": {
+      "modulePath": "API/SmartZ.API/Endpoints/Processos (Checklist) + RelatoriosEndpoints.cs",
+      "fileCount": 5,
+      "sampleRoutes": ["/api/v1/Checklist", "/api/v1/checklist-vagao", "/api/v1/FilialChecklist", "/api/v1/Relatorios"],
+      "auth": "RequireAuthorization"
+    },
+    "applicationCqrs": {
+      "modulePath": "API/SmartZ.Application/Features/Checklists + Relatorios",
+      "commands": 22,
+      "queries": 47,
+      "handlers": 69,
+      "validators": 17
+    },
+    "domainLayer": {
+      "modelsFolder": "API/SmartZ.Domain/Models/Checklist + Relatorios",
+      "fileCount": 32
+    },
+    "dataLayer": {
+      "notes": "Exportação ClosedXML/PDF e reconciliação periódica de checklists",
+      "outboxOrWorkers": ["ValidacaoChecklistWorker", "ReconciliacaoChecklistVagaoWorker", "ReenvioChecklistVagaoWorker"]
+    },
+    "dependencies": ["Conecta Checklist API", "Logistica", "Processos", "Frota"],
+    "relatedDocs": ["integracoes-workers", "frontend-features-catalogo"],
+    "pendingRelations": []
+  }
+]

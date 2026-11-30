@@ -1,0 +1,37 @@
+name: ZELLA Docs Quality CI
+
+on:
+  push:
+    branches: [main, master, stg]
+  pull_request:
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ZELLA-DOCS
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint (TypeScript + Angular Templates + A11y)
+        run: npm run lint
+
+      - name: Architecture check (3-file components, separated models, feature boundaries)
+        run: npm run architecture:check
+
+      - name: Documentation validation (Markdown lint, Zod frontmatter, links, Mermaid)
+        run: npm run docs:check:local
+
+      - name: Unit & pipeline tests (Vitest + node:test)
+        run: npm test
+
+      - name: Production build
+        run: npm run build

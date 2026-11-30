@@ -1,0 +1,215 @@
+.zd-prose {
+  color: var(--zd-text);
+  font-size: 0.96rem;
+  line-height: 1.72;
+
+  h2 {
+    margin: 2.25rem 0 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--zd-border);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--zd-text);
+
+    code {
+      font-size: 0.88em;
+      font-weight: 600;
+      padding: 0.08rem 0.35rem;
+      border: none;
+      background: var(--zd-bg-inline-code);
+    }
+  }
+
+  h3 {
+    margin: 1.7rem 0 0.6rem;
+    font-size: 1.12rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--zd-text);
+
+    code {
+      font-size: 0.88em;
+      font-weight: 600;
+      padding: 0.06rem 0.32rem;
+      border: none;
+      background: var(--zd-bg-inline-code);
+    }
+  }
+
+  h4 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--zd-text-secondary);
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1.1rem;
+    padding-left: 1.4rem;
+    color: var(--zd-text-secondary);
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+  }
+
+  strong {
+    color: var(--zd-text);
+    font-weight: 600;
+  }
+
+  code:not(pre code) {
+    font-family: var(--zd-font-mono);
+    font-size: 0.84em;
+    background: var(--zd-bg-inline-code);
+    padding: 0.1rem 0.36rem;
+    border-radius: 5px;
+    color: var(--zd-text);
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .zd-code-block {
+    margin: 1.25rem 0;
+    border-radius: var(--zd-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--zd-border);
+    background: var(--zd-bg-code);
+
+    .zd-code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.9rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--zd-font-mono);
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .zd-copy-btn {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-family: var(--zd-font-sans);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-family: var(--zd-font-mono);
+      font-size: 0.83rem;
+      line-height: 1.6;
+      color: var(--zd-text-code);
+    }
+  }
+
+  .zd-table-wrap {
+    margin: 1.35rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--zd-border);
+    border-radius: var(--zd-radius-md);
+    background: var(--zd-bg-elevated);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    text-align: left;
+
+    th {
+      background: var(--zd-bg-subtle);
+      color: var(--zd-text);
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--zd-border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--zd-border);
+      color: var(--zd-text-secondary);
+      vertical-align: top;
+      line-height: 1.55;
+
+      code {
+        white-space: nowrap;
+        font-size: 0.78rem;
+      }
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--zd-bg-subtle);
+    }
+  }
+
+  blockquote {
+    margin: 1.25rem 0;
+    padding: 0.85rem 1.1rem;
+    border-left: 3px solid var(--zd-accent);
+    background: var(--zd-accent-soft);
+    border-radius: 0 var(--zd-radius-sm) var(--zd-radius-sm) 0;
+    color: var(--zd-text);
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--zd-border);
+    margin: 2rem 0;
+  }
+}
+
+/* Syntax highlight tokens */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-title.class_ {
+  color: #f472b6;
+}
+.hljs-string,
+.hljs-attr {
+  color: #86efac;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-built_in {
+  color: #fbbf24;
+}
+.hljs-title.function_,
+.hljs-section {
+  color: #60a5fa;
+}
+.hljs-comment {
+  color: #64748b;
+  font-style: italic;
+}
+.hljs-type,
+.hljs-symbol {
+  color: #c084fc;
+}

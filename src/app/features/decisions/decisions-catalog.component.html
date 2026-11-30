@@ -1,0 +1,59 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Catálogo de ADRs e Propostas Arquiteturais</h1>
+    <p>
+      Inventário completo dos 12 ADRs em <code>docs/architecture/decisions/</code> e das 4
+      propostas em <code>docs/architecture/proposals/</code>. Propostas não aprovadas
+      (incluindo <code>ADR-PROP-ARQ-CQRS-CONTRACTS</code>) são destacadas separadamente.
+    </p>
+
+    <div class="zd-filters" role="group" aria-label="Filtrar ADRs por status">
+      @for (opt of filterOptions; track opt.value) {
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="statusFilter() === opt.value"
+          (click)="statusFilter.set(opt.value)"
+        >
+          {{ opt.label }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="zd-adr-grid">
+    @for (adr of filtered(); track adr.id) {
+      <article class="zd-adr-card">
+        <div class="zd-adr-card__top">
+          <span class="zd-adr-id">{{ adr.id }}</span>
+          <zd-status-badge [status]="adr.status" [customLabel]="adr.statusLabel" />
+        </div>
+        <h2>{{ adr.title }}</h2>
+        <p class="zd-adr-summary">{{ adr.summary }}</p>
+
+        @if (adr.divergenceNote) {
+          <div class="zd-adr-warn">
+            <zd-icon name="alert" [size]="14" />
+            <span>{{ adr.divergenceNote }}</span>
+          </div>
+        }
+
+        <div class="zd-adr-meta">
+          <span>Data/Referência: <strong>{{ adr.date | zdDateBr }}</strong></span>
+          <span>Áreas: {{ adr.impactedAreas.join(', ') }}</span>
+        </div>
+
+        <div class="zd-adr-source">
+          @if (commitUrl(adr.sourcePath); as url) {
+            <a [href]="url" target="_blank" rel="noopener noreferrer">
+              <code>{{ adr.sourcePath }}</code>
+              <zd-icon name="external-link" [size]="12" />
+            </a>
+          } @else {
+            <code>{{ adr.sourcePath }}</code>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</div>

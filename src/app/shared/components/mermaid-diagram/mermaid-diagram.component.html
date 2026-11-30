@@ -1,0 +1,87 @@
+<figure class="zd-diagram" [attr.aria-label]="title() || 'Diagrama técnico Mermaid'">
+  <figcaption class="zd-diagram__header">
+    <span class="zd-diagram__title">{{ title() || 'Diagrama Arquitetural' }}</span>
+    <div class="zd-diagram__actions">
+      <button
+        type="button"
+        class="zd-diagram__btn"
+        (click)="copySource()"
+        [attr.aria-label]="'Copiar código Mermaid'"
+      >
+        <zd-icon [name]="copied() ? 'check' : 'copy'" [size]="14" />
+        <span>{{ copied() ? 'Copiado' : 'Fonte' }}</span>
+      </button>
+      <button
+        type="button"
+        class="zd-diagram__btn"
+        (click)="openExpanded()"
+        [attr.aria-label]="'Expandir diagrama'"
+      >
+        <zd-icon name="maximize" [size]="14" />
+        <span>Expandir</span>
+      </button>
+    </div>
+  </figcaption>
+
+  <div class="zd-diagram__canvas" #canvasRef>
+    @if (error()) {
+      <div class="zd-diagram__error" role="alert">
+        <strong>Não foi possível renderizar o diagrama Mermaid.</strong>
+        <p>{{ error() }}</p>
+      </div>
+    }
+  </div>
+
+  <details class="zd-diagram__alt">
+    <summary>Alternativa textual e código-fonte do diagrama</summary>
+    @if (accessibleSummary()) {
+      <p class="zd-diagram__summary">{{ accessibleSummary() }}</p>
+    }
+    <pre><code>{{ code() }}</code></pre>
+  </details>
+</figure>
+
+@if (expanded()) {
+  <div
+    class="zd-diagram-modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="title() || 'Diagrama expandido'"
+    (keydown.escape)="expanded.set(false)"
+    tabindex="-1"
+  >
+    <button
+      type="button"
+      class="zd-diagram-modal__backdrop"
+      aria-label="Fechar diagrama expandido"
+      (click)="expanded.set(false)"
+    ></button>
+    <div class="zd-diagram-modal__panel">
+      <div class="zd-diagram-modal__bar">
+        <strong>{{ title() || 'Diagrama Arquitetural' }}</strong>
+        <div class="zd-diagram__actions">
+          <button type="button" class="zd-diagram__btn" (click)="zoomOut()">-</button>
+          <span class="zd-zoom-label">{{ Math.round(zoom() * 100) }}%</span>
+          <button type="button" class="zd-diagram__btn" (click)="zoomIn()">+</button>
+          <button type="button" class="zd-diagram__btn" (click)="zoom.set(1)">Reset</button>
+          <button
+            type="button"
+            class="zd-diagram__btn"
+            (click)="expanded.set(false)"
+            aria-label="Fechar visualização expandida"
+          >
+            <zd-icon name="x" [size]="14" />
+            <span>Fechar</span>
+          </button>
+        </div>
+      </div>
+      <div class="zd-diagram-modal__body">
+        <div
+          #modalCanvasRef
+          class="zd-diagram-modal__svg"
+          [style.transform]="'scale(' + zoom() + ')'"
+        ></div>
+      </div>
+    </div>
+  </div>
+}

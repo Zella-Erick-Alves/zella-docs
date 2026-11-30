@@ -1,0 +1,10 @@
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<div class="zd-prose" (click)="onContainerClick($event)">
+  @for (seg of segments(); track $index) {
+    @if (seg.kind === 'html' && seg.safeHtml) {
+      <div [innerHTML]="seg.safeHtml"></div>
+    } @else if (seg.kind === 'mermaid' && seg.mermaidCode) {
+      <zd-mermaid-diagram [code]="seg.mermaidCode" [title]="seg.diagramTitle" />
+    }
+  }
+</div>

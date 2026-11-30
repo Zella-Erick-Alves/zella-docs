@@ -1,0 +1,182 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Catálogo de Claims, Policies, Roles e Regras Contextuais</h1>
+    <p>
+      Inventário extraído automaticamente do código real do <code>ZELLA</code> (WEB Angular + API
+      ASP.NET Core). Selecione uma permissão para inspecionar todos os usos em rotas, UI, endpoints
+      e handlers.
+    </p>
+
+    <div class="zd-subnav">
+      <a routerLink="/seguranca/claims" class="zd-subnav__link zd-subnav__link--active">
+        Catálogo de Claims
+      </a>
+      <a routerLink="/seguranca/matriz" class="zd-subnav__link">Matriz WEB × API</a>
+      <a routerLink="/seguranca/divergencias" class="zd-subnav__link">Divergências e Achados</a>
+    </div>
+
+    <div class="zd-toolbar">
+      <div class="zd-search-field">
+        <zd-icon name="search" [size]="15" />
+        <input
+          type="search"
+          placeholder="Filtrar por claim, módulo ou ação (ex.: OrdemPesagem, SmartzAdm)..."
+          [value]="query()"
+          (input)="onQuery($event)"
+          aria-label="Filtrar catálogo de claims"
+        />
+      </div>
+
+      <div class="zd-pills" role="group" aria-label="Filtrar por tipo de autorização">
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="typeFilter() === 'all'"
+          (click)="typeFilter.set('all')"
+        >
+          Todos ({{ entries().length }})
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="typeFilter() === 'claim'"
+          (click)="typeFilter.set('claim')"
+        >
+          Claims
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="typeFilter() === 'policy'"
+          (click)="typeFilter.set('policy')"
+        >
+          Policies
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="typeFilter() === 'role'"
+          (click)="typeFilter.set('role')"
+        >
+          Roles
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="typeFilter() === 'contextual-rule'"
+          (click)="typeFilter.set('contextual-rule')"
+        >
+          Regras Contextuais
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="zd-split">
+    <div class="zd-list" role="list">
+      @for (item of filtered(); track item.id) {
+        <button
+          type="button"
+          class="zd-claim-row"
+          [class.zd-claim-row--selected]="selected()?.id === item.id"
+          (click)="selectedId.set(item.id)"
+        >
+          <div class="zd-claim-row__top">
+            <code>{{ item.name }}</code>
+            <span class="zd-kind-tag">{{ item.type }}</span>
+          </div>
+          <div class="zd-claim-row__meta">
+            <span>{{ item.module }}</span>
+            <span>WEB: {{ item.webUsageCount }} · API: {{ item.apiUsageCount }}</span>
+          </div>
+        </button>
+      }
+    </div>
+
+    @if (selected(); as claim) {
+      <section class="zd-detail" aria-label="Detalhes da permissão selecionada">
+        <div class="zd-detail__head">
+          <div>
+            <span class="zd-eyebrow">{{ claim.type }} · {{ claim.module }}</span>
+            <h2><code>{{ claim.name }}</code></h2>
+          </div>
+          <zd-status-badge [status]="claim.status" />
+        </div>
+
+        <p class="zd-detail__origin"><strong>Origem:</strong> {{ claim.origin }}</p>
+
+        @if (claim.acceptedValues.length > 0) {
+          <div class="zd-values">
+            <strong>Valores / Ações observados:</strong>
+            <div class="zd-chips">
+              @for (val of claim.acceptedValues; track val) {
+                <span class="zd-chip">{{ val }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="zd-detail-grid">
+          <div class="zd-usage-box">
+            <h3>Uso no WEB ({{ claim.webUsageCount }})</h3>
+            @if (claim.webUsages.length === 0) {
+              <p class="zd-empty">Nenhum uso direto encontrado no WEB.</p>
+            } @else {
+              <ul class="zd-usage-list">
+                @for (u of claim.webUsages; track $index) {
+                  <li>
+                    <div class="zd-usage-top">
+                      <strong>{{ u.target }}</strong>
+                      <span class="zd-behavior">{{ u.behavior }}</span>
+                    </div>
+                    <div class="zd-usage-sub">
+                      <span>Ação: <code>{{ u.action }}</code></span>
+                      @if (commitUrl(u.file); as url) {
+                        <a [href]="url" target="_blank" rel="noopener noreferrer">
+                          {{ u.file }}:{{ u.line }}
+                        </a>
+                      } @else {
+                        <code>{{ u.file }}:{{ u.line }}</code>
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+
+          <div class="zd-usage-box">
+            <h3>Uso na API ({{ claim.apiUsageCount }})</h3>
+            @if (claim.apiUsages.length === 0) {
+              <p class="zd-empty">Nenhuma RequireClaimPermission direta encontrada na API.</p>
+            } @else {
+              <ul class="zd-usage-list">
+                @for (u of claim.apiUsages; track $index) {
+                  <li>
+                    <div class="zd-usage-top">
+                      <strong>{{ u.method }} {{ u.route }}</strong>
+                      <span class="zd-behavior">{{ u.mode }}{{ u.operator === 'OR' ? ' (OR)' : '' }}</span>
+                    </div>
+                    <div class="zd-usage-sub">
+                      <span>Ação: <code>{{ u.action }}</code></span>
+                      @if (u.cqrsRequest) {
+                        <span>CQRS: <code>{{ u.cqrsRequest }}</code></span>
+                      }
+                      @if (commitUrl(u.file); as url) {
+                        <a [href]="url" target="_blank" rel="noopener noreferrer">
+                          {{ u.file }}:{{ u.line }}
+                        </a>
+                      } @else {
+                        <code>{{ u.file }}:{{ u.line }}</code>
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        </div>
+      </section>
+    }
+  </div>
+</div>

@@ -1,0 +1,159 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Matriz Cruzada de Autorização (WEB × API)</h1>
+    <p>
+      Relação navegável entre módulo, tela/rota WEB, claim no frontend, método/endpoint HTTP,
+      autorização na API e Command/Query associado. Clique em qualquer linha para expandir
+      evidências de código.
+    </p>
+
+    <div class="zd-subnav">
+      <a routerLink="/seguranca/claims" class="zd-subnav__link">Catálogo de Claims</a>
+      <a routerLink="/seguranca/matriz" class="zd-subnav__link zd-subnav__link--active">
+        Matriz WEB × API
+      </a>
+      <a routerLink="/seguranca/divergencias" class="zd-subnav__link">Divergências e Achados</a>
+    </div>
+
+    <div class="zd-toolbar">
+      <div class="zd-search-field">
+        <zd-icon name="search" [size]="15" />
+        <input
+          type="search"
+          placeholder="Buscar por tela, endpoint, módulo, claim ou Command/Query..."
+          [value]="query()"
+          (input)="onQuery($event)"
+          aria-label="Filtrar matriz WEB x API"
+        />
+      </div>
+
+      <div class="zd-pills" role="group" aria-label="Filtrar por situação da comparação">
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="statusFilter() === 'all'"
+          (click)="statusFilter.set('all')"
+        >
+          Todas ({{ rows().length }})
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="statusFilter() === 'ALIGNED'"
+          (click)="statusFilter.set('ALIGNED')"
+        >
+          ALIGNED
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="statusFilter() === 'INTENTIONALLY_DIFFERENT'"
+          (click)="statusFilter.set('INTENTIONALLY_DIFFERENT')"
+        >
+          INTENTIONALLY_DIFFERENT
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="statusFilter() === 'NEEDS_REVIEW'"
+          (click)="statusFilter.set('NEEDS_REVIEW')"
+        >
+          NEEDS_REVIEW
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="statusFilter() === 'API_AUTHORIZATION_NOT_FOUND'"
+          (click)="statusFilter.set('API_AUTHORIZATION_NOT_FOUND')"
+        >
+          API_NOT_FOUND
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="statusFilter() === 'WEB_AUTHORIZATION_NOT_FOUND'"
+          (click)="statusFilter.set('WEB_AUTHORIZATION_NOT_FOUND')"
+        >
+          WEB_NOT_FOUND
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <p class="zd-count">Exibindo {{ filtered().length }} de {{ rows().length }} relações.</p>
+
+  <div class="zd-table-wrap">
+    <table class="zd-table">
+      <thead>
+        <tr>
+          <th>Módulo</th>
+          <th>Tela / Rota WEB</th>
+          <th>Permissão WEB</th>
+          <th>Método</th>
+          <th>Endpoint API</th>
+          <th>Autorização API</th>
+          <th>Situação</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of filtered(); track row.id) {
+          <tr class="zd-row">
+            <td>
+              <button
+                type="button"
+                class="zd-expand-btn"
+                (click)="toggleRow(row.id)"
+                [attr.aria-expanded]="expandedId() === row.id"
+              >
+                <zd-icon
+                  [name]="expandedId() === row.id ? 'chevron-down' : 'chevron-right'"
+                  [size]="13"
+                />
+                <span>{{ row.module }}</span>
+              </button>
+            </td>
+            <td><code>{{ row.screen }}</code></td>
+            <td><code>{{ row.webPermission }}</code></td>
+            <td><code>{{ row.httpMethod }}</code></td>
+            <td><code>{{ row.endpoint }}</code></td>
+            <td><code>{{ row.apiAuthorization }}</code></td>
+            <td>
+              <span class="zd-status-chip" [attr.data-status]="row.status">{{ row.status }}</span>
+            </td>
+          </tr>
+          @if (expandedId() === row.id) {
+            <tr class="zd-detail-row">
+              <td colspan="7">
+                <div class="zd-detail-grid">
+                  <div>
+                    <strong>Claim:</strong> <code>{{ row.claimName }}</code>
+                  </div>
+                  <div>
+                    <strong>Command / Query:</strong>
+                    <code>{{ row.cqrsRequest || 'Não identificado estaticamente' }}</code>
+                  </div>
+                  <div>
+                    <strong>Origem WEB:</strong>
+                    @if (commitUrl(row.webFile); as url) {
+                      <a [href]="url" target="_blank" rel="noopener noreferrer">{{ row.webFile }}</a>
+                    } @else {
+                      <span>{{ row.webFile || 'Sem arquivo WEB associado' }}</span>
+                    }
+                  </div>
+                  <div>
+                    <strong>Origem API:</strong>
+                    @if (commitUrl(row.apiFile); as url) {
+                      <a [href]="url" target="_blank" rel="noopener noreferrer">{{ row.apiFile }}</a>
+                    } @else {
+                      <span>{{ row.apiFile || 'Sem endpoint API associado' }}</span>
+                    }
+                  </div>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Divergências e Achados de Autorização</h1>
+    <p>
+      Inconsistências, rotas sem metadata explícita e pontos de revisão semântica detectados no
+      repositório <code>ZELLA</code>. Nenhuma alteração foi aplicada automaticamente ao sistema
+      original; todos os itens são recomendações rastreáveis.
+    </p>
+
+    <div class="zd-subnav">
+      <a routerLink="/seguranca/claims" class="zd-subnav__link">Catálogo de Claims</a>
+      <a routerLink="/seguranca/matriz" class="zd-subnav__link">Matriz WEB × API</a>
+      <a routerLink="/seguranca/divergencias" class="zd-subnav__link zd-subnav__link--active">
+        Divergências e Achados
+      </a>
+    </div>
+
+    <div class="zd-pills" role="group" aria-label="Filtrar por severidade">
+      <button
+        type="button"
+        class="zd-pill"
+        [class.zd-pill--active]="severity() === 'all'"
+        (click)="severity.set('all')"
+      >
+        Todos ({{ findings().length }})
+      </button>
+      <button
+        type="button"
+        class="zd-pill"
+        [class.zd-pill--active]="severity() === 'HIGH'"
+        (click)="severity.set('HIGH')"
+      >
+        HIGH
+      </button>
+      <button
+        type="button"
+        class="zd-pill"
+        [class.zd-pill--active]="severity() === 'MEDIUM'"
+        (click)="severity.set('MEDIUM')"
+      >
+        MEDIUM
+      </button>
+      <button
+        type="button"
+        class="zd-pill"
+        [class.zd-pill--active]="severity() === 'LOW'"
+        (click)="severity.set('LOW')"
+      >
+        LOW
+      </button>
+      <button
+        type="button"
+        class="zd-pill"
+        [class.zd-pill--active]="severity() === 'INFO'"
+        (click)="severity.set('INFO')"
+      >
+        INFO
+      </button>
+    </div>
+  </header>
+
+  <div class="zd-cards">
+    @for (item of filtered(); track item.id) {
+      <article class="zd-card">
+        <div class="zd-card__top">
+          <span class="zd-sev" [attr.data-sev]="item.severity">{{ item.severity }}</span>
+          <span class="zd-cat">{{ item.category }}</span>
+          <span class="zd-id">{{ item.id }}</span>
+        </div>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+        <div class="zd-meta-block">
+          <p><strong>Impacto:</strong> {{ item.impact }}</p>
+          <p><strong>Recomendação:</strong> {{ item.recommendation }}</p>
+          <p>
+            <strong>Evidência:</strong>
+            @if (commitUrl(item.evidence); as url) {
+              <a [href]="url" target="_blank" rel="noopener noreferrer"><code>{{ item.evidence }}</code></a>
+            } @else {
+              <code>{{ item.evidence }}</code>
+            }
+          </p>
+        </div>
+      </article>
+    }
+  </div>
+</div>

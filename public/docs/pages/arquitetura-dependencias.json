@@ -1,0 +1,72 @@
+{
+  "id": "arquitetura-dependencias",
+  "title": "Mapa de Dependências entre Projetos",
+  "section": "arquitetura",
+  "sectionLabel": "Arquitetura",
+  "order": 2,
+  "summary": "Grafo verificado de referências ProjectReference na solution SmartZ.sln, explicação da exceção Application -> Data e projetos auxiliares.",
+  "tags": [
+    "dependencias",
+    "csproj",
+    "uow",
+    "arquitetura"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Grafo Real de Referências (`ProjectReference`)\n\nO diagrama abaixo reflete exatamente as tags `<ProjectReference>` extraídas dos arquivos `.csproj` em `API/` (commit `8bb9533a6dc`).\n\n```mermaid Grafo de Dependências entre Projetos .NET 10\nflowchart TD\n  AppHost[\"SmartZ.AppHost (Aspire)\"] --> API[\"SmartZ.API\"]\n  API --> Application[\"SmartZ.Application\"]\n  API --> Data[\"SmartZ.Data\"]\n  API --> Domain[\"SmartZ.Domain\"]\n  API --> Mediator[\"SmartZ.Mediator\"]\n  API --> SqlMig[\"SmartZ.SqlServer.Migrations\"]\n  API --> OraMig[\"SmartZ.Oracle.Migrations\"]\n  API --> SvcDef[\"SmartZ.ServiceDefaults\"]\n\n  Application --> Domain\n  Application -. \"Exceção ADR UoW (TransactionBehavior)\" .-> Data\n  Application --> Mediator\n  Application --> TxAbs[\"SmartZ.TransactionAbstractions\"]\n\n  Data --> Domain\n  Data --> Mediator\n  Data --> TxAbs\n\n  Domain --> Mediator\n  SqlMig --> Data\n  OraMig --> Data\n```\n\n## Projetos Folha (Zero Dependências Internas)\n\n| Projeto | Dependências Internas | Papel Arquitetural |\n|---|---|---|\n| `SmartZ.Mediator` | Nenhuma | Dispatch CQRS in-process (`IRequest`, `ICommand`, `IQuery`, `IPipelineBehavior`, `INotification`). |\n| `SmartZ.TransactionAbstractions` | Nenhuma | Contratos puros (`ITransactionExecutor`, `ITransactionScope`, `TransactionOptions`, `TransactionExecutionContext`). Mantido separado para impedir ciclo `Data <-> Application`. |\n| `SmartZ.ServiceDefaults` | Nenhuma | OpenTelemetry, resiliência Polly e `/health` + `/alive`. |\n\n## A Exceção `SmartZ.Application -> SmartZ.Data`\n\nConforme `ADR-ARQ-2026-11-UOW-01` (aprovado em `2026-11-05`) e `docs/architecture/data-and-persistence.md`:\n\n- A migração arquitetural removeu quase todos os usos diretos de `SmartZDbContext` dentro da camada `Application`, reduzindo o acoplamento a **1 único arquivo**: `API/SmartZ.Application/Common/Behaviors/TransactionBehavior.cs`.\n- `TransactionBehavior` ainda precisa coordenar `dbContext.TransacaoAuditoriaAtual` e a entidade de auditoria `Transacao` vinculada à `Sessao` (bloqueado para migração final pela pendência de `ADR-PROP-TX-04`).\n- Portanto, a referência `SmartZ.Application -> SmartZ.Data` continua vigente e monitorada pelos testes em `SmartZ.ArchitectureTests`.\n\n## Outros Desvios Legados Registrados\n\n1. **`SmartZ.Domain -> SmartZ.Mediator`:** mantida para notificações de domínio (`INotification`).\n2. **Endpoints legados com acesso direto a repositórios (`docs/architecture/backend.md`):** `IA/ChatEndpoints`, `Balanca/OrdemPesagemFerroviariaEndpoints` e `Configuracao/AutenticacaoEndpoints`.\n3. **Handlers na camada API:** alguns handlers/contratos específicos (ex.: `DashboardLayout`) residem em `SmartZ.API` e são escaneados separadamente sem duplicar behaviors.\n4. **Contratos legados expondo `IDbContextTransaction`:** 3 contratos legados de Etanol/Cancelamento.",
+  "toc": [
+    {
+      "id": "grafo-real-de-referencias-projectreference",
+      "text": "Grafo Real de Referências (ProjectReference)",
+      "level": 2
+    },
+    {
+      "id": "projetos-folha-zero-dependencias-internas",
+      "text": "Projetos Folha (Zero Dependências Internas)",
+      "level": 2
+    },
+    {
+      "id": "a-excecao-smartzapplication---smartzdata",
+      "text": "A Exceção SmartZ.Application -> SmartZ.Data",
+      "level": 2
+    },
+    {
+      "id": "outros-desvios-legados-registrados",
+      "text": "Outros Desvios Legados Registrados",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "API/SmartZ.sln",
+      "note": "Lista completa dos 15 projetos na solution"
+    },
+    {
+      "path": "API/SmartZ.Application/SmartZ.Application.csproj",
+      "note": "Mantém ProjectReference para SmartZ.Data"
+    },
+    {
+      "path": "API/SmartZ.Application/Common/Behaviors/TransactionBehavior.cs",
+      "note": "Único consumidor direto remanescente de SmartZDbContext na Application"
+    },
+    {
+      "path": "docs/architecture/decisions/adr-2026-11-unit-of-work-smartz.md",
+      "symbol": "ADR-ARQ-2026-11-UOW-01",
+      "note": "Decisão aprovada mantendo SmartZ.TransactionAbstractions como folha e sem IUnitOfWork"
+    }
+  ],
+  "related": [
+    "arquitetura-visao-geral",
+    "backend-domain-data"
+  ],
+  "prev": {
+    "id": "arquitetura-visao-geral",
+    "title": "Visão Geral da Arquitetura",
+    "route": "/docs/arquitetura-visao-geral"
+  },
+  "next": {
+    "id": "arquitetura-web-e-api-integrados",
+    "title": "Como WEB Feature-Based e API CQRS Trabalham Juntos",
+    "route": "/docs/arquitetura-web-e-api-integrados"
+  }
+}

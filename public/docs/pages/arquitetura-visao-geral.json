@@ -1,0 +1,73 @@
+{
+  "id": "arquitetura-visao-geral",
+  "title": "Visão Geral da Arquitetura",
+  "section": "arquitetura",
+  "sectionLabel": "Arquitetura",
+  "order": 1,
+  "summary": "Contexto do sistema ZELLA, containers principais, responsabilidades por camada e fluxo ponta a ponta entre WEB, API, Application, Domain e Data.",
+  "tags": [
+    "arquitetura",
+    "c4",
+    "containers",
+    "dotnet",
+    "angular"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Contexto do Sistema (C4 Simplificado)\n\nO **ZELLA** atende operações industriais e logísticas (agendamento de cargas, controle de pátio, balança rodoviária e ferroviária, checklists, processos de etanol/grãos/açúcar/bagaço/levedura/transbordo, digital twin, relatórios e autoatendimento).\n\n```mermaid Contexto do Sistema ZELLA (C4)\nflowchart LR\n  User[\"Operadores / Gestores / Transportadoras\"] -->|\"HTTPS / Cookie JWT + SignalR\"| WEB[\"ZELLA WEB (Angular 21)\"]\n  Driver[\"Motoristas (Autoatendimento)\"] -->|\"Link Blip / WhatsApp\"| WEB\n  WEB -->|\"REST JSON / Problem Details / SignalR\"| API[\"SmartZ.API (.NET 10)\"]\n  API -->|\"EF Core / Dapper\"| DB[(\"SQL Server (Padrão) / Oracle\")]\n  API -->|\"HTTP + Polly / Outbox\"| SAP[\"SAP / Node-RED / Talend\"]\n  API -->|\"HTTP / Outbox\"| RUMO[\"Rumo / Conecta / ZIO / Balanças\"]\n  API -->|\"Zeus.Net\"| SEFAZ[\"SEFAZ (NF-e / CT-e)\"]\n  API -->|\"HMAC Tickets / HTTP\"| ZECA[\"ZECA AI / OCR (ZELLA-AI)\"]\n  API -->|\"SMTP / Blip HTTP\"| MSG[\"E-mail / WhatsApp (Mensageria)\"]\n```\n\n## Containers e Responsabilidades\n\n| Container / Camada | Tecnologia | Responsabilidade Real |\n|---|---|---|\n| **ZELLA WEB** (`WEB/`) | Angular `21.2.25` zoneless, PrimeNG 21, Transloco, SignalR | Interface SPA com 11 módulos funcionais, autenticação via cookie `HttpOnly`, temas claro/escuro/alto contraste e 4 idiomas (`pt`, `en`, `es`, `fr`). |\n| **SmartZ.API** (`API/SmartZ.API`) | ASP.NET Core `.NET 10`, Minimal APIs, SignalR, Hangfire (condicional) | Fronteira HTTP (198 arquivos de endpoints em 14 módulos), autenticação JWT/Cookie/Autoatendimento, rate limiting, OpenAPI/Scalar (Dev), 4 hubs SignalR e 15+3 workers. |\n| **SmartZ.Application** | `.NET 10`, `SmartZ.Mediator`, FluentValidation, AutoMapper | Casos de uso CQRS em 15 áreas funcionais e pipeline transversal (`Tracing -> Logging -> Validation -> Transaction`). |\n| **SmartZ.Domain** | `.NET 10`, EF Core abstractions, FluentValidation | Entidades de domínio (26 categorias), 144 arquivos com enums, Value Objects, exceções de domínio, interfaces e `SharedResources.*.resx`. |\n| **SmartZ.Data** | `.NET 10`, EF Core `10.0.7`, Dapper, Polly | `SmartZDbContext` (parcial em 6 arquivos), 254 repositórios, 234 mappings, `AuditLogInterceptor`, `EfCoreTransactionExecutor` e tabelas Outbox. |\n| **SmartZ.ServiceDefaults** | `.NET 10`, OpenTelemetry, Polly | Telemetria OTLP (Logs, Metrics, Traces), resiliência HTTP padrão, Service Discovery e `/health` + `/alive`. |\n| **SmartZ.AppHost** | `.NET Aspire 13.5.4` | Orquestração local de desenvolvimento (`smartz-api` + `smartz-frontend`). |\n\n## Fluxo Principal de Execução (WEB → API → Application → Data)\n\n```mermaid Fluxo de Requisição Ponta a Ponta\nsequenceDiagram\n  participant W as ZELLA WEB (Angular 21)\n  participant P as Pipeline HTTP (SmartZ.API)\n  participant E as Minimal API (EndpointBase)\n  participant M as SmartZ.Mediator\n  participant B as Behaviors (Tracing/Log/Val/Tx)\n  participant H as Command/Query Handler\n  participant D as SmartZ.Data (EF Core / SQL)\n\n  W->>P: HTTP Request (withCredentials + Accept-Language)\n  P->>P: CorrelationId -> Localization -> ExceptionHandler -> Auth/RBAC\n  P->>E: Route Match + RequireClaimPermission\n  E->>M: Send(Command / Query, CancellationToken)\n  M->>B: Tracing -> Logging -> Validation -> Transaction\n  B->>H: Handle(request, ct)\n  H->>D: Repositories / SmartZDbContext\n  D-->>H: Entidades / Persistência\n  B-->>M: Commit ou Rollback (se ITransactionalCommand)\n  M-->>E: Resultado / INotificador\n  E-->>W: 2xx { dados, notificacoes } ou RFC 9457 Problem Details\n```\n\n## Arquitetura Atual vs. Propostas Pendentes\n\nPara evitar confusão entre o estado atual e planos futuros:\n\n- **Implementado e vigente:** `SmartZ.Mediator` exclusivo, Minimal APIs com `EndpointBase`, RFC 9457 Problem Details, `SmartZDbContext` + `ITransactionExecutor` sem `IUnitOfWork` (`ADR-ARQ-2026-11-UOW-01`), deploy IIS via GitHub Actions.\n- **Migração parcial / em aberto:** `ADR-PROP-TX-04` (contexto de execução para auditoria em background), remoção de 3 endpoints legados que ainda acessam repositórios diretamente (`ChatEndpoints`, `OrdemPesagemFerroviariaEndpoints`, `AutenticacaoEndpoints`) e validação runtime de Oracle.\n- **Propostas não aprovadas:** `ADR-PROP-ARQ-CQRS-CONTRACTS` (nomenclatura geral de contratos CQRS), `backend-strategy.md` e `frontend-dinamica.md`.",
+  "toc": [
+    {
+      "id": "contexto-do-sistema-c4-simplificado",
+      "text": "Contexto do Sistema (C4 Simplificado)",
+      "level": 2
+    },
+    {
+      "id": "containers-e-responsabilidades",
+      "text": "Containers e Responsabilidades",
+      "level": 2
+    },
+    {
+      "id": "fluxo-principal-de-execucao-web-api-application-data",
+      "text": "Fluxo Principal de Execução (WEB → API → Application → Data)",
+      "level": 2
+    },
+    {
+      "id": "arquitetura-atual-vs-propostas-pendentes",
+      "text": "Arquitetura Atual vs. Propostas Pendentes",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/architecture/backend.md",
+      "note": "Camadas backend, grafo real e desvios documentados"
+    },
+    {
+      "path": "docs/architecture/frontend.md",
+      "note": "Bootstrap Angular 21 e camadas frontend"
+    },
+    {
+      "path": "API/SmartZ.sln",
+      "note": "15 projetos da solution backend"
+    },
+    {
+      "path": "API/SmartZ.API/Program.cs",
+      "note": "Composição de middlewares, endpoints, hubs e workers"
+    }
+  ],
+  "related": [
+    "arquitetura-dependencias",
+    "backend-smartz-api",
+    "frontend-arquitetura-angular"
+  ],
+  "prev": {
+    "id": "inicio-comecando",
+    "title": "Começando no Projeto ZELLA",
+    "route": "/docs/inicio-comecando"
+  },
+  "next": {
+    "id": "arquitetura-dependencias",
+    "title": "Mapa de Dependências entre Projetos",
+    "route": "/docs/arquitetura-dependencias"
+  }
+}

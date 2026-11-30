@@ -1,0 +1,87 @@
+@if (open()) {
+  <div
+    class="zd-search-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Busca global na documentação ZELLA"
+  >
+    <button
+      type="button"
+      class="zd-search-backdrop"
+      aria-label="Fechar busca"
+      (click)="closed.emit()"
+    ></button>
+
+    <div class="zd-search-box">
+      <div class="zd-search-input-row">
+        <zd-icon name="search" [size]="18" />
+        <input
+          #inputRef
+          type="search"
+          class="zd-search-input"
+          placeholder="Buscar páginas, módulos, endpoints, ADRs, tecnologias..."
+          [value]="query()"
+          (input)="onQueryInput($event)"
+          (keydown)="onKeydown($event)"
+          aria-label="Termo de busca"
+        />
+        <button
+          type="button"
+          class="zd-close-btn"
+          (click)="closed.emit()"
+          aria-label="Fechar busca"
+        >
+          Esc
+        </button>
+      </div>
+
+      <div class="zd-search-filters" role="tablist" aria-label="Filtrar resultados por tipo">
+        @for (tab of tabs; track tab.value) {
+          <button
+            type="button"
+            role="tab"
+            class="zd-filter-pill"
+            [class.zd-filter-pill--active]="kindFilter() === tab.value"
+            [attr.aria-selected]="kindFilter() === tab.value"
+            (click)="kindFilter.set(tab.value)"
+          >
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+
+      <div class="zd-search-results">
+        @if (!query().trim()) {
+          <p class="zd-search-hint">
+            Digite termos como <code>CQRS</code>, <code>TransactionBehavior</code>,
+            <code>ADR</code>, <code>Balanca</code>, <code>SignalR</code> ou <code>IIS</code>.
+          </p>
+        } @else if (results().length === 0) {
+          <p class="zd-search-empty">
+            Nenhum resultado encontrado para <strong>"{{ query() }}"</strong>.
+          </p>
+        } @else {
+          <ul class="zd-result-list" role="listbox">
+            @for (res of results(); track res.item.id; let i = $index) {
+              <li>
+                <button
+                  type="button"
+                  class="zd-result-item"
+                  [class.zd-result-item--active]="i === activeIndex()"
+                  (click)="selectResult(res.item.route)"
+                  (mouseenter)="activeIndex.set(i)"
+                >
+                  <div class="zd-result-top">
+                    <span class="zd-result-title">{{ res.item.title }}</span>
+                    <span class="zd-result-cat">{{ res.item.category }}</span>
+                  </div>
+                  <p class="zd-result-snippet">{{ res.snippet }}</p>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+}

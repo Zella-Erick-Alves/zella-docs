@@ -1,0 +1,63 @@
+{
+  "id": "frontend-features-catalogo",
+  "title": "Features e Fluxos do WEB",
+  "section": "frontend",
+  "sectionLabel": "Frontend",
+  "order": 2,
+  "summary": "Inventário das 11 features em WEB/src/app/features com rotas, subfeatures, guards, contagens de artefatos e diagramas de fluxos comprovados.",
+  "tags": [
+    "features",
+    "rotas",
+    "guards",
+    "autenticacao",
+    "signalr"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Inventário das 11 Features (`WEB/src/app/features/`)\n\nTodas as 11 features possuem testes unitários Vitest (431 specs em `features/` de um total de 506 specs no `WEB`).\n\n| Feature | Rota Base | Subfeatures Principais | Comp / Svc / Specs | Guards & Claims |\n|---|---|---|---|---|\n| `autenticacao` | `/autenticacao` | `login`, `redefinir-senha`, `esqueci-minha-senha`, `configurar-mfa` | 4 / 7 / 9 | Rotas públicas + `DefaultGuard` em `configurar-mfa` |\n| `balanca` | `/balanca` *(preload)* | `ordem-pesagem`, `abrir-ordem-pesagem`, `ordem-pesagem-ferroviaria` | 14 / 8 / 19 | `DefaultGuard`, `OrdemPesagem:Consultar` |\n| `checklist` | `/checklist` | `parametros`, `filial` | 3 / 0 / 3 | `DefaultGuard` |\n| `configuracao` | `/configuracao` | `central-integracoes`, `escalation`, `iot`, `mensageria`, `mensageria-central`, `modelo-agendamento`, `monitoramento`, `seguranca/logs`, `seguranca/usuarios`, `tabelas-auxiliares`, `importacoes/central` | 74 / 48 / 83 (+1 Cy) | `DefaultGuard`, `ImportacoesAcessoGuard`, `monitoramentoCentralGuard`, claims de admin/config |\n| `documentos` | `/documentos` | `central-documentos`, `conformidade-documental`, `seletor-documento-anexo`, `tipo-documento` | 5 / 1 / 9 | `DefaultGuard`, `DocumentoAnexo:Consultar`, `TipoDocumento:Consultar` |\n| `frota` | `/transporte` | `classificacao-frota`, `frota-equipamentos`, `ferroviaria` (`proprietario`, `vagao`, `conjuntos-ferroviarios`), `motorista`, `veiculo` | 34 / 18 / 50 | `DefaultGuard`, claims `*:Consultar` por entidade |\n| `gestao` | `/dashboard` *(preload)* | `planejamento` (`kanban`, `calendario-agendamentos`, `gestao-filas`), `gestao` (`dashboard-geral`, `cockpit`, `dashboard-esg`, `digital-twin`), `monitores` (5 monitores) | 72 / 18 / 82 | `DefaultGuard`, `MenuDashboardGuard`, `Janela/Kanban/Local/Autonomo:Consultar` |\n| `logistica` | `/logistica` | `entidades`, `materiais`, `planejamento` (`janela`, `grade-operacao`, `agendamento`, `cotas`, `redistribuicao`, `timeline`), `workflow`, `contratos` | 68 / 37 / 113 | `DefaultGuard`, `MotivoOcorrenciaResolver`, claims por entidade |\n| `organizacao` | `/organizacao` | `grupo`, `empresa`, `estabelecimento`, `local`, `perfil-local` | 10 / 8 / 24 | `DefaultGuard`, `Empresa/Estabelecimento/Local/PerfilLocal:Consultar` |\n| `processos` | `/processos` | `etanol` (11 subfeatures), `graos`, `bagaco`, `acucar`, `levedura`, `transbordo` (7 subfeatures), `dados-auxiliares` | 54 / 35 / 25 | `DefaultGuard` e claims nas rotas filhas |\n| `relatorios` | `/relatorios` | `agendamentos`, `cadencias`, `ordens-pesagem`, `checklist`, `checklist-vagao`, `dinamicos`, `carregamento`, `situacao-vagoes`, `estoque-transbordo` | 14 / 4 / 14 | `DefaultGuard` nas 10 rotas |\n\n## Fluxo de Inicialização, Autenticação e Refresh de Token\n\n```mermaid Fluxo de Auth e Refresh 401 no ZELLA WEB\nsequenceDiagram\n  participant App as App Initializer / Router\n  participant Guard as DefaultGuard / BaseGuard\n  participant Int as errorInterceptor\n  participant Auth as AutenticacaoService\n  participant API as SmartZ.API\n\n  App->>API: GET /api/v1/Autenticacao/me (cookie smartz.token)\n  alt Sessão válida\n    API-->>App: 200 Usuário + Claims + Estabelecimentos\n    App->>App: Hidrata SessionService e Menu + conecta SignalR\n  else Não autenticado\n    App->>App: Redireciona para /autenticacao/login\n  end\n\n  Note over Guard: Ao navegar para rota protegida\n  Guard->>Guard: Checa usuarioAtual, precisaRedefinirSenha e claims/menu\n\n  Note over Int: Durante requisição autenticada com resposta 401\n  API-->>Int: 401 Unauthorized\n  Int->>Auth: atualizarToken() (fila única para evitar tempestade de refresh)\n  alt Refresh bem-sucedido\n    Auth-->>Int: Novo cookie emitido\n    Int->>API: Reexecuta requisição original\n  else Falha no refresh\n    Int->>App: Limpa sessão e redireciona para /autenticacao/login\n  end\n```\n\n## Propostas Frontend Não Implementadas como Padrão Global\n\nO documento `docs/architecture/proposals/frontend-dinamica.md` propõe unificar telas de Kanban e Ordem de Pesagem com `CampoTelaConfig` + `capabilities` vindas do servidor. Trata-se de **proposta não confirmada** e não deve ser assumida como comportamento vigente em todo o frontend.",
+  "toc": [
+    {
+      "id": "inventario-das-11-features-websrcappfeatures",
+      "text": "Inventário das 11 Features (WEB/src/app/features/)",
+      "level": 2
+    },
+    {
+      "id": "fluxo-de-inicializacao-autenticacao-e-refresh-de-token",
+      "text": "Fluxo de Inicialização, Autenticação e Refresh de Token",
+      "level": 2
+    },
+    {
+      "id": "propostas-frontend-nao-implementadas-como-padrao-global",
+      "text": "Propostas Frontend Não Implementadas como Padrão Global",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "WEB/src/app/app.routes.ts",
+      "note": "Mapeamento das 10 rotas lazy-loaded no shell autenticado + autenticação e autoatendimento"
+    },
+    {
+      "path": "WEB/src/app/core/guards/default.guard.ts",
+      "note": "Validação de sessão, redefinição obrigatória de senha e claims/menu"
+    },
+    {
+      "path": "WEB/src/app/features/",
+      "note": "11 diretórios de features e 431 arquivos *.spec.ts"
+    }
+  ],
+  "related": [
+    "frontend-arquitetura-angular",
+    "seguranca-autenticacao-autorizacao"
+  ],
+  "prev": {
+    "id": "frontend-arquitetura-angular",
+    "title": "Arquitetura Frontend Angular",
+    "route": "/docs/frontend-arquitetura-angular"
+  },
+  "next": {
+    "id": "frontend-feature-based-conceito",
+    "title": "Arquitetura Feature-Based no Angular (Conceito e WEB Real)",
+    "route": "/docs/frontend-feature-based-conceito"
+  }
+}

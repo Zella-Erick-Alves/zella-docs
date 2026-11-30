@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ADR-ARQ-2026-11-UOW-01",
+    "title": "Unit of Work e fronteira transacional do SmartZ",
+    "kind": "adr",
+    "status": "approved",
+    "statusLabel": "Aprovado",
+    "date": "2026-11-05",
+    "summary": "Decide NÃO criar IUnitOfWork. SmartZDbContext (scoped) atua como unidade de persistência EF Core; ITransactionExecutor (EfCoreTransactionExecutor) controla transações físicas raiz; SmartZ.TransactionAbstractions permanece projeto folha zero-dependências; exceção Application -> Data mantida por TransactionBehavior.",
+    "impactedAreas": [
+      "SmartZ.Application",
+      "SmartZ.Data",
+      "SmartZ.TransactionAbstractions"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-2026-11-unit-of-work-smartz.md"
+  },
+  {
+    "id": "ADR-PROP-ARQ-CQRS-CONTRACTS",
+    "title": "Nomenclatura de mensagens CQRS e contratos",
+    "kind": "proposal",
+    "status": "proposed",
+    "statusLabel": "Proposto (não aprovado)",
+    "date": "2026-11-17",
+    "summary": "Propõe convenções para *Command/*Query/*Result e fronteiras *Request/*Response, PagedList<T> e proibição de sufixo *Dto em renomeações. Permanece explicitamente NÃO aprovado aguardando decisão do responsável técnico.",
+    "impactedAreas": [
+      "SmartZ.API",
+      "SmartZ.Application",
+      "workspace-rules.md"
+    ],
+    "sourcePath": "docs/architecture/proposals/ADR-PROP-ARQ-CQRS-CONTRACTS.md",
+    "divergenceNote": "Não tratar como aprovado. workspace-rules.md (v2.0.0) já adotou Contracts/V1 e Contracts/V2, mas a política geral de contratos CQRS segue pendente."
+  },
+  {
+    "id": "ADR-PROP-TX-01",
+    "title": "Fronteira do executor transacional",
+    "kind": "adr",
+    "status": "approved",
+    "statusLabel": "Aprovado / Implementado",
+    "date": "Fases 1 e 3.19-3.20",
+    "summary": "Define SmartZ.TransactionAbstractions (ITransactionExecutor, ITransactionScope, TransactionOptions) com implementação EF Core em SmartZ.Data e composição em SmartZ.API.",
+    "impactedAreas": [
+      "SmartZ.TransactionAbstractions",
+      "SmartZ.Data",
+      "SmartZ.API"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-proposta-tx-01-fronteira-executor-transacional.md"
+  },
+  {
+    "id": "ADR-PROP-TX-02",
+    "title": "Retry, idempotência e providers",
+    "kind": "adr",
+    "status": "superseded",
+    "statusLabel": "Parcialmente Substituído",
+    "date": "Fase 3.19",
+    "summary": "Originalmente preservava EnableRetryOnFailure() no SQL Server; na Fase 3.19 o retry global foi removido do registro SQL Server compartilhado para evitar replay de efeitos externos.",
+    "impactedAreas": [
+      "SmartZ.Data",
+      "SQL Server",
+      "Oracle"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-proposta-tx-02-retry-idempotencia-providers.md",
+    "divergenceNote": "Runtime Oracle continua sem validação automatizada."
+  },
+  {
+    "id": "ADR-PROP-TX-02R",
+    "title": "Revisão da política de retry e replay",
+    "kind": "adr",
+    "status": "superseded",
+    "statusLabel": "Substituído (Fase 3.19)",
+    "date": "Fase 3.4 -> 3.19",
+    "summary": "Política NoReplay + modos Legacy/NoReplay substituída na Fase 3.19 por um único TransactionBehavior + ITransactionExecutor sem retry global SQL Server.",
+    "impactedAreas": [
+      "SmartZ.Application",
+      "SmartZ.Data"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-proposta-tx-02-revisao-retry-replay.md"
+  },
+  {
+    "id": "ADR-PROP-TX-03",
+    "title": "Resultados, rollback e dispatch nested",
+    "kind": "adr",
+    "status": "approved",
+    "statusLabel": "Aprovado / Implementado",
+    "date": "Fase 3.20",
+    "summary": "Transação física raiz única por dispatch hierárquico; comandos nested participam sem begin/commit/rollback independentes nem savepoints automáticos.",
+    "impactedAreas": [
+      "SmartZ.Application",
+      "SmartZ.Data"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-proposta-tx-03-semantica-resultados-e-dispatch-nested.md"
+  },
+  {
+    "id": "ADR-PROP-TX-04",
+    "title": "Contexto de execução, identidade e auditoria",
+    "kind": "adr",
+    "status": "partially-implemented",
+    "statusLabel": "Parcialmente implementado",
+    "date": "Fase 2 (auditoria aberta)",
+    "summary": "Introduz TransactionExecutionContext imutável e scoped (sem HttpContext). Middleware e workers populam contexto, mas IUsuarioAPI, AuditLogInterceptor e Transacao ainda não foram migrados.",
+    "impactedAreas": [
+      "SmartZ.TransactionAbstractions",
+      "SmartZ.Data",
+      "Workers"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-proposta-tx-04-contexto-identidade-auditoria.md",
+    "divergenceNote": "Bloqueado por Entity.UsuarioCriacao (Guid não anulável) para atores de background e Transacao.SessaoId obrigatório."
+  },
+  {
+    "id": "ADR-2026-10-ZECA-PROXY",
+    "title": "Encerrar proxy SmartZ de perguntas ao Zeca",
+    "kind": "adr",
+    "status": "approved",
+    "statusLabel": "Aprovado",
+    "date": "2026-10-30",
+    "summary": "Remove /api/v1/Chat/ask e /ask-stream; preserva /api/v1/Chat/maintenance, bootstrap de tickets (Zeca:ContextSecret) e OCR.",
+    "impactedAreas": [
+      "SmartZ.API (IA)",
+      "WEB (chat)"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-2026-10-remove-zeca-chat-proxy.md",
+    "divergenceNote": "Não listado em docs/architecture/decisions/README.md."
+  },
+  {
+    "id": "ADR-2026-10-ZECA-TICKETS",
+    "title": "Tickets de acesso do SmartZ ao Zeca e iframe",
+    "kind": "adr",
+    "status": "approved",
+    "statusLabel": "Aprovado",
+    "date": "2026-10-30",
+    "summary": "Troca cookie HttpOnly JWT server-side via HMAC-SHA256 por tickets efêmeros (<=5 min) com escopo chat/ocr; revisão aprovada usa iframe Zeca com bridge postMessage smartz.chat v1 sem expor JWT ao iframe.",
+    "impactedAreas": [
+      "SmartZ.API (IA)",
+      "WEB (shared/chat)",
+      "Segurança"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-2026-10-zeca-access-tickets.md",
+    "divergenceNote": "Não listado em docs/architecture/decisions/README.md."
+  },
+  {
+    "id": "ADR-2026-10-TICKET-IMPRESSAO",
+    "title": "Persistir Modelos de Ticket de Impressão no SQL Server",
+    "kind": "adr",
+    "status": "approved",
+    "statusLabel": "Aprovado",
+    "date": "2026-10-28",
+    "summary": "Substitui dicionário estático em memória pela tabela SMARTZ.TICKETIMPRESSAO via EF Core com coleção de campos em JSON (nvarchar(max)).",
+    "impactedAreas": [
+      "SmartZ.Data",
+      "SmartZ.SqlServer.Migrations",
+      "Configuracao"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-2026-10-ticket-impressao-sqlserver.md"
+  },
+  {
+    "id": "ADR-2026-10-ESCALATION",
+    "title": "Vínculo entre configuração operacional e Workflow de Escalation",
+    "kind": "adr",
+    "status": "approved",
+    "statusLabel": "Aprovado",
+    "date": "2026-10-26",
+    "summary": "Adiciona par anulável EscalationOperacionalId + EventoSistemaOperacionalId (invariante ambos nulos ou ambos preenchidos + SQL check constraint) em RegraEscalation sem FK para tabelas legadas.",
+    "impactedAreas": [
+      "SmartZ.Domain (Escalation)",
+      "SmartZ.Data",
+      "Balanca"
+    ],
+    "sourcePath": "docs/architecture/decisions/adr-2026-10-vinculo-escalation-workflow.md"
+  },
+  {
+    "id": "ADR-DOCUMENTOS-OCR",
+    "title": "Enriquecimento documental via ZELLA-AI (OCR)",
+    "kind": "adr",
+    "status": "partially-implemented",
+    "statusLabel": "Aprovado / Homologação pendente",
+    "date": "2026-10-22",
+    "summary": "Query via SmartZ.Mediator chama gateway HTTP ZELLA-AI/Ollama (browser nunca chama inferência diretamente), controlado por DocumentOcr:Enabled sem migration de banco.",
+    "impactedAreas": [
+      "Documentos",
+      "SmartZ.API",
+      "ZELLA-AI"
+    ],
+    "sourcePath": "docs/architecture/decisions/documentos-ocr.md"
+  },
+  {
+    "id": "ADR-EXCEPTION-PROBLEM-DETAILS",
+    "title": "Migração de ExceptionMiddleware para IExceptionHandler (RFC 9457)",
+    "kind": "adr",
+    "status": "approved",
+    "statusLabel": "Aprovado",
+    "date": "2026-10-19",
+    "summary": "Padroniza erros HTTP via ASP.NET Core IExceptionHandler + UseStatusCodePages em RFC 9457 Problem Details mantendo { dados, notificacoes } para 2xx.",
+    "impactedAreas": [
+      "SmartZ.API",
+      "WEB (ApiErrorUtils / errorInterceptor)"
+    ],
+    "sourcePath": "docs/architecture/decisions/exception-handler-problem-details.md"
+  },
+  {
+    "id": "PROP-BACKEND-STRATEGY",
+    "title": "Regras por fluxo com Strategy e CQRS",
+    "kind": "proposal",
+    "status": "proposed",
+    "statusLabel": "Proposto (não confirmado)",
+    "date": "Sem data formal",
+    "summary": "Propõe IStrategyResolver<T> / IFluxoStrategy por fluxo (Etanol, Grãos, Geral) a partir de handlers CQRS.",
+    "impactedAreas": [
+      "SmartZ.Application",
+      "Processos"
+    ],
+    "sourcePath": "docs/architecture/proposals/backend-strategy.md",
+    "divergenceNote": "Contém exemplos desatualizados com MediatR e IUnitOfWork que conflitam com regras vigentes."
+  },
+  {
+    "id": "PROP-FRONTEND-DINAMICA",
+    "title": "Arquitetura frontend dinâmica: Kanban e Ordem de Pesagem",
+    "kind": "proposal",
+    "status": "proposed",
+    "statusLabel": "Proposto (não confirmado)",
+    "date": "Sem data formal",
+    "summary": "Propõe estender CampoTelaConfig + capabilities server-driven para cards Kanban e Ordem de Pesagem.",
+    "impactedAreas": [
+      "WEB (gestao, balanca)"
+    ],
+    "sourcePath": "docs/architecture/proposals/frontend-dinamica.md"
+  },
+  {
+    "id": "PROP-KANBAN-CARD-CONFIG",
+    "title": "Configuração dos cards do Workflow Kanban por estabelecimento",
+    "kind": "proposal",
+    "status": "mixed",
+    "statusLabel": "Status divergente",
+    "date": "2026-10-19",
+    "summary": "Propõe entidade por EstabelecimentoId com /api/v1/Kanban/ConfiguracaoCard/{estabelecimentoId:guid} e concorrência otimista (Entity.Versao).",
+    "impactedAreas": [
+      "Logistica",
+      "Gestao",
+      "Kanban"
+    ],
+    "sourcePath": "docs/architecture/proposals/kanban-card-config-estabelecimento.md",
+    "divergenceNote": "O corpo declara implementação autorizada em 19/10/2026, enquanto proposals/README.md lista o arquivo como proposta não aprovada."
+  }
+]

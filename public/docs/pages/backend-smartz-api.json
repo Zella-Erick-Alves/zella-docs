@@ -1,0 +1,78 @@
+{
+  "id": "backend-smartz-api",
+  "title": "SmartZ.API e Pipeline HTTP",
+  "section": "backend",
+  "sectionLabel": "Backend",
+  "order": 1,
+  "summary": "Composição do host ASP.NET Core (.NET 10), sequência exata de 21 etapas do pipeline HTTP em Program.cs, Minimal APIs, Problem Details e OpenAPI/Scalar.",
+  "tags": [
+    "api",
+    "dotnet",
+    "minimal-apis",
+    "middleware",
+    "problem-details",
+    "openapi"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Visão Geral do Host (`SmartZ.API`)\n\n`SmartZ.API` é o composition root da aplicação backend em **.NET 10** (`net10.0`). Todos os endpoints HTTP são **Minimal APIs** organizadas por 14 módulos em `API/SmartZ.API/Endpoints/` (198 arquivos `.cs`) herdando de `EndpointBase`.\n\n> **Observação verificada:** Embora `app.MapControllers()` conste em `Program.cs`, a pasta `API/SmartZ.API/Controllers/` não possui controllers MVC (apenas `CodigoExecucao.cs`).\n\n## Sequência Real do Pipeline HTTP (`Program.cs`, linhas 147–215)\n\nA ordem abaixo foi extraída diretamente do código efetivo de `API/SmartZ.API/Program.cs`:\n\n```mermaid Pipeline HTTP Efetivo do SmartZ.API\nflowchart TD\n  M1[\"1. UseForwardedHeaders (XForwardedFor / XForwardedProto)\"] --> M2[\"2. UseSerilogRequestLogging (RequestId, CorrelationId, UsuarioId)\"]\n  M2 --> M3[\"3. RequestCorrelationMiddleware (X-Correlation-ID + Activity tag)\"]\n  M3 --> M4[\"4. UseLocalization (pt-BR, en-US, es-ES, fr-FR)\"]\n  M4 --> M5[\"5. UseExceptionHandler (ApiExceptionHandler -> RFC 9457)\"]\n  M5 --> M6[\"6. AspireHttpBodyCaptureMiddleware\"]\n  M6 --> M7[\"7. UseRouting\"]\n  M7 --> M8[\"8. UseCorsConfig (AllowCredentials)\"]\n  M8 --> M9[\"9. UseStatusCodePages (401/403/404/405/415 Problem Details)\"]\n  M9 --> M10[\"10. EventHandlerMiddleware (finally: PublishAsync)\"]\n  M10 --> M11[\"11. UseStaticFiles\"]\n  M11 --> M12[\"12. UseAuthentication (JwtBearer / Entra / Autoatendimento)\"]\n  M12 --> M13[\"13. TransactionExecutionContextMiddleware\"]\n  M13 --> M14[\"14. UseAuthorization (RequireClaimPermission)\"]\n  M14 --> M15[\"15. UseHangfireDashboard (/hangfire-importacoes, condicional)\"]\n  M15 --> M16[\"16. UseRateLimiter (Autenticacao / Autoatendimento / Blip)\"]\n  M16 --> M17[\"17. MapDefaultEndpoints (/health, /alive) + MapSwaggerConfig (Dev)\"]\n  M17 --> M18[\"18. MapEndpoints (14 módulos Minimal APIs) + 4 SignalR Hubs\"]\n```\n\n> **Ordem normativa:** `app.UseLocalization()` está corretamente registrado **antes** de `app.UseExceptionHandler()`, garantindo que mensagens de erro e validação sejam traduzidas conforme `Accept-Language`.\n\n## Contrato HTTP: Sucesso (2xx) vs. Erro (RFC 9457)\n\n- **Respostas 2xx (`EndpointBase.Resultado`):** preservam o envelope `{ \"dados\": ..., \"notificacoes\": [...] }` via `EndpointEnvelope<T>` + `TypedResults`, e paginação no header `X-Pagination`.\n- **Respostas de erro (`ApiExceptionHandler` + `UseStatusCodePages`):** retornam `application/problem+json` (RFC 9457) com `type: \"about:blank\"`, `title` localizado, `status`, `detail`, `instance`, `traceId` e `errors` (`Record<string, string[]>`):\n\n| Código HTTP | Origem / Exceção Mapeada |\n|---|---|\n| `400 Bad Request` | `ValidationException` (FluentValidation), `RegraNegocioException`, `ArgumentException`, `BadHttpRequestException` |\n| `401 / 403` | `UseStatusCodePages` + `CustomAuthorization` (`RequireClaimPermission`) |\n| `404 Not Found` | `KeyNotFoundException`, `RecursoNaoEncontradoException` |\n| `409 Conflict` | `ConflitoDeDominioException`, `DbUpdateConcurrencyException`, SQL `547` (FK), SQL `2601`/`2627` (duplicidade) |\n| `429 Too Many Requests` | Rate Limiters (`Autenticacao` 10/min, `AutoatendimentoResgate` 10/min, `AutoatendimentoIntegracaoBlip` 30/min por IP) |\n| `500 / 502 / 504` | Erro interno seguro (`500`), `HttpRequestException` (`502`), `TimeoutException`/`OperationCanceledException` (`504`) |\n\n> **Lacuna registrada (`docs/architecture/problem-details.md`):** os mapeamentos globais de SQL `2601`/`2627`, `502` e `504` ainda não possuem suíte automatizada focada executada e registrada.\n\n## OpenAPI, Scalar e SignalR Hubs\n\n- **OpenAPI / Scalar:** em ambiente `Development`, `SwaggerConfig` expõe `/openapi/v1.json`, `/openapi/v2.json` (com redirecionamento de `/swagger/v1|v2/swagger.json`) e interface **Scalar** (`MapScalarApiReference`).\n- **Hubs SignalR ativos (4):** `/hub/notificacao` (`NotificacaoHub`), `/hubs/central-importacoes` (`CentralImportacoesHub`, apenas `sqlserver`), `/hubs/digital-twin` (`DigitalTwinHub`) e `/hubs/importacao-regra-codif` (`ImportacaoRegraCodifHub`).\n- **Hubs inativos no repositório (sem `MapHub`):** `ImportacaoOrdensRecebimentoVagaoHub.cs` e `ImportacaoProducaoLeveduraHub.cs`.\n\nConsulte também o [Catálogo Interativo de Endpoints](/explorar/endpoints) para explorar os 14 módulos de Minimal APIs.",
+  "toc": [
+    {
+      "id": "visao-geral-do-host-smartzapi",
+      "text": "Visão Geral do Host (SmartZ.API)",
+      "level": 2
+    },
+    {
+      "id": "sequencia-real-do-pipeline-http-programcs-linhas-147215",
+      "text": "Sequência Real do Pipeline HTTP (Program.cs, linhas 147–215)",
+      "level": 2
+    },
+    {
+      "id": "contrato-http-sucesso-2xx-vs-erro-rfc-9457",
+      "text": "Contrato HTTP: Sucesso (2xx) vs. Erro (RFC 9457)",
+      "level": 2
+    },
+    {
+      "id": "openapi-scalar-e-signalr-hubs",
+      "text": "OpenAPI, Scalar e SignalR Hubs",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "API/SmartZ.API/Program.cs",
+      "symbol": "Program",
+      "note": "Ordem exata dos middlewares (linhas 147-215) e registro de DI"
+    },
+    {
+      "path": "API/SmartZ.API/Endpoints/EndpointBase.cs",
+      "symbol": "EndpointBase",
+      "note": "Envelope 2xx { dados, notificacoes } e header X-Pagination"
+    },
+    {
+      "path": "API/SmartZ.API/Middleware/ApiExceptionHandler.cs",
+      "symbol": "ApiExceptionHandler",
+      "note": "Mapeamento RFC 9457 Problem Details para exceções de domínio, SQL e rede"
+    },
+    {
+      "path": "API/SmartZ.API/Configuration/SwaggerConfig.cs",
+      "symbol": "MapSwaggerConfig",
+      "note": "Documentos OpenAPI v1 e v2 + Scalar UI em Development"
+    }
+  ],
+  "related": [
+    "backend-application-cqrs",
+    "observabilidade-monitoramento",
+    "seguranca-autenticacao-autorizacao"
+  ],
+  "prev": {
+    "id": "frontend-i18n-acessibilidade",
+    "title": "Traduções (i18n) e Acessibilidade (a11y)",
+    "route": "/docs/frontend-i18n-acessibilidade"
+  },
+  "next": {
+    "id": "backend-application-cqrs",
+    "title": "SmartZ.Application e CQRS",
+    "route": "/docs/backend-application-cqrs"
+  }
+}

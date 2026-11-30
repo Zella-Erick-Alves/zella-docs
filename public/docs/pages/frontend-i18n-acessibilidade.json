@@ -1,0 +1,86 @@
+{
+  "id": "frontend-i18n-acessibilidade",
+  "title": "Traduções (i18n) e Acessibilidade (a11y)",
+  "section": "frontend",
+  "sectionLabel": "Frontend",
+  "order": 6,
+  "summary": "Padrão normativo de localização em 4 idiomas (Transloco no WEB e SharedResources na API), validação automatizada i18n:validate e requisitos de acessibilidade (a11y).",
+  "tags": [
+    "i18n",
+    "transloco",
+    "acessibilidade",
+    "a11y",
+    "localizacao"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## 1. Localização (i18n) em 4 Idiomas Obrigatórios\n\nDesde a versão **2.1.0** de `.agents/rules/workspace-rules.md`, **todo texto visível ao usuário** no ZELLA deve ser localizado com paridade completa entre **4 idiomas**:\n\n- **Frontend (`WEB/`):** `@jsverse/transloco` carregando `WEB/public/i18n/{pt,en,es,fr}.json` (enviando header `Accept-Language` via `languageInterceptor`).\n- **Backend (`API/`):** `IStringLocalizer<SharedResources>` sobre `API/SmartZ.Domain/Resources/SharedResources.{pt-BR,en-US,es-ES,fr-FR}.resx`.\n- **Ordem obrigatória no pipeline HTTP:** `app.UseLocalization()` deve permanecer **antes** de `app.UseExceptionHandler()` para traduzir validações e erros Problem Details.\n\n### Exemplos Reais — Frontend Angular (Correto vs. Incorreto)\n\n```html\n<!-- INCORRETO: texto literal no template ou em atributo a11y -->\n<button type=\"button\" aria-label=\"Salvar registro\" pTooltip=\"Salvar\">Salvar</button>\n\n<!-- CORRETO: tudo via pipe transloco (incluindo aria-label, title, alt, placeholder e pTooltip) -->\n<button\n  type=\"button\"\n  [attr.aria-label]=\"'common.salvarRegistro' | transloco\"\n  [pTooltip]=\"'common.salvar' | transloco\"\n>\n  {{ 'common.salvar' | transloco }}\n</button>\n```\n\n```typescript\n// CORRETO em arquivos .ts (toasts, confirmações e alertas)\nconst mensagem = this.translocoService.translate('mensagens.salvoComSucesso');\nthis.notificationService.sucesso(mensagem);\n```\n\n### Exemplo Real — Backend C# (`FluentValidation` / Handlers)\n\n```csharp\nRuleFor(x => x.Codigo)\n    .NotEmpty()\n    .WithMessage(_localizer[\"Validacao.CampoObrigatorio\"]);\n```\n\n### Validação Automatizada de Traduções\n\n```bash\nnpm --prefix WEB run i18n:validate\n```\n\nO script `WEB/tools/localization/validate-resources.js` detecta chaves ausentes entre os 4 idiomas e inconsistências nos arquivos de recurso.\n\n## 2. Acessibilidade (a11y) no ZELLA WEB e no ZELLA Docs\n\nA auditoria de acessibilidade é guiada por `.agents/skills/validar-acessibilidade-a11y/SKILL.md` e reforçada em tempo de lint por `angular-eslint` (`templateAccessibility`).\n\n### Pilares Obrigatórios\n\n1. **Semântica HTML:** usar `<button>` para ações e `<a [routerLink]>` para navegação (evitar `<div (click)>` sem suporte a teclado).\n2. **Nomes acessíveis traduzidos:** botões apenas com ícone exigem `[attr.aria-label]` traduzido via Transloco; ícones decorativos usam `aria-hidden=\"true\"`.\n3. **Teclado e Foco:** toda tela, modal e menu deve ser navegável via `Tab`/`Shift+Tab`, `Enter`, `Space` e `Escape`, com foco visível (`:focus-visible`).\n4. **Recursos de acessibilidade já presentes no `WEB/src/styles/`:**\n   - Modo **Alto Contraste** (`_high-contrast.scss`, ativado via `html[class*='hc-']` sobrescrevendo tokens `--p-*` do PrimeNG).\n   - Escala dinâmica de fonte via variável CSS `--text-scale`.\n   - Respeito a `prefers-reduced-motion` e integração com **VLibras**.\n   - Classes utilitárias `.sr-only` / `.p-sr-only` para leitores de tela.",
+  "toc": [
+    {
+      "id": "1-localizacao-i18n-em-4-idiomas-obrigatorios",
+      "text": "1. Localização (i18n) em 4 Idiomas Obrigatórios",
+      "level": 2
+    },
+    {
+      "id": "exemplos-reais-frontend-angular-correto-vs-incorreto",
+      "text": "Exemplos Reais — Frontend Angular (Correto vs. Incorreto)",
+      "level": 3
+    },
+    {
+      "id": "exemplo-real-backend-c-fluentvalidation-handlers",
+      "text": "Exemplo Real — Backend C# (FluentValidation / Handlers)",
+      "level": 3
+    },
+    {
+      "id": "validacao-automatizada-de-traducoes",
+      "text": "Validação Automatizada de Traduções",
+      "level": 3
+    },
+    {
+      "id": "2-acessibilidade-a11y-no-zella-web-e-no-zella-docs",
+      "text": "2. Acessibilidade (a11y) no ZELLA WEB e no ZELLA Docs",
+      "level": 2
+    },
+    {
+      "id": "pilares-obrigatorios",
+      "text": "Pilares Obrigatórios",
+      "level": 3
+    }
+  ],
+  "sources": [
+    {
+      "path": ".agents/rules/workspace-rules.md",
+      "note": "Seção normativa Localização e traduções (v2.1.0, 2026-11-30)"
+    },
+    {
+      "path": "docs/architecture/localization.md",
+      "note": "Guia de convenções de localização em 4 idiomas"
+    },
+    {
+      "path": "WEB/src/app/app.config.ts",
+      "note": "provideTransloco (pt, en, es, fr) e TranslocoHttpLoader"
+    },
+    {
+      "path": "WEB/tools/localization/validate-resources.js",
+      "note": "Validador automatizado de paridade entre os 4 idiomas (npm --prefix WEB run i18n:validate)"
+    },
+    {
+      "path": ".agents/skills/validar-acessibilidade-a11y/SKILL.md",
+      "note": "Checklist de auditoria de acessibilidade Angular"
+    }
+  ],
+  "related": [
+    "frontend-arquitetura-angular",
+    "engenharia-padroes-estilo-commits"
+  ],
+  "prev": {
+    "id": "frontend-telas-operacionais",
+    "title": "Como Funcionam as Principais Telas Operacionais do WEB",
+    "route": "/docs/frontend-telas-operacionais"
+  },
+  "next": {
+    "id": "backend-smartz-api",
+    "title": "SmartZ.API e Pipeline HTTP",
+    "route": "/docs/backend-smartz-api"
+  }
+}

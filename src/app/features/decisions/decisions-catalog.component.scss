@@ -1,0 +1,103 @@
+.zd-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 2rem 4rem;
+}
+.zd-page__header {
+  margin-bottom: 1.5rem;
+  h1 {
+    margin: 0 0 0.45rem;
+    font-size: 1.8rem;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0 0 1rem;
+    color: var(--zd-text-secondary);
+    max-width: 80ch;
+  }
+}
+.zd-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.zd-pill {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--zd-border-strong);
+  background: var(--zd-bg);
+  color: var(--zd-text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  &--active {
+    background: var(--zd-accent);
+    border-color: var(--zd-accent);
+    color: #ffffff;
+  }
+}
+.zd-adr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1rem;
+}
+.zd-adr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--zd-border);
+  border-radius: var(--zd-radius-md);
+  background: var(--zd-bg-elevated);
+  h2 {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.35;
+  }
+}
+.zd-adr-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.zd-adr-id {
+  font-family: var(--zd-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--zd-accent);
+}
+.zd-adr-summary {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--zd-text-secondary);
+  line-height: 1.55;
+}
+.zd-adr-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--zd-radius-sm);
+  background: var(--zd-warn-bg);
+  border: 1px solid var(--zd-warn-border);
+  color: var(--zd-warn-text);
+  font-size: 0.78rem;
+}
+.zd-adr-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  color: var(--zd-text-muted);
+}
+.zd-adr-source {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--zd-border);
+  font-size: 0.76rem;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+}

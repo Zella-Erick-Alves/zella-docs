@@ -1,0 +1,201 @@
+<a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+<header class="zd-header">
+  <div class="zd-header__left">
+    <button
+      type="button"
+      class="zd-icon-btn zd-mobile-toggle"
+      (click)="mobileNavOpen.set(!mobileNavOpen())"
+      [attr.aria-expanded]="mobileNavOpen()"
+      aria-label="Abrir ou fechar menu lateral"
+    >
+      <zd-icon [name]="mobileNavOpen() ? 'x' : 'menu'" [size]="18" />
+    </button>
+
+    <a routerLink="/" class="zd-brand" (click)="closeMobileNav()">
+      <span class="zd-brand__mark" aria-hidden="true">Z</span>
+      <span class="zd-brand__text">
+        <strong>ZELLA</strong>
+        <span class="zd-brand__sub">Docs</span>
+      </span>
+    </a>
+
+    @if (metadata(); as meta) {
+      <span class="zd-version-pill" title="Commit ZELLA analisado">
+        v{{ meta.portalVersion }} · {{ meta.sourceCommit.slice(0, 7) }}
+      </span>
+    }
+  </div>
+
+  <nav class="zd-top-nav" aria-label="Navegação principal">
+    <a routerLink="/docs/arquitetura-visao-geral" routerLinkActive="zd-top-nav__active">
+      Documentação
+    </a>
+    <a routerLink="/explorar/modulos" routerLinkActive="zd-top-nav__active">Módulos</a>
+    <a routerLink="/seguranca/matriz" routerLinkActive="zd-top-nav__active">Segurança</a>
+    <a routerLink="/engenharia/decisoes" routerLinkActive="zd-top-nav__active">ADRs</a>
+    <a routerLink="/arquitetura/diagramas" routerLinkActive="zd-top-nav__active">Diagramas</a>
+  </nav>
+
+  <div class="zd-header__right">
+    <button
+      type="button"
+      class="zd-search-trigger"
+      (click)="searchOpen.set(true)"
+      aria-label="Abrir busca global (Ctrl+K)"
+    >
+      <zd-icon name="search" [size]="15" />
+      <span class="zd-search-trigger__label">Buscar...</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+
+    <button
+      type="button"
+      class="zd-icon-btn"
+      (click)="themeService.toggle()"
+      [attr.aria-label]="
+        themeService.theme() === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro'
+      "
+    >
+      <zd-icon [name]="themeService.theme() === 'dark' ? 'sun' : 'moon'" [size]="17" />
+    </button>
+  </div>
+</header>
+
+<div class="zd-layout">
+  @if (mobileNavOpen()) {
+    <div class="zd-backdrop" (click)="closeMobileNav()" aria-hidden="true"></div>
+  }
+
+  <aside
+    class="zd-sidebar"
+    [class.zd-sidebar--open]="mobileNavOpen()"
+    aria-label="Navegação da documentação"
+  >
+    <nav class="zd-nav-tree">
+      <div class="zd-nav-quick">
+        <span class="zd-nav-group-label">Explorar & Catálogos</span>
+        <a
+          routerLink="/"
+          routerLinkActive="zd-nav-link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="book" [size]="15" />
+          <span>Início</span>
+        </a>
+        <a
+          routerLink="/explorar/modulos"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="boxes" [size]="15" />
+          <span>Explorar Módulos</span>
+        </a>
+        <a
+          routerLink="/explorar/endpoints"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="code" [size]="15" />
+          <span>Catálogo de Endpoints</span>
+        </a>
+        <a
+          routerLink="/engenharia/decisoes"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="git-branch" [size]="15" />
+          <span>Catálogo de ADRs</span>
+        </a>
+        <a
+          routerLink="/arquitetura/diagramas"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="layers" [size]="15" />
+          <span>Galeria de Diagramas</span>
+        </a>
+        <a
+          routerLink="/seguranca/claims"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="shield" [size]="15" />
+          <span>Claims e Permissões</span>
+        </a>
+        <a
+          routerLink="/seguranca/matriz"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="shield" [size]="15" />
+          <span>Matriz WEB × API</span>
+        </a>
+        <a
+          routerLink="/seguranca/divergencias"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="alert" [size]="15" />
+          <span>Divergências de Segurança</span>
+        </a>
+      </div>
+
+      @for (section of sections(); track section.key) {
+        <div class="zd-nav-section">
+          <button
+            type="button"
+            class="zd-nav-section__toggle"
+            (click)="toggleSection(section.key)"
+            [attr.aria-expanded]="!isSectionCollapsed(section.key)"
+          >
+            <span class="zd-nav-section__title">
+              <zd-icon [name]="section.icon" [size]="14" />
+              <span>{{ section.label }}</span>
+            </span>
+            <zd-icon
+              [name]="isSectionCollapsed(section.key) ? 'chevron-right' : 'chevron-down'"
+              [size]="14"
+            />
+          </button>
+
+          @if (!isSectionCollapsed(section.key)) {
+            <ul class="zd-nav-list">
+              @for (item of section.items; track item.id) {
+                <li>
+                  <a
+                    [routerLink]="item.route"
+                    routerLinkActive="zd-nav-link--active"
+                    class="zd-nav-link"
+                    (click)="closeMobileNav()"
+                  >
+                    {{ item.title }}
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </nav>
+  </aside>
+
+  <main id="main-content" class="zd-main" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>
+
+<zd-search-modal
+  [open]="searchOpen()"
+  [entries]="searchEntries()"
+  (closed)="searchOpen.set(false)"
+/>
