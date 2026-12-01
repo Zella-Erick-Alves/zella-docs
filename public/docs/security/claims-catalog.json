@@ -114,7 +114,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/planejamento/agendamento/editar/editar.component.html",
-        "line": 859
+        "line": 890
       },
       {
         "kind": "ui-element",
@@ -123,7 +123,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/planejamento/agendamento/editar/editar.component.html",
-        "line": 859
+        "line": 890
       }
     ],
     "apiUsages": [
@@ -667,7 +667,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 89
+        "line": 87
       },
       {
         "kind": "ui-element",
@@ -676,7 +676,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 95
+        "line": 93
       },
       {
         "kind": "ui-element",
@@ -685,7 +685,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 98
+        "line": 96
       },
       {
         "kind": "ui-element",
@@ -694,7 +694,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 103
+        "line": 101
       },
       {
         "kind": "ui-element",
@@ -703,7 +703,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 108
+        "line": 106
       },
       {
         "kind": "ui-element",
@@ -712,7 +712,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 112
+        "line": 110
       },
       {
         "kind": "ui-element",
@@ -721,7 +721,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 118
+        "line": 116
       },
       {
         "kind": "ui-element",
@@ -730,7 +730,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 124
+        "line": 122
       },
       {
         "kind": "ui-element",
@@ -739,7 +739,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 130
+        "line": 128
       },
       {
         "kind": "ui-element",
@@ -748,7 +748,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 137
+        "line": 135
       },
       {
         "kind": "ui-element",
@@ -757,7 +757,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 143
+        "line": 141
       },
       {
         "kind": "ui-element",
@@ -766,7 +766,7 @@
         "action": "SmartzAdm",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 149
+        "line": 147
       },
       {
         "kind": "ui-element",
@@ -775,7 +775,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.html",
-        "line": 259
+        "line": 294
       },
       {
         "kind": "ui-element",
@@ -784,7 +784,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.html",
-        "line": 259
+        "line": 294
       },
       {
         "kind": "ui-element",
@@ -793,7 +793,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.html",
-        "line": 404
+        "line": 446
       },
       {
         "kind": "ui-element",
@@ -802,7 +802,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.html",
-        "line": 404
+        "line": 446
       },
       {
         "kind": "ui-element",
@@ -811,7 +811,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.ts",
-        "line": 502
+        "line": 500
       },
       {
         "kind": "ui-element",
@@ -1389,7 +1389,7 @@
         "action": "Consultar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-        "line": 695
+        "line": 868
       },
       {
         "kind": "ui-element",
@@ -1398,7 +1398,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-        "line": 698
+        "line": 878
       },
       {
         "kind": "ui-element",
@@ -1407,7 +1407,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-        "line": 730
+        "line": 910
       },
       {
         "kind": "ui-element",
@@ -1416,7 +1416,7 @@
         "action": "Consultar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-        "line": 799
+        "line": 979
       },
       {
         "kind": "ui-element",
@@ -1425,7 +1425,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-        "line": 830
+        "line": 1017
       },
       {
         "kind": "ui-element",
@@ -1434,7 +1434,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-        "line": 482
+        "line": 480
       },
       {
         "kind": "ui-element",
@@ -1443,7 +1443,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-        "line": 657
+        "line": 655
       },
       {
         "kind": "ui-element",
@@ -1452,7 +1452,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-        "line": 1056
+        "line": 1054
       },
       {
         "kind": "ui-element",
@@ -1461,7 +1461,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-        "line": 1094
+        "line": 1092
       },
       {
         "kind": "ui-element",
@@ -1479,7 +1479,7 @@
         "action": "Atualizar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/balanca/ordem-pesagem-ferroviaria/editar/editar.component.ts",
-        "line": 290
+        "line": 286
       },
       {
         "kind": "ui-element",
@@ -1488,7 +1488,7 @@
         "action": "Atualizar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/logistica/planejamento/agendamento/editar/editar.component.ts",
-        "line": 1298
+        "line": 1296
       },
       {
         "kind": "ui-element",
@@ -1993,7 +1993,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 421
+        "line": 516
       },
       {
         "kind": "ui-element",
@@ -2002,7 +2002,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 422
+        "line": 517
       },
       {
         "kind": "ui-element",
@@ -2011,7 +2011,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 422
+        "line": 517
       },
       {
         "kind": "ui-element",
@@ -2020,7 +2020,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.ts",
-        "line": 367
+        "line": 365
       },
       {
         "kind": "ui-element",
@@ -2038,7 +2038,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/planejamento/agendamento/editar/editar.component.html",
-        "line": 589
+        "line": 599
       }
     ],
     "apiUsages": [
@@ -2383,7 +2383,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 108
+        "line": 106
       }
     ],
     "apiUsages": [
@@ -2659,7 +2659,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/workflow/fluxos/editar/editar.component.html",
-        "line": 278
+        "line": 282
       },
       {
         "kind": "ui-element",
@@ -3260,7 +3260,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.html",
-        "line": 408
+        "line": 350
       },
       {
         "kind": "ui-element",
@@ -3269,7 +3269,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.html",
-        "line": 409
+        "line": 351
       },
       {
         "kind": "ui-element",
@@ -3278,7 +3278,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.html",
-        "line": 409
+        "line": 351
       },
       {
         "kind": "ui-element",
@@ -3287,7 +3287,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.ts",
-        "line": 381
+        "line": 303
       },
       {
         "kind": "ui-element",
@@ -3475,7 +3475,7 @@
         "action": "Listar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 93
+        "line": 91
       },
       {
         "kind": "ui-element",
@@ -3484,7 +3484,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 94
+        "line": 92
       },
       {
         "kind": "ui-element",
@@ -3493,7 +3493,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 117
+        "line": 115
       },
       {
         "kind": "ui-element",
@@ -3502,7 +3502,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 123
+        "line": 121
       },
       {
         "kind": "ui-element",
@@ -3511,7 +3511,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 129
+        "line": 127
       },
       {
         "kind": "ui-element",
@@ -3520,7 +3520,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 136
+        "line": 134
       },
       {
         "kind": "ui-element",
@@ -3529,7 +3529,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 142
+        "line": 140
       },
       {
         "kind": "ui-element",
@@ -3538,7 +3538,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 148
+        "line": 146
       },
       {
         "kind": "ui-element",
@@ -3680,7 +3680,7 @@
         "action": "Excluir",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/checklist/parametros/checklist-parametros.component.ts",
-        "line": 101
+        "line": 99
       },
       {
         "kind": "ui-element",
@@ -3864,7 +3864,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-        "line": 80
+        "line": 78
       },
       {
         "kind": "ui-element",
@@ -3873,7 +3873,7 @@
         "action": "Adicionar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-        "line": 81
+        "line": 79
       },
       {
         "kind": "ui-element",
@@ -3882,7 +3882,7 @@
         "action": "Atualizar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-        "line": 82
+        "line": 80
       },
       {
         "kind": "ui-element",
@@ -4037,7 +4037,7 @@
         "action": "Adicionar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-        "line": 74
+        "line": 72
       },
       {
         "kind": "ui-element",
@@ -4046,7 +4046,7 @@
         "action": "Atualizar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-        "line": 75
+        "line": 73
       },
       {
         "kind": "ui-element",
@@ -4055,7 +4055,7 @@
         "action": "Excluir",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-        "line": 76
+        "line": 74
       },
       {
         "kind": "ui-element",
@@ -4230,7 +4230,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/dados-auxiliares/unidades-movimentacao/editar/editar.component.html",
-        "line": 132
+        "line": 134
       },
       {
         "kind": "ui-element",
@@ -4239,7 +4239,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/dados-auxiliares/unidades-movimentacao/editar/editar.component.html",
-        "line": 133
+        "line": 135
       },
       {
         "kind": "ui-element",
@@ -4248,7 +4248,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/dados-auxiliares/unidades-movimentacao/editar/editar.component.html",
-        "line": 133
+        "line": 135
       },
       {
         "kind": "ui-element",
@@ -4587,7 +4587,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/cliente/editar/editar.component.html",
-        "line": 242
+        "line": 252
       },
       {
         "kind": "ui-element",
@@ -4596,7 +4596,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/cliente/editar/editar.component.html",
-        "line": 243
+        "line": 253
       },
       {
         "kind": "ui-element",
@@ -4605,7 +4605,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/cliente/editar/editar.component.html",
-        "line": 243
+        "line": 253
       },
       {
         "kind": "ui-element",
@@ -4939,7 +4939,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/etanol/tipo-movimentacao/editar/editar.component.html",
-        "line": 43
+        "line": 53
       },
       {
         "kind": "ui-element",
@@ -4948,7 +4948,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/etanol/tipo-movimentacao/editar/editar.component.html",
-        "line": 44
+        "line": 54
       },
       {
         "kind": "ui-element",
@@ -4957,7 +4957,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/etanol/tipo-movimentacao/editar/editar.component.html",
-        "line": 44
+        "line": 54
       },
       {
         "kind": "ui-element",
@@ -5262,7 +5262,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-        "line": 534
+        "line": 560
       },
       {
         "kind": "ui-element",
@@ -5271,7 +5271,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 358
+        "line": 445
       }
     ],
     "apiUsages": [
@@ -5437,7 +5437,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.html",
-        "line": 240
+        "line": 256
       },
       {
         "kind": "ui-element",
@@ -5446,7 +5446,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.html",
-        "line": 241
+        "line": 257
       },
       {
         "kind": "ui-element",
@@ -5455,7 +5455,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.html",
-        "line": 241
+        "line": 257
       },
       {
         "kind": "ui-element",
@@ -5464,7 +5464,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.ts",
-        "line": 137
+        "line": 135
       },
       {
         "kind": "ui-element",
@@ -5763,7 +5763,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/transbordo/associacoes-moegas/editar/editar.component.html",
-        "line": 114
+        "line": 116
       },
       {
         "kind": "ui-element",
@@ -5772,7 +5772,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/transbordo/associacoes-moegas/editar/editar.component.html",
-        "line": 115
+        "line": 117
       },
       {
         "kind": "ui-element",
@@ -5781,7 +5781,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/transbordo/associacoes-moegas/editar/editar.component.html",
-        "line": 115
+        "line": 117
       },
       {
         "kind": "ui-element",
@@ -5900,7 +5900,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-        "line": 385
+        "line": 412
       },
       {
         "kind": "ui-element",
@@ -5909,7 +5909,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-        "line": 388
+        "line": 416
       },
       {
         "kind": "ui-element",
@@ -5918,7 +5918,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-        "line": 396
+        "line": 424
       },
       {
         "kind": "ui-element",
@@ -5927,7 +5927,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-        "line": 100
+        "line": 98
       },
       {
         "kind": "ui-element",
@@ -5936,7 +5936,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-        "line": 141
+        "line": 139
       },
       {
         "kind": "ui-element",
@@ -5945,7 +5945,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-        "line": 141
+        "line": 139
       },
       {
         "kind": "ui-element",
@@ -5954,7 +5954,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-        "line": 515
+        "line": 513
       },
       {
         "kind": "ui-element",
@@ -5963,7 +5963,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-        "line": 515
+        "line": 513
       },
       {
         "kind": "ui-element",
@@ -5972,7 +5972,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-        "line": 516
+        "line": 514
       },
       {
         "kind": "ui-element",
@@ -6206,7 +6206,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-        "line": 544
+        "line": 570
       },
       {
         "kind": "ui-element",
@@ -6215,7 +6215,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-        "line": 545
+        "line": 571
       },
       {
         "kind": "ui-element",
@@ -6224,7 +6224,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-        "line": 545
+        "line": 571
       },
       {
         "kind": "ui-element",
@@ -6584,7 +6584,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-        "line": 357
+        "line": 383
       },
       {
         "kind": "ui-element",
@@ -6593,7 +6593,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-        "line": 357
+        "line": 383
       },
       {
         "kind": "ui-element",
@@ -6602,7 +6602,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-        "line": 359
+        "line": 385
       },
       {
         "kind": "ui-element",
@@ -6611,7 +6611,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-        "line": 150
+        "line": 148
       },
       {
         "kind": "ui-element",
@@ -6620,7 +6620,7 @@
         "action": "true",
         "behavior": "CONDITIONAL_DATA",
         "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-        "line": 150
+        "line": 148
       },
       {
         "kind": "ui-element",
@@ -6729,7 +6729,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/escalation/editar/editar.component.html",
-        "line": 95
+        "line": 98
       },
       {
         "kind": "ui-element",
@@ -6738,7 +6738,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/escalation/editar/editar.component.html",
-        "line": 96
+        "line": 99
       },
       {
         "kind": "ui-element",
@@ -6747,7 +6747,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/escalation/editar/editar.component.html",
-        "line": 96
+        "line": 99
       },
       {
         "kind": "ui-element",
@@ -6953,7 +6953,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.html",
-        "line": 266
+        "line": 283
       },
       {
         "kind": "ui-element",
@@ -6962,7 +6962,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.html",
-        "line": 267
+        "line": 284
       },
       {
         "kind": "ui-element",
@@ -6971,7 +6971,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.html",
-        "line": 267
+        "line": 284
       },
       {
         "kind": "ui-element",
@@ -6980,7 +6980,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.ts",
-        "line": 139
+        "line": 137
       },
       {
         "kind": "ui-element",
@@ -7067,7 +7067,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/material/editar/editar.component.html",
-        "line": 227
+        "line": 251
       },
       {
         "kind": "ui-element",
@@ -7076,7 +7076,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/material/editar/editar.component.html",
-        "line": 228
+        "line": 252
       },
       {
         "kind": "ui-element",
@@ -7085,7 +7085,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/material/editar/editar.component.html",
-        "line": 228
+        "line": 252
       },
       {
         "kind": "ui-element",
@@ -7094,7 +7094,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/logistica/material/editar/editar.component.ts",
-        "line": 144
+        "line": 142
       },
       {
         "kind": "ui-element",
@@ -7650,7 +7650,7 @@
         "action": "Cancelar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-        "line": 367
+        "line": 365
       },
       {
         "kind": "ui-element",
@@ -7659,7 +7659,7 @@
         "action": "Adicionar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-        "line": 373
+        "line": 371
       }
     ],
     "apiUsages": [
@@ -8729,7 +8729,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/parametros-sistema/editar/editar.component.html",
-        "line": 96
+        "line": 102
       },
       {
         "kind": "ui-element",
@@ -8738,7 +8738,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/parametros-sistema/editar/editar.component.html",
-        "line": 97
+        "line": 103
       },
       {
         "kind": "ui-element",
@@ -8747,7 +8747,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/parametros-sistema/editar/editar.component.html",
-        "line": 97
+        "line": 103
       },
       {
         "kind": "ui-element",
@@ -8820,7 +8820,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/veiculo/editar/editar.component.html",
-        "line": 129
+        "line": 150
       },
       {
         "kind": "ui-element",
@@ -8829,7 +8829,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/veiculo/editar/editar.component.html",
-        "line": 130
+        "line": 151
       },
       {
         "kind": "ui-element",
@@ -8838,7 +8838,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/veiculo/editar/editar.component.html",
-        "line": 130
+        "line": 151
       },
       {
         "kind": "ui-element",
@@ -8920,7 +8920,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/categoria-contrato/editar/editar.component.html",
-        "line": 47
+        "line": 49
       },
       {
         "kind": "ui-element",
@@ -8929,7 +8929,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/categoria-contrato/editar/editar.component.html",
-        "line": 48
+        "line": 50
       },
       {
         "kind": "ui-element",
@@ -8938,7 +8938,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/categoria-contrato/editar/editar.component.html",
-        "line": 48
+        "line": 50
       },
       {
         "kind": "ui-element",
@@ -9002,7 +9002,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/categoria-material/editar/editar.component.html",
-        "line": 57
+        "line": 61
       },
       {
         "kind": "ui-element",
@@ -9011,7 +9011,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/categoria-material/editar/editar.component.html",
-        "line": 58
+        "line": 62
       },
       {
         "kind": "ui-element",
@@ -9020,7 +9020,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/categoria-material/editar/editar.component.html",
-        "line": 58
+        "line": 62
       },
       {
         "kind": "ui-element",
@@ -9093,7 +9093,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.html",
-        "line": 592
+        "line": 602
       },
       {
         "kind": "ui-element",
@@ -9102,7 +9102,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.html",
-        "line": 593
+        "line": 603
       },
       {
         "kind": "ui-element",
@@ -9111,7 +9111,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.html",
-        "line": 593
+        "line": 603
       },
       {
         "kind": "ui-element",
@@ -9120,7 +9120,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.ts",
-        "line": 336
+        "line": 334
       },
       {
         "kind": "ui-element",
@@ -9184,7 +9184,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/cotas/editar/editar.component.html",
-        "line": 166
+        "line": 169
       },
       {
         "kind": "ui-element",
@@ -9193,7 +9193,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/cotas/editar/editar.component.html",
-        "line": 167
+        "line": 170
       },
       {
         "kind": "ui-element",
@@ -9202,7 +9202,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/cotas/editar/editar.component.html",
-        "line": 167
+        "line": 170
       },
       {
         "kind": "ui-element",
@@ -9269,7 +9269,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/planejamento/redistribuicao/editar/editar.component.html",
-        "line": 87
+        "line": 94
       },
       {
         "kind": "ui-element",
@@ -9278,7 +9278,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/planejamento/redistribuicao/editar/editar.component.html",
-        "line": 88
+        "line": 95
       },
       {
         "kind": "ui-element",
@@ -9287,7 +9287,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/planejamento/redistribuicao/editar/editar.component.html",
-        "line": 88
+        "line": 95
       },
       {
         "kind": "ui-element",
@@ -9372,7 +9372,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/etanol/calculos/calculo-inpm/temperatura-medicao/editar/editar.component.html",
-        "line": 92
+        "line": 94
       },
       {
         "kind": "ui-element",
@@ -9381,7 +9381,7 @@
         "action": "Atualizar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/etanol/calculos/calculo-inpm/temperatura-medicao/editar/editar.component.html",
-        "line": 93
+        "line": 95
       },
       {
         "kind": "ui-element",
@@ -9390,7 +9390,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/processos/etanol/calculos/calculo-inpm/temperatura-medicao/editar/editar.component.html",
-        "line": 93
+        "line": 95
       },
       {
         "kind": "ui-element",
@@ -9632,7 +9632,7 @@
         "action": "Consultar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 272
+        "line": 359
       },
       {
         "kind": "ui-element",
@@ -9641,7 +9641,7 @@
         "action": "Consultar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 325
+        "line": 412
       },
       {
         "kind": "ui-element",
@@ -9650,7 +9650,7 @@
         "action": "Consultar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 434
+        "line": 529
       },
       {
         "kind": "ui-element",
@@ -9659,7 +9659,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 445
+        "line": 540
       }
     ],
     "apiUsages": [
@@ -9866,7 +9866,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/configuracao/campo-complementar/editar/editar.component.html",
-        "line": 151
+        "line": 156
       },
       {
         "kind": "ui-element",
@@ -9875,7 +9875,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-        "line": 77
+        "line": 75
       },
       {
         "kind": "ui-element",
@@ -9884,7 +9884,7 @@
         "action": "Adicionar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-        "line": 78
+        "line": 76
       },
       {
         "kind": "ui-element",
@@ -9893,7 +9893,7 @@
         "action": "Atualizar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-        "line": 79
+        "line": 77
       }
     ],
     "apiUsages": []
@@ -10138,7 +10138,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/fabricante-equipamento/editar/editar.component.html",
-        "line": 38
+        "line": 42
       },
       {
         "kind": "ui-element",
@@ -10220,7 +10220,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/modelo-equipamento/editar/editar.component.html",
-        "line": 54
+        "line": 59
       },
       {
         "kind": "ui-element",
@@ -10311,7 +10311,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/perfil-equipamento/editar/editar.component.html",
-        "line": 156
+        "line": 166
       },
       {
         "kind": "ui-element",
@@ -10320,7 +10320,7 @@
         "action": "Adicionar|Atualizar",
         "behavior": "DISABLED",
         "file": "WEB/src/app/features/frota/perfil-equipamento/editar/editar.component.ts",
-        "line": 171
+        "line": 169
       },
       {
         "kind": "ui-element",
@@ -10384,7 +10384,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/tipo-equipamento/editar/editar.component.html",
-        "line": 38
+        "line": 42
       },
       {
         "kind": "ui-element",
@@ -10436,7 +10436,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 89
+        "line": 87
       }
     ],
     "apiUsages": [
@@ -11108,7 +11108,7 @@
         "action": "Excluir",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/frota/identificacao-equipamento/editar/editar.component.ts",
-        "line": 110
+        "line": 108
       },
       {
         "kind": "ui-element",
@@ -11117,7 +11117,7 @@
         "action": "Atualizar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/frota/identificacao-equipamento/editar/editar.component.ts",
-        "line": 111
+        "line": 109
       },
       {
         "kind": "ui-element",
@@ -11126,7 +11126,7 @@
         "action": "Adicionar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/frota/identificacao-equipamento/editar/editar.component.ts",
-        "line": 111
+        "line": 109
       }
     ],
     "apiUsages": []
@@ -11383,7 +11383,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 275
+        "line": 362
       },
       {
         "kind": "ui-element",
@@ -11392,7 +11392,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 338
+        "line": 425
       },
       {
         "kind": "ui-element",
@@ -11401,7 +11401,7 @@
         "action": "Adicionar",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-        "line": 348
+        "line": 435
       }
     ],
     "apiUsages": [
@@ -12845,7 +12845,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/frota/ferroviaria/proprietario/editar/editar.component.html",
-        "line": 47
+        "line": 49
       },
       {
         "kind": "ui-element",
@@ -12918,7 +12918,7 @@
         "action": "Excluir",
         "behavior": "HIDDEN",
         "file": "WEB/src/app/features/logistica/unidade-medida/editar/editar.component.html",
-        "line": 124
+        "line": 139
       }
     ],
     "apiUsages": []
@@ -13285,7 +13285,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 112
+        "line": 110
       }
     ],
     "apiUsages": [
@@ -13727,7 +13727,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 186
+        "line": 184
       }
     ],
     "apiUsages": [
@@ -14092,7 +14092,7 @@
         "action": "Atualizar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-        "line": 381
+        "line": 379
       }
     ],
     "apiUsages": []
@@ -14117,7 +14117,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 98
+        "line": 96
       }
     ],
     "apiUsages": []
@@ -14142,7 +14142,7 @@
         "action": "Consultar",
         "behavior": "BLOCKED_ACTION",
         "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-        "line": 103
+        "line": 101
       }
     ],
     "apiUsages": []

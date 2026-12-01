@@ -1,7 +1,7 @@
 # AUTH-DOC-01 — Inventário de Autorização no WEB
 
 - **Arquivos de rotas analisados:** 136
-- **Rotas mapeadas:** 425 (270 com claims diretas, 0 herdadas)
+- **Rotas mapeadas:** 427 (270 com claims diretas, 0 herdadas)
 - **Usos condicionais na UI (botões, formulários, campos, flags):** 401
 - **Itens de menu mapeados:** 133 (filtrados via `GET /api/v1/Usuario/ObterMenu`)
 - **Diretivas customizadas de autorização:** 0

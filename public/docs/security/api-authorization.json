@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-30T18:28:54.168Z",
+  "generatedAt": "2026-12-01T18:54:10.962Z",
   "summary": {
     "endpointFilesScanned": 200,
-    "endpointsCount": 1441,
-    "protectedEndpointsCount": 1383,
+    "endpointsCount": 1442,
+    "protectedEndpointsCount": 1384,
     "allowAnonymousCount": 9,
     "unclassifiedNoAuthCount": 49,
     "policiesCount": 1,
@@ -13,7 +13,7 @@
       "ADMINISTRADOR_ZELLA"
     ],
     "hubsCount": 6,
-    "applicationIsolationFilesCount": 108
+    "applicationIsolationFilesCount": 111
   },
   "schemes": [
     {
@@ -4135,7 +4135,7 @@
       "method": "GET",
       "route": "/api/v1/ModeloAgendamento",
       "file": "API/SmartZ.API/Endpoints/Configuracao/ModeloAgendamentoEndpoints.cs",
-      "line": 22,
+      "line": 23,
       "allowAnonymous": false,
       "requiresAuthentication": true,
       "inheritedGroupAuth": true,
@@ -4151,7 +4151,7 @@
       "method": "PUT",
       "route": "/api/v1/ModeloAgendamento",
       "file": "API/SmartZ.API/Endpoints/Configuracao/ModeloAgendamentoEndpoints.cs",
-      "line": 28,
+      "line": 29,
       "allowAnonymous": false,
       "requiresAuthentication": true,
       "inheritedGroupAuth": true,
@@ -4159,6 +4159,22 @@
       "claims": [],
       "endpointFilters": [],
       "cqrsRequest": null,
+      "usesRoleCheck": false,
+      "usesCustomHeaderAuth": false
+    },
+    {
+      "module": "Configuracao",
+      "method": "POST",
+      "route": "/api/v1/ModeloAgendamento",
+      "file": "API/SmartZ.API/Endpoints/Configuracao/ModeloAgendamentoEndpoints.cs",
+      "line": 36,
+      "allowAnonymous": false,
+      "requiresAuthentication": true,
+      "inheritedGroupAuth": true,
+      "policy": null,
+      "claims": [],
+      "endpointFilters": [],
+      "cqrsRequest": "CriarModeloAgendamentoCommand",
       "usesRoleCheck": false,
       "usesCustomHeaderAuth": false
     },
@@ -30613,6 +30629,24 @@
       "file": "API/SmartZ.Application/Features/Configuracao/Mensageria/EscalationWorkflow/Queries/ObterInstanciaEscalation/ObterInstanciaEscalationQueryHandler.cs",
       "symbols": [
         "TodosEstabelecimentos"
+      ]
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/ModelosAgendamento/Commands/AtualizarModelosAgendamento/AtualizarModelosAgendamentoCommandValidator.cs",
+      "symbols": [
+        "EscopoVisualizacaoUsuario"
+      ]
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/ModelosAgendamento/Commands/CriarModeloAgendamento/CriarModeloAgendamentoCommandValidator.cs",
+      "symbols": [
+        "EscopoVisualizacaoUsuario"
+      ]
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/ModelosAgendamento/Queries/ObterModelosAgendamento/ObterModelosAgendamentoQueryHandler.cs",
+      "symbols": [
+        "EscopoVisualizacaoUsuario"
       ]
     },
     {

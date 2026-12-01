@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-30T18:28:53.690Z",
+  "generatedAt": "2026-12-01T18:54:07.195Z",
   "summary": {
     "routeFilesScanned": 136,
-    "routesCount": 425,
+    "routesCount": 427,
     "routesWithDirectClaims": 270,
     "routesWithInheritedClaims": 0,
     "uiConditionalUsagesCount": 401,
@@ -2031,6 +2031,32 @@
           "valor": "Consultar"
         }
       ]
+    },
+    {
+      "feature": "configuracao",
+      "path": "/novo",
+      "file": "WEB/src/app/features/configuracao/modelo-agendamento/modelo-agendamento.routes.ts",
+      "line": 4,
+      "lazy": true,
+      "directGuards": [],
+      "inheritedGuards": [],
+      "effectiveGuards": [],
+      "directClaims": [],
+      "inheritedClaims": [],
+      "effectiveClaims": []
+    },
+    {
+      "feature": "configuracao",
+      "path": "/editar/:estabelecimentoId/:operacaoContexto/:categoriaMaterialId",
+      "file": "WEB/src/app/features/configuracao/modelo-agendamento/modelo-agendamento.routes.ts",
+      "line": 8,
+      "lazy": true,
+      "directGuards": [],
+      "inheritedGuards": [],
+      "effectiveGuards": [],
+      "directClaims": [],
+      "inheritedClaims": [],
+      "effectiveClaims": []
     },
     {
       "feature": "configuracao",
@@ -9762,7 +9788,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-      "line": 695,
+      "line": 868,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "OrdemPesagem",
       "claimValue": "Consultar",
@@ -9772,7 +9798,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-      "line": 698,
+      "line": 878,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "OrdemPesagem",
       "claimValue": "Atualizar",
@@ -9782,7 +9808,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-      "line": 730,
+      "line": 910,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "OrdemPesagem",
       "claimValue": "Excluir",
@@ -9792,7 +9818,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-      "line": 799,
+      "line": 979,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "OrdemPesagem",
       "claimValue": "Consultar",
@@ -9802,7 +9828,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.html",
-      "line": 830,
+      "line": 1017,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "OrdemPesagem",
       "claimValue": "Excluir",
@@ -9812,7 +9838,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-      "line": 367,
+      "line": 365,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "RegistroPeso",
       "claimValue": "Cancelar",
@@ -9822,7 +9848,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-      "line": 373,
+      "line": 371,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "RegistroPeso",
       "claimValue": "Adicionar",
@@ -9832,7 +9858,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-      "line": 381,
+      "line": 379,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "AlterarStatusOrdem",
       "claimValue": "Atualizar",
@@ -9842,7 +9868,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-      "line": 482,
+      "line": 480,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "OrdemPesagem",
       "claimValue": "Consultar",
@@ -9852,7 +9878,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-      "line": 657,
+      "line": 655,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "OrdemPesagem",
       "claimValue": "Consultar",
@@ -9862,7 +9888,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-      "line": 1056,
+      "line": 1054,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "OrdemPesagem",
       "claimValue": "Adicionar|Atualizar",
@@ -9872,7 +9898,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem/editar/editar.component.ts",
-      "line": 1094,
+      "line": 1092,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "OrdemPesagem",
       "claimValue": "Adicionar|Atualizar",
@@ -9892,7 +9918,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem-ferroviaria/editar/editar.component.html",
-      "line": 407,
+      "line": 456,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -9902,7 +9928,7 @@
     {
       "feature": "balanca",
       "file": "WEB/src/app/features/balanca/ordem-pesagem-ferroviaria/editar/editar.component.ts",
-      "line": 290,
+      "line": 286,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "OrdemPesagem",
       "claimValue": "Atualizar",
@@ -9912,7 +9938,7 @@
     {
       "feature": "checklist",
       "file": "WEB/src/app/features/checklist/parametros/checklist-parametros.component.html",
-      "line": 115,
+      "line": 133,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -9922,7 +9948,7 @@
     {
       "feature": "checklist",
       "file": "WEB/src/app/features/checklist/parametros/checklist-parametros.component.html",
-      "line": 116,
+      "line": 134,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -9932,7 +9958,7 @@
     {
       "feature": "checklist",
       "file": "WEB/src/app/features/checklist/parametros/checklist-parametros.component.ts",
-      "line": 101,
+      "line": 99,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Checklist",
       "claimValue": "Excluir",
@@ -9962,7 +9988,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/campo-complementar/editar/editar.component.html",
-      "line": 151,
+      "line": 156,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "CampoComplementar",
       "claimValue": "Excluir",
@@ -9972,7 +9998,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/campo-complementar/editar/editar.component.html",
-      "line": 151,
+      "line": 156,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -9982,7 +10008,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/campo-complementar/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -9992,7 +10018,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/escalation/editar/editar.component.html",
-      "line": 95,
+      "line": 98,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Escalation",
       "claimValue": "Excluir",
@@ -10002,7 +10028,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/escalation/editar/editar.component.html",
-      "line": 95,
+      "line": 98,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -10012,7 +10038,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/escalation/editar/editar.component.html",
-      "line": 96,
+      "line": 99,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Escalation",
       "claimValue": "Atualizar",
@@ -10022,7 +10048,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/escalation/editar/editar.component.html",
-      "line": 96,
+      "line": 99,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Escalation",
       "claimValue": "Adicionar",
@@ -10032,7 +10058,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/escalation/editar/editar.component.html",
-      "line": 96,
+      "line": 99,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -10092,7 +10118,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/imagens-sistema/imagens-sistema.component.html",
-      "line": 95,
+      "line": 89,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -10102,7 +10128,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/iot/autonomo/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -10112,7 +10138,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/iot/identificacao/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -10202,7 +10228,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 89,
+      "line": 87,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "MonitoramentoTecnicoGlobal",
       "claimValue": "Consultar",
@@ -10212,7 +10238,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 89,
+      "line": 87,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10222,7 +10248,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 93,
+      "line": 91,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "RegistroLog",
       "claimValue": "Listar",
@@ -10232,7 +10258,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 94,
+      "line": 92,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "RegistroLog",
       "claimValue": "Consultar",
@@ -10242,7 +10268,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 95,
+      "line": 93,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10252,7 +10278,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 98,
+      "line": 96,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "LogOrdemPesagem",
       "claimValue": "Consultar",
@@ -10262,7 +10288,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 98,
+      "line": 96,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10272,7 +10298,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 103,
+      "line": 101,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "LogChecklistAgendamento",
       "claimValue": "Consultar",
@@ -10282,7 +10308,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 103,
+      "line": 101,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10292,7 +10318,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 108,
+      "line": 106,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "OrdensRecebimentoVagao",
       "claimValue": "Consultar",
@@ -10302,7 +10328,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 108,
+      "line": 106,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10312,7 +10338,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 112,
+      "line": 110,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "LogComandoAutonomo",
       "claimValue": "Consultar",
@@ -10322,7 +10348,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 112,
+      "line": 110,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10332,7 +10358,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 117,
+      "line": 115,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "RegistroLog",
       "claimValue": "Consultar",
@@ -10342,7 +10368,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 118,
+      "line": 116,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10352,7 +10378,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 123,
+      "line": 121,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "RegistroLog",
       "claimValue": "Consultar",
@@ -10362,7 +10388,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 124,
+      "line": 122,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10372,7 +10398,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 129,
+      "line": 127,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "RegistroLog",
       "claimValue": "Consultar",
@@ -10382,7 +10408,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 130,
+      "line": 128,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10392,7 +10418,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 136,
+      "line": 134,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "RegistroLog",
       "claimValue": "Consultar",
@@ -10402,7 +10428,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 137,
+      "line": 135,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10412,7 +10438,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 142,
+      "line": 140,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "RegistroLog",
       "claimValue": "Consultar",
@@ -10422,7 +10448,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 143,
+      "line": 141,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10432,7 +10458,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 148,
+      "line": 146,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "RegistroLog",
       "claimValue": "Consultar",
@@ -10442,7 +10468,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 149,
+      "line": 147,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "SmartzAdm",
@@ -10452,7 +10478,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/monitoramento/monitoramento.component.ts",
-      "line": 186,
+      "line": 184,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "MonitoramentoStackTrace",
       "claimValue": "Consultar",
@@ -10472,7 +10498,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/parametros-sistema/editar/editar.component.html",
-      "line": 96,
+      "line": 102,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "ParametroSistema",
       "claimValue": "Excluir",
@@ -10482,7 +10508,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/parametros-sistema/editar/editar.component.html",
-      "line": 96,
+      "line": 102,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -10492,7 +10518,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/parametros-sistema/editar/editar.component.html",
-      "line": 97,
+      "line": 103,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "ParametroSistema",
       "claimValue": "Atualizar",
@@ -10502,7 +10528,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/parametros-sistema/editar/editar.component.html",
-      "line": 97,
+      "line": 103,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "ParametroSistema",
       "claimValue": "Adicionar",
@@ -10512,7 +10538,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/parametros-sistema/editar/editar.component.html",
-      "line": 97,
+      "line": 103,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -10532,7 +10558,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/parametros-sistema/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -10572,27 +10598,27 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-      "line": 357,
+      "line": 383,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteUtilizarIA",
       "claimValue": "true",
       "behavior": "CONDITIONAL_DATA",
-      "snippet": "<label class=\"font-medium\" for=\"permiteUtilizarIA\">{{ t('permiteUtilizarIA') }}<campo-obrigatorio /></label>"
+      "snippet": "<label for=\"permiteUtilizarIA\">{{ t('permiteUtilizarIA') }}<campo-obrigatorio /></label>"
     },
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-      "line": 357,
+      "line": 383,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteUtilizarIA",
       "claimValue": "true",
       "behavior": "CONDITIONAL_DATA",
-      "snippet": "<label class=\"font-medium\" for=\"permiteUtilizarIA\">{{ t('permiteUtilizarIA') }}<campo-obrigatorio /></label>"
+      "snippet": "<label for=\"permiteUtilizarIA\">{{ t('permiteUtilizarIA') }}<campo-obrigatorio /></label>"
     },
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-      "line": 359,
+      "line": 385,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteUtilizarIA",
       "claimValue": "true",
@@ -10602,17 +10628,17 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-      "line": 385,
+      "line": 412,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteVisualizarDocumentos",
       "claimValue": "true",
       "behavior": "CONDITIONAL_DATA",
-      "snippet": "<span id=\"permite-visualizar-documentos\" class=\"font-medium\">{{ t('permiteVisualizarDocumentos') }}<campo-obrigatorio /></span>"
+      "snippet": ">{{ t('permiteVisualizarDocumentos') }}<campo-obrigatorio"
     },
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-      "line": 388,
+      "line": 416,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteVisualizarDocumentos",
       "claimValue": "true",
@@ -10622,7 +10648,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-      "line": 396,
+      "line": 424,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteVisualizarDocumentos",
       "claimValue": "true",
@@ -10632,7 +10658,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.html",
-      "line": 456,
+      "line": 487,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -10642,7 +10668,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-      "line": 100,
+      "line": 98,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteVisualizarDocumentos",
       "claimValue": "true",
@@ -10652,7 +10678,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-      "line": 141,
+      "line": 139,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteVisualizarDocumentos",
       "claimValue": "true",
@@ -10662,7 +10688,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-      "line": 141,
+      "line": 139,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteVisualizarDocumentos",
       "claimValue": "true",
@@ -10672,7 +10698,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-      "line": 150,
+      "line": 148,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteUtilizarIA",
       "claimValue": "true",
@@ -10682,7 +10708,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-      "line": 150,
+      "line": 148,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteUtilizarIA",
       "claimValue": "true",
@@ -10692,7 +10718,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-      "line": 515,
+      "line": 513,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteVisualizarDocumentos",
       "claimValue": "true",
@@ -10702,7 +10728,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-      "line": 515,
+      "line": 513,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteVisualizarDocumentos",
       "claimValue": "true",
@@ -10712,7 +10738,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
-      "line": 516,
+      "line": 514,
       "mechanism": "PerfilAcesso.flag",
       "claimName": "PerfilAcesso.permiteVisualizarDocumentos",
       "claimValue": "true",
@@ -10732,7 +10758,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.html",
-      "line": 259,
+      "line": 294,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "Atualizar",
@@ -10742,7 +10768,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.html",
-      "line": 259,
+      "line": 294,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "Adicionar",
@@ -10752,7 +10778,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.html",
-      "line": 404,
+      "line": 446,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "Atualizar",
@@ -10762,7 +10788,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.html",
-      "line": 404,
+      "line": 446,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UsuarioClaims",
       "claimValue": "Adicionar",
@@ -10772,7 +10798,7 @@
     {
       "feature": "configuracao",
       "file": "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.ts",
-      "line": 502,
+      "line": 500,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "UsuarioClaims",
       "claimValue": "Adicionar|Atualizar",
@@ -10922,7 +10948,7 @@
     {
       "feature": "documentos",
       "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-      "line": 74,
+      "line": 72,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "TipoDocumento",
       "claimValue": "Adicionar",
@@ -10932,7 +10958,7 @@
     {
       "feature": "documentos",
       "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-      "line": 75,
+      "line": 73,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "TipoDocumento",
       "claimValue": "Atualizar",
@@ -10942,7 +10968,7 @@
     {
       "feature": "documentos",
       "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-      "line": 76,
+      "line": 74,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "TipoDocumento",
       "claimValue": "Excluir",
@@ -10952,7 +10978,7 @@
     {
       "feature": "documentos",
       "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-      "line": 77,
+      "line": 75,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "CampoComplementar",
       "claimValue": "Consultar",
@@ -10962,7 +10988,7 @@
     {
       "feature": "documentos",
       "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-      "line": 78,
+      "line": 76,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "CampoComplementar",
       "claimValue": "Adicionar",
@@ -10972,7 +10998,7 @@
     {
       "feature": "documentos",
       "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-      "line": 79,
+      "line": 77,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "CampoComplementar",
       "claimValue": "Atualizar",
@@ -10982,7 +11008,7 @@
     {
       "feature": "documentos",
       "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-      "line": 80,
+      "line": 78,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "RegraDocumento",
       "claimValue": "Consultar",
@@ -10992,7 +11018,7 @@
     {
       "feature": "documentos",
       "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-      "line": 81,
+      "line": 79,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "RegraDocumento",
       "claimValue": "Adicionar",
@@ -11002,7 +11028,7 @@
     {
       "feature": "documentos",
       "file": "WEB/src/app/features/documentos/tipo-documento/editar/editar.component.ts",
-      "line": 82,
+      "line": 80,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "RegraDocumento",
       "claimValue": "Atualizar",
@@ -11072,7 +11098,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/conjunto-transporte/editar/editar.component.html",
-      "line": 166,
+      "line": 183,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11082,7 +11108,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/conjunto-transporte/editar/editar.component.html",
-      "line": 167,
+      "line": 184,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11092,7 +11118,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/conjunto-transporte/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -11102,7 +11128,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-      "line": 534,
+      "line": 560,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "DocumentoAnexo",
       "claimValue": "Excluir",
@@ -11112,7 +11138,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-      "line": 544,
+      "line": 570,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Equipamento",
       "claimValue": "Excluir",
@@ -11122,7 +11148,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-      "line": 544,
+      "line": 570,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11132,7 +11158,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-      "line": 545,
+      "line": 571,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Equipamento",
       "claimValue": "Atualizar",
@@ -11142,7 +11168,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-      "line": 545,
+      "line": 571,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Equipamento",
       "claimValue": "Adicionar",
@@ -11152,7 +11178,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/equipamento/editar/editar.component.html",
-      "line": 545,
+      "line": 571,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11222,7 +11248,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/fabricante-equipamento/editar/editar.component.html",
-      "line": 38,
+      "line": 42,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "FabricanteEquipamento",
       "claimValue": "Excluir",
@@ -11232,7 +11258,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/fabricante-equipamento/editar/editar.component.html",
-      "line": 38,
+      "line": 42,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11242,7 +11268,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/fabricante-equipamento/editar/editar.component.html",
-      "line": 39,
+      "line": 43,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11292,7 +11318,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/ferroviaria/conjuntos-ferroviarios/listar/listar.component.html",
-      "line": 78,
+      "line": 79,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -11302,7 +11328,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/ferroviaria/proprietario/editar/editar.component.html",
-      "line": 47,
+      "line": 49,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Proprietario",
       "claimValue": "Excluir",
@@ -11312,7 +11338,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/ferroviaria/proprietario/editar/editar.component.html",
-      "line": 47,
+      "line": 49,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11322,7 +11348,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/ferroviaria/proprietario/editar/editar.component.html",
-      "line": 48,
+      "line": 50,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11372,7 +11398,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/ferroviaria/vagao/listar/listar.component.html",
-      "line": 99,
+      "line": 100,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -11382,7 +11408,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/identificacao-equipamento/editar/editar.component.ts",
-      "line": 110,
+      "line": 108,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "IdentificacaoEquipamento",
       "claimValue": "Excluir",
@@ -11392,7 +11418,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/identificacao-equipamento/editar/editar.component.ts",
-      "line": 111,
+      "line": 109,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "IdentificacaoEquipamento",
       "claimValue": "Atualizar",
@@ -11402,7 +11428,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/identificacao-equipamento/editar/editar.component.ts",
-      "line": 111,
+      "line": 109,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "IdentificacaoEquipamento",
       "claimValue": "Adicionar",
@@ -11422,7 +11448,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/modelo-carroceria/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -11432,7 +11458,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/modelo-equipamento/editar/editar.component.html",
-      "line": 54,
+      "line": 59,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "ModeloEquipamento",
       "claimValue": "Excluir",
@@ -11442,7 +11468,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/modelo-equipamento/editar/editar.component.html",
-      "line": 54,
+      "line": 59,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11452,7 +11478,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/modelo-equipamento/editar/editar.component.html",
-      "line": 55,
+      "line": 60,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11512,7 +11538,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 272,
+      "line": 359,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "AnexoMotorista",
       "claimValue": "Consultar",
@@ -11522,7 +11548,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 275,
+      "line": 362,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TransportadorMotorista",
       "claimValue": "Excluir",
@@ -11532,7 +11558,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 325,
+      "line": 412,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "AnexoMotorista",
       "claimValue": "Consultar",
@@ -11542,7 +11568,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 338,
+      "line": 425,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TransportadorMotorista",
       "claimValue": "Excluir",
@@ -11552,7 +11578,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 348,
+      "line": 435,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TransportadorMotorista",
       "claimValue": "Adicionar",
@@ -11562,7 +11588,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 358,
+      "line": 445,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "DocumentoAnexo",
       "claimValue": "Excluir",
@@ -11572,7 +11598,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 421,
+      "line": 516,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Motorista",
       "claimValue": "Excluir",
@@ -11582,7 +11608,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 421,
+      "line": 516,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11592,7 +11618,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 422,
+      "line": 517,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Motorista",
       "claimValue": "Atualizar",
@@ -11602,7 +11628,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 422,
+      "line": 517,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Motorista",
       "claimValue": "Adicionar",
@@ -11612,7 +11638,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 422,
+      "line": 517,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11622,7 +11648,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 434,
+      "line": 529,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "AnexoMotorista",
       "claimValue": "Consultar",
@@ -11632,7 +11658,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.html",
-      "line": 445,
+      "line": 540,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "AnexoMotorista",
       "claimValue": "Adicionar",
@@ -11642,7 +11668,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/editar/editar.component.ts",
-      "line": 367,
+      "line": 365,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "Motorista",
       "claimValue": "Adicionar|Atualizar",
@@ -11652,7 +11678,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/motorista/listar/listar.component.html",
-      "line": 93,
+      "line": 94,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -11672,7 +11698,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/perfil-equipamento/editar/editar.component.html",
-      "line": 156,
+      "line": 166,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "PerfilEquipamento",
       "claimValue": "Excluir",
@@ -11682,7 +11708,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/perfil-equipamento/editar/editar.component.html",
-      "line": 156,
+      "line": 166,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11692,7 +11718,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/perfil-equipamento/editar/editar.component.html",
-      "line": 157,
+      "line": 167,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11702,7 +11728,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/perfil-equipamento/editar/editar.component.ts",
-      "line": 171,
+      "line": 169,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "PerfilEquipamento",
       "claimValue": "Adicionar|Atualizar",
@@ -11712,7 +11738,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/perfil-equipamento/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -11732,7 +11758,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/tipo-equipamento/editar/editar.component.html",
-      "line": 38,
+      "line": 42,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TipoEquipamento",
       "claimValue": "Excluir",
@@ -11742,7 +11768,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/tipo-equipamento/editar/editar.component.html",
-      "line": 38,
+      "line": 42,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11752,7 +11778,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/tipo-equipamento/editar/editar.component.html",
-      "line": 39,
+      "line": 43,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11802,7 +11828,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/veiculo/editar/editar.component.html",
-      "line": 129,
+      "line": 150,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Veiculo",
       "claimValue": "Excluir",
@@ -11812,7 +11838,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/veiculo/editar/editar.component.html",
-      "line": 129,
+      "line": 150,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11822,7 +11848,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/veiculo/editar/editar.component.html",
-      "line": 130,
+      "line": 151,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Veiculo",
       "claimValue": "Atualizar",
@@ -11832,7 +11858,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/veiculo/editar/editar.component.html",
-      "line": 130,
+      "line": 151,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Veiculo",
       "claimValue": "Adicionar",
@@ -11842,7 +11868,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/veiculo/editar/editar.component.html",
-      "line": 130,
+      "line": 151,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11862,7 +11888,7 @@
     {
       "feature": "frota",
       "file": "WEB/src/app/features/frota/veiculo/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -11882,7 +11908,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-contrato/editar/editar.component.html",
-      "line": 47,
+      "line": 49,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "CategoriaContrato",
       "claimValue": "Excluir",
@@ -11892,7 +11918,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-contrato/editar/editar.component.html",
-      "line": 47,
+      "line": 49,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11902,7 +11928,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-contrato/editar/editar.component.html",
-      "line": 48,
+      "line": 50,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "CategoriaContrato",
       "claimValue": "Atualizar",
@@ -11912,7 +11938,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-contrato/editar/editar.component.html",
-      "line": 48,
+      "line": 50,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "CategoriaContrato",
       "claimValue": "Adicionar",
@@ -11922,7 +11948,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-contrato/editar/editar.component.html",
-      "line": 48,
+      "line": 50,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -11952,7 +11978,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-material/editar/editar.component.html",
-      "line": 57,
+      "line": 61,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "CategoriaMaterial",
       "claimValue": "Excluir",
@@ -11962,7 +11988,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-material/editar/editar.component.html",
-      "line": 57,
+      "line": 61,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -11972,7 +11998,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-material/editar/editar.component.html",
-      "line": 58,
+      "line": 62,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "CategoriaMaterial",
       "claimValue": "Atualizar",
@@ -11982,7 +12008,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-material/editar/editar.component.html",
-      "line": 58,
+      "line": 62,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "CategoriaMaterial",
       "claimValue": "Adicionar",
@@ -11992,7 +12018,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-material/editar/editar.component.html",
-      "line": 58,
+      "line": 62,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12012,7 +12038,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/categoria-material/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -12042,7 +12068,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cliente/editar/editar.component.html",
-      "line": 242,
+      "line": 252,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Cliente",
       "claimValue": "Excluir",
@@ -12052,7 +12078,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cliente/editar/editar.component.html",
-      "line": 242,
+      "line": 252,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12062,7 +12088,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cliente/editar/editar.component.html",
-      "line": 243,
+      "line": 253,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Cliente",
       "claimValue": "Atualizar",
@@ -12072,7 +12098,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cliente/editar/editar.component.html",
-      "line": 243,
+      "line": 253,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Cliente",
       "claimValue": "Adicionar",
@@ -12082,7 +12108,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cliente/editar/editar.component.html",
-      "line": 243,
+      "line": 253,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12132,7 +12158,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.html",
-      "line": 592,
+      "line": 602,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Contrato",
       "claimValue": "Excluir",
@@ -12142,7 +12168,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.html",
-      "line": 592,
+      "line": 602,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12152,7 +12178,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.html",
-      "line": 593,
+      "line": 603,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Contrato",
       "claimValue": "Atualizar",
@@ -12162,7 +12188,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.html",
-      "line": 593,
+      "line": 603,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Contrato",
       "claimValue": "Adicionar",
@@ -12172,7 +12198,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.html",
-      "line": 593,
+      "line": 603,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12182,7 +12208,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/contrato/editar/editar.component.ts",
-      "line": 336,
+      "line": 334,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "Contrato",
       "claimValue": "Adicionar|Atualizar",
@@ -12212,7 +12238,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cotas/editar/editar.component.html",
-      "line": 166,
+      "line": 169,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Cota",
       "claimValue": "Excluir",
@@ -12222,7 +12248,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cotas/editar/editar.component.html",
-      "line": 166,
+      "line": 169,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12232,7 +12258,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cotas/editar/editar.component.html",
-      "line": 167,
+      "line": 170,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Cota",
       "claimValue": "Atualizar",
@@ -12242,7 +12268,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cotas/editar/editar.component.html",
-      "line": 167,
+      "line": 170,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Cota",
       "claimValue": "Adicionar",
@@ -12252,7 +12278,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/cotas/editar/editar.component.html",
-      "line": 167,
+      "line": 170,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12282,7 +12308,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.html",
-      "line": 266,
+      "line": 283,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Fornecedor",
       "claimValue": "Excluir",
@@ -12292,7 +12318,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.html",
-      "line": 266,
+      "line": 283,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12302,7 +12328,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.html",
-      "line": 267,
+      "line": 284,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Fornecedor",
       "claimValue": "Atualizar",
@@ -12312,7 +12338,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.html",
-      "line": 267,
+      "line": 284,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Fornecedor",
       "claimValue": "Adicionar",
@@ -12322,7 +12348,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.html",
-      "line": 267,
+      "line": 284,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12332,7 +12358,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/fornecedores/editar/editar.component.ts",
-      "line": 139,
+      "line": 137,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "Fornecedor",
       "claimValue": "Adicionar|Atualizar",
@@ -12362,7 +12388,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/material/editar/editar.component.html",
-      "line": 227,
+      "line": 251,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Material",
       "claimValue": "Excluir",
@@ -12372,7 +12398,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/material/editar/editar.component.html",
-      "line": 227,
+      "line": 251,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12382,7 +12408,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/material/editar/editar.component.html",
-      "line": 228,
+      "line": 252,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Material",
       "claimValue": "Atualizar",
@@ -12392,7 +12418,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/material/editar/editar.component.html",
-      "line": 228,
+      "line": 252,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Material",
       "claimValue": "Adicionar",
@@ -12402,7 +12428,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/material/editar/editar.component.html",
-      "line": 228,
+      "line": 252,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12412,7 +12438,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/material/editar/editar.component.ts",
-      "line": 144,
+      "line": 142,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "Material",
       "claimValue": "Adicionar|Atualizar",
@@ -12442,7 +12468,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/agendamento/editar/editar.component.html",
-      "line": 589,
+      "line": 599,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Motorista",
       "claimValue": "Adicionar",
@@ -12452,7 +12478,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/agendamento/editar/editar.component.html",
-      "line": 859,
+      "line": 890,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Agendamento",
       "claimValue": "Atualizar",
@@ -12462,7 +12488,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/agendamento/editar/editar.component.html",
-      "line": 859,
+      "line": 890,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Agendamento",
       "claimValue": "Adicionar",
@@ -12472,7 +12498,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/agendamento/editar/editar.component.ts",
-      "line": 1298,
+      "line": 1296,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "OrdemPesagem",
       "claimValue": "Atualizar",
@@ -12482,7 +12508,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.html",
-      "line": 408,
+      "line": 350,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Janela",
       "claimValue": "Excluir",
@@ -12492,7 +12518,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.html",
-      "line": 408,
+      "line": 350,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12502,7 +12528,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.html",
-      "line": 409,
+      "line": 351,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Janela",
       "claimValue": "Atualizar",
@@ -12512,7 +12538,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.html",
-      "line": 409,
+      "line": 351,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Janela",
       "claimValue": "Adicionar",
@@ -12522,7 +12548,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.html",
-      "line": 409,
+      "line": 351,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12532,7 +12558,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/janela/editar/editar.component.ts",
-      "line": 381,
+      "line": 303,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "Janela",
       "claimValue": "Adicionar|Atualizar",
@@ -12562,7 +12588,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/redistribuicao/editar/editar.component.html",
-      "line": 87,
+      "line": 94,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Redistribuicao",
       "claimValue": "Excluir",
@@ -12572,7 +12598,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/redistribuicao/editar/editar.component.html",
-      "line": 87,
+      "line": 94,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12582,7 +12608,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/redistribuicao/editar/editar.component.html",
-      "line": 88,
+      "line": 95,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Redistribuicao",
       "claimValue": "Atualizar",
@@ -12592,7 +12618,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/redistribuicao/editar/editar.component.html",
-      "line": 88,
+      "line": 95,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Redistribuicao",
       "claimValue": "Adicionar",
@@ -12602,7 +12628,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/redistribuicao/editar/editar.component.html",
-      "line": 88,
+      "line": 95,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12622,7 +12648,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/planejamento/redistribuicao/listar/listar.component.html",
-      "line": 95,
+      "line": 96,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -12652,7 +12678,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.html",
-      "line": 240,
+      "line": 256,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Transportador",
       "claimValue": "Excluir",
@@ -12662,7 +12688,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.html",
-      "line": 240,
+      "line": 256,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12672,7 +12698,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.html",
-      "line": 241,
+      "line": 257,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Transportador",
       "claimValue": "Atualizar",
@@ -12682,7 +12708,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.html",
-      "line": 241,
+      "line": 257,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "Transportador",
       "claimValue": "Adicionar",
@@ -12692,7 +12718,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.html",
-      "line": 241,
+      "line": 257,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12702,7 +12728,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/transportador/editar/editar.component.ts",
-      "line": 137,
+      "line": 135,
       "mechanism": "ClaimHelperService.deveDesabilitarFormulario",
       "claimName": "Transportador",
       "claimValue": "Adicionar|Atualizar",
@@ -12732,7 +12758,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/unidade-medida/editar/editar.component.html",
-      "line": 124,
+      "line": 139,
       "mechanism": "BaseFormComponent.verificarClaim",
       "claimName": "UnidadeMedida",
       "claimValue": "Excluir",
@@ -12742,7 +12768,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/unidade-medida/editar/editar.component.html",
-      "line": 124,
+      "line": 139,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12762,7 +12788,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/workflow/categorias/editar/editar.component.html",
-      "line": 35,
+      "line": 39,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12782,7 +12808,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/workflow/fluxos/editar/editar.component.html",
-      "line": 278,
+      "line": 282,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "FluxoProcesso",
       "claimValue": "Excluir",
@@ -12812,7 +12838,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/workflow/fluxos/listar/listar.component.html",
-      "line": 93,
+      "line": 94,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -12822,7 +12848,7 @@
     {
       "feature": "logistica",
       "file": "WEB/src/app/features/logistica/workflow/regras/listar/listar.component.html",
-      "line": 97,
+      "line": 98,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -12882,7 +12908,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/acucar/lote-acucar/listar/listar.component.html",
-      "line": 93,
+      "line": 94,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -12892,7 +12918,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/bagaco/lote-bagaco/listar/listar.component.html",
-      "line": 93,
+      "line": 94,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -12902,7 +12928,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/dados-auxiliares/unidades-movimentacao/editar/editar.component.html",
-      "line": 132,
+      "line": 134,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UnidadeMovimentacao",
       "claimValue": "Excluir",
@@ -12912,7 +12938,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/dados-auxiliares/unidades-movimentacao/editar/editar.component.html",
-      "line": 132,
+      "line": 134,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -12922,7 +12948,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/dados-auxiliares/unidades-movimentacao/editar/editar.component.html",
-      "line": 133,
+      "line": 135,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UnidadeMovimentacao",
       "claimValue": "Atualizar",
@@ -12932,7 +12958,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/dados-auxiliares/unidades-movimentacao/editar/editar.component.html",
-      "line": 133,
+      "line": 135,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "UnidadeMovimentacao",
       "claimValue": "Adicionar",
@@ -12942,7 +12968,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/dados-auxiliares/unidades-movimentacao/editar/editar.component.html",
-      "line": 133,
+      "line": 135,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -12962,7 +12988,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/dados-auxiliares/unidades-movimentacao/listar/listar.component.html",
-      "line": 97,
+      "line": 98,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -12992,7 +13018,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/analise-etanol/listar/listar.component.html",
-      "line": 115,
+      "line": 131,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13002,7 +13028,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/calculo-multi-seta/listar/listar.component.html",
-      "line": 98,
+      "line": 99,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13012,7 +13038,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/calculo-seta-balanca/listar/listar.component.html",
-      "line": 102,
+      "line": 109,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13022,7 +13048,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/calculo-volume-etanol-vagao/listar/listar.component.html",
-      "line": 92,
+      "line": 93,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13042,7 +13068,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/calculos/calculo-inpm/temperatura-medicao/editar/editar.component.html",
-      "line": 92,
+      "line": 94,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TemperaturaMedicao",
       "claimValue": "Excluir",
@@ -13052,7 +13078,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/calculos/calculo-inpm/temperatura-medicao/editar/editar.component.html",
-      "line": 92,
+      "line": 94,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -13062,7 +13088,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/calculos/calculo-inpm/temperatura-medicao/editar/editar.component.html",
-      "line": 93,
+      "line": 95,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TemperaturaMedicao",
       "claimValue": "Atualizar",
@@ -13072,7 +13098,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/calculos/calculo-inpm/temperatura-medicao/editar/editar.component.html",
-      "line": 93,
+      "line": 95,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TemperaturaMedicao",
       "claimValue": "Adicionar",
@@ -13082,7 +13108,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/calculos/calculo-inpm/temperatura-medicao/editar/editar.component.html",
-      "line": 93,
+      "line": 95,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -13132,7 +13158,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/certificado-etanol/listar/listar.component.html",
-      "line": 94,
+      "line": 95,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13142,7 +13168,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/margem-pesagem-isotanques/margem-pesagem-isotanques.component.html",
-      "line": 72,
+      "line": 70,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -13152,7 +13178,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/parametros-pesagem-etanol/parametros-pesagem-etanol.component.html",
-      "line": 72,
+      "line": 71,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -13162,7 +13188,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/regra-codif/editar/editar.component.html",
-      "line": 177,
+      "line": 179,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -13172,7 +13198,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/regra-codif/editar/editar.component.html",
-      "line": 179,
+      "line": 181,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -13252,7 +13278,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/tipo-movimentacao/editar/editar.component.html",
-      "line": 43,
+      "line": 53,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TipoMovimentacao",
       "claimValue": "Excluir",
@@ -13262,7 +13288,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/tipo-movimentacao/editar/editar.component.html",
-      "line": 43,
+      "line": 53,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -13272,7 +13298,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/tipo-movimentacao/editar/editar.component.html",
-      "line": 44,
+      "line": 54,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TipoMovimentacao",
       "claimValue": "Atualizar",
@@ -13282,7 +13308,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/tipo-movimentacao/editar/editar.component.html",
-      "line": 44,
+      "line": 54,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "TipoMovimentacao",
       "claimValue": "Adicionar",
@@ -13292,7 +13318,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/tipo-movimentacao/editar/editar.component.html",
-      "line": 44,
+      "line": 54,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -13312,7 +13338,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/etanol/tipo-movimentacao/listar/listar.component.html",
-      "line": 94,
+      "line": 95,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13342,7 +13368,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/graos/associar-indicadores/editar/editar.component.html",
-      "line": 62,
+      "line": 67,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -13362,7 +13388,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/levedura/producao-levedura/editar/editar.component.html",
-      "line": 206,
+      "line": 230,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -13372,7 +13398,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/levedura/producao-levedura/editar/editar.component.html",
-      "line": 207,
+      "line": 231,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -13412,7 +13438,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/levedura/producao-levedura/listar/listar.component.html",
-      "line": 125,
+      "line": 126,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13432,7 +13458,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/associacao-origem-fornecedor/listar/listar.component.html",
-      "line": 100,
+      "line": 101,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13442,7 +13468,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/associacoes-moegas/editar/editar.component.html",
-      "line": 114,
+      "line": 116,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "AssociacaoMoegaArmazemMaterial",
       "claimValue": "Excluir",
@@ -13452,7 +13478,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/associacoes-moegas/editar/editar.component.html",
-      "line": 114,
+      "line": 116,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -13462,7 +13488,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/associacoes-moegas/editar/editar.component.html",
-      "line": 115,
+      "line": 117,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "AssociacaoMoegaArmazemMaterial",
       "claimValue": "Atualizar",
@@ -13472,7 +13498,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/associacoes-moegas/editar/editar.component.html",
-      "line": 115,
+      "line": 117,
       "mechanism": "ClaimHelperService.validarClaims",
       "claimName": "AssociacaoMoegaArmazemMaterial",
       "claimValue": "Adicionar",
@@ -13482,7 +13508,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/associacoes-moegas/editar/editar.component.html",
-      "line": 115,
+      "line": 117,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarConfirmar",
@@ -13502,7 +13528,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/associacoes-moegas/listar/listar.component.html",
-      "line": 85,
+      "line": 86,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13542,7 +13568,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/ordens-recebimento/listar/listar.component.html",
-      "line": 116,
+      "line": 117,
       "mechanism": "ListarBaseComponent",
       "claimName": "(herdada da rota)",
       "claimValue": "Atualizar",
@@ -13552,7 +13578,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/ordens-recebimento-vagao/editar/editar.component.html",
-      "line": 94,
+      "line": 106,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
@@ -13562,7 +13588,7 @@
     {
       "feature": "processos",
       "file": "WEB/src/app/features/processos/transbordo/tolerancia-pesagem/tolerancia-pesagem.component.html",
-      "line": 108,
+      "line": 118,
       "mechanism": "CrudFooter / HeaderListagem",
       "claimName": "(binding CRUD)",
       "claimValue": "habilitarDeletar",
