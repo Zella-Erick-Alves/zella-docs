@@ -28,19 +28,19 @@ export class PermissionCatalogComponent implements OnInit {
   readonly entries = signal<PermissionCatalogEntry[]>([]);
   readonly query = signal('');
   readonly typeFilter = signal<PermissionType | 'all'>('all');
+  readonly actionFilter = signal('all');
   readonly selectedId = signal('');
 
   readonly filtered = computed(() => {
-    const q = this.query().trim().toLowerCase();
+    const terms = this.normalize(this.query()).split(/\s+/).filter(Boolean);
     const type = this.typeFilter();
     return this.entries().filter((item) => {
       if (type !== 'all' && item.type !== type) return false;
-      if (!q) return true;
-      return (
-        item.name.toLowerCase().includes(q) ||
-        item.module.toLowerCase().includes(q) ||
-        item.acceptedValues.join(' ').toLowerCase().includes(q)
+      if (terms.length === 0) return true;
+      const searchable = this.normalize(
+        [item.name, item.module, ...item.acceptedValues].join(' '),
       );
+      return terms.every((term) => searchable.includes(term));
     });
   });
 
@@ -48,6 +48,37 @@ export class PermissionCatalogComponent implements OnInit {
     const list = this.filtered();
     if (list.length === 0) return null;
     return list.find((c) => c.id === this.selectedId()) ?? list[0];
+  });
+
+  readonly effectiveAction = computed(() => {
+    const selected = this.selected();
+    if (!selected) return 'all';
+
+    const action = this.actionFilter();
+    if (action !== 'all') return action;
+
+    const query = this.normalize(this.query());
+    return (
+      selected.acceptedValues.find((value) => query.includes(this.normalize(value))) ?? 'all'
+    );
+  });
+
+  readonly visibleWebUsages = computed(() => {
+    const selected = this.selected();
+    const action = this.effectiveAction();
+    if (!selected) return [];
+    return action === 'all'
+      ? selected.webUsages
+      : selected.webUsages.filter((usage) => this.normalize(usage.action) === this.normalize(action));
+  });
+
+  readonly visibleApiUsages = computed(() => {
+    const selected = this.selected();
+    const action = this.effectiveAction();
+    if (!selected) return [];
+    return action === 'all'
+      ? selected.apiUsages
+      : selected.apiUsages.filter((usage) => this.normalize(usage.action) === this.normalize(action));
   });
 
   ngOnInit(): void {
@@ -63,6 +94,23 @@ export class PermissionCatalogComponent implements OnInit {
 
   onQuery(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
+    this.actionFilter.set('all');
+  }
+
+  onAction(event: Event): void {
+    this.actionFilter.set((event.target as HTMLSelectElement).value);
+  }
+
+  selectClaim(id: string): void {
+    this.selectedId.set(id);
+    this.actionFilter.set('all');
+  }
+
+  private normalize(value: string): string {
+    return value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase();
   }
 
   commitUrl(path: string): string | null {

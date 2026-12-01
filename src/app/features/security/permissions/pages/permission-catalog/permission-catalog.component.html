@@ -20,11 +20,17 @@
         <zd-icon name="search" [size]="15" />
         <input
           type="search"
-          placeholder="Filtrar por claim, módulo ou ação (ex.: OrdemPesagem, SmartzAdm)..."
+          placeholder="Digite claim e ação (ex.: Agendamento Adicionar)..."
+          list="permission-claim-suggestions"
           [value]="query()"
           (input)="onQuery($event)"
-          aria-label="Filtrar catálogo de claims"
+          aria-label="Buscar claim, módulo ou ação"
         />
+        <datalist id="permission-claim-suggestions">
+          @for (item of entries(); track item.id) {
+            <option [value]="item.name">{{ item.type }} · {{ item.module }}</option>
+          }
+        </datalist>
       </div>
 
       <div class="zd-pills" role="group" aria-label="Filtrar por tipo de autorização">
@@ -70,6 +76,25 @@
         </button>
       </div>
     </div>
+    @if (selected(); as claim) {
+      <div class="zd-action-filter">
+        <label for="permission-action">Ação</label>
+        <select
+          id="permission-action"
+          [value]="effectiveAction()"
+          (change)="onAction($event)"
+          aria-label="Filtrar ocorrências por ação"
+        >
+          <option value="all">Todas as ações</option>
+          @for (action of claim.acceptedValues; track action) {
+            <option [value]="action">{{ action }}</option>
+          }
+        </select>
+        @if (effectiveAction() !== 'all') {
+          <span>Busca aplicada: <code>{{ claim.name }} · {{ effectiveAction() }}</code></span>
+        }
+      </div>
+    }
   </header>
 
   <div class="zd-split">
@@ -79,7 +104,7 @@
           type="button"
           class="zd-claim-row"
           [class.zd-claim-row--selected]="selected()?.id === item.id"
-          (click)="selectedId.set(item.id)"
+          (click)="selectClaim(item.id)"
         >
           <div class="zd-claim-row__top">
             <code>{{ item.name }}</code>
@@ -90,6 +115,8 @@
             <span>WEB: {{ item.webUsageCount }} · API: {{ item.apiUsageCount }}</span>
           </div>
         </button>
+      } @empty {
+        <p class="zd-list__empty">Nenhuma claim encontrada para esse filtro.</p>
       }
     </div>
 
@@ -118,12 +145,14 @@
 
         <div class="zd-detail-grid">
           <div class="zd-usage-box">
-            <h3>Uso no WEB ({{ claim.webUsageCount }})</h3>
-            @if (claim.webUsages.length === 0) {
-              <p class="zd-empty">Nenhum uso direto encontrado no WEB.</p>
+            <h3>Uso no WEB ({{ visibleWebUsages().length }})</h3>
+            @if (visibleWebUsages().length === 0) {
+              <p class="zd-empty">
+                Nenhum uso direto encontrado no WEB{{ effectiveAction() === 'all' ? '.' : ' para esta ação.' }}
+              </p>
             } @else {
               <ul class="zd-usage-list">
-                @for (u of claim.webUsages; track $index) {
+                @for (u of visibleWebUsages(); track $index) {
                   <li>
                     <div class="zd-usage-top">
                       <strong>{{ u.target }}</strong>
@@ -146,12 +175,14 @@
           </div>
 
           <div class="zd-usage-box">
-            <h3>Uso na API ({{ claim.apiUsageCount }})</h3>
-            @if (claim.apiUsages.length === 0) {
-              <p class="zd-empty">Nenhuma RequireClaimPermission direta encontrada na API.</p>
+            <h3>Uso na API ({{ visibleApiUsages().length }})</h3>
+            @if (visibleApiUsages().length === 0) {
+              <p class="zd-empty">
+                Nenhuma RequireClaimPermission direta encontrada na API{{ effectiveAction() === 'all' ? '.' : ' para esta ação.' }}
+              </p>
             } @else {
               <ul class="zd-usage-list">
-                @for (u of claim.apiUsages; track $index) {
+                @for (u of visibleApiUsages(); track $index) {
                   <li>
                     <div class="zd-usage-top">
                       <strong>{{ u.method }} {{ u.route }}</strong>

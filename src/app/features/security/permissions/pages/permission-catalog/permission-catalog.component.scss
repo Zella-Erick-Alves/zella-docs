@@ -77,6 +77,34 @@
   }
 }
 
+.zd-action-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  color: var(--zd-text-secondary);
+  font-size: 0.82rem;
+
+  label {
+    font-weight: 700;
+  }
+
+  select {
+    min-width: 180px;
+    padding: 0.38rem 0.65rem;
+    border: 1px solid var(--zd-border-strong);
+    border-radius: var(--zd-radius-sm);
+    background: var(--zd-bg-subtle);
+    color: var(--zd-text);
+    font: inherit;
+  }
+
+  code {
+    color: var(--zd-accent);
+  }
+}
+
 .zd-pills {
   display: flex;
   flex-wrap: wrap;
@@ -114,6 +142,15 @@
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 0.35rem;
+}
+
+.zd-list__empty {
+  margin: 0;
+  padding: 0.85rem;
+  border: 1px dashed var(--zd-border-strong);
+  border-radius: var(--zd-radius-sm);
+  color: var(--zd-text-muted);
+  font-size: 0.84rem;
 }
 
 .zd-claim-row {
