@@ -334,6 +334,29 @@
     "status": "verified"
   },
   {
+    "id": "page:catalogo-clientes-e-produtos",
+    "title": "Catálogo de clientes, tecnologias e repositórios",
+    "category": "Arquitetura",
+    "kind": "page",
+    "route": "/docs/catalogo-clientes-e-produtos",
+    "summary": "Distribuição de clientes por versão do Smartz, tecnologias, bancos, integrações e repositórios GitHub.",
+    "tags": [
+      "clientes",
+      "tecnologias",
+      "integracoes",
+      "repositorios"
+    ],
+    "headings": [
+      "1. Organização dos repositórios",
+      "Organização Zella-Sistemas",
+      "Organização zella-dev",
+      "2. Ambientes, tecnologias e integrações",
+      "Documentos relacionados"
+    ],
+    "body": "As tecnologias, integrações e associações de clientes abaixo foram fornecidas para este catálogo. As referências de código cobrem o checkout principal ZELLA; confirme os dados dos demais repositórios com os respectivos responsáveis. 1. Organização dos repositórios Organização Zella Sistemas Produto/cliente Repositório ZELLA github.com/Zella Sistemas/ZELLA SAOMARTINHO github.com/Zella Sistemas/SAOMARTINHO SAOMARTINHO HML github.com/Zella Sistemas/SAOMARTINHO HML TEREOS github.com/Zella Sistemas/TEREOS CORBION github.com/Zella Sistemas/CORBION AMAGGI github.com/Zella Sistemas/AMAGGI ZELLA AI github.com/Zella Sistemas/ZELLA AI Organização zella dev Produto/cliente WEB API ADECOAGRO WEB — branch hml/adecoagro API — branch hml/adecoagro ATVOS Repositório não informado Repositório não informado ATVOS UCP Repositório não informado Repositório não informado BEMBRASIL Repositório não informado Repositório não informado 2. Ambientes, tecnologias e integrações O inventário informado agrupa ZELLA e AMAGGI em Smartz 3.0; SAOMARTINHO, TEREOS, CORBION, ADECOAGRO e ATVOS em Smartz 1.0/2.0. Ambiente Versão / tecnologias Banco de dados Recursos e integrações ZELLA Smartz 3.0; Angular 21; .NET 10; Docker; RabbitMQ SQL Server; MongoDB Zeca IA; Checklist; Integrador; DataValid AMAGGI Smartz 3.0; Angular 21; .NET 10 SQL Server; MongoDB Zeca IA; Integrador OPUS SAOMARTINHO Smartz 2.0 com PIMS; Angular 16; .NET 6; Docker SQL Server; MongoDB Microsoft Entra ID; MFA; Integradores SAP e RUMU TEREOS Smartz; Angular 16; .NET 6 SQL Server Checklist; Integrador SAP; DataValid CORBION Smartz; Angular 16; .NET 6 SQL Server Checklist Offline ATVOS Smartz; Angular 16; .NET 6 SQL Server Checklist; Integrador Apisul ATVOS UCP Smartz; Angular 16; .NET 6 SQL Server Integrador Apisul ADECOAGRO Smartz; Angular 16; .NET 6 Oracle; MongoDB Integrador EBS BEMBRASIL Smartz; Angular 16; .NET 6 SQL Server; MongoDB Integrador Senior Documentos relacionados Guia de instalação e execução local Mapa de servidores e ambientes",
+    "status": "partial"
+  },
+  {
     "id": "page:frontend-arquitetura-angular",
     "title": "Arquitetura Frontend Angular",
     "category": "Frontend",
@@ -1008,6 +1031,56 @@
     ],
     "body": "1. Criptografia de Documentos no Windows / IIS (API/deploy/criptografia/) Arquivos anexos e planilhas protegidas (como importação de usuários) utilizam criptografia configurada por CriptografiaDocumentoOptions (validada no startup em DependencyInjectionConfig.cs). Artefatos versionados: Gerenciar CriptografiaDocumentos.ps1, DocumentKeyManagement.psm1, DocumentKeyConsole.psm1, DocumentKeyProvisioningWindows.cs e README.md. Execução no CD: os workflows pipeline prd api.yml e pipeline stg api.yml executam automaticamente Gerenciar CriptografiaDocumentos.ps1 no runner CI ZELLA GERAL usando o segredo SMARTZ DOCUMENTOS PFX SENHA antes de reiniciar o AppPool IIS. 2. Runbooks Operacionais (docs/operations/) Runbook Finalidade Pontos Críticos Registrados deploy importacoes iis sql.md Ativação de importações assíncronas via Hangfire no IIS + SQL Server Importacoes:Hangfire:Habilitado permanece false por padrão; reciclagem de AppPool IIS pode interromper workers (mitigado por lease/heartbeat e ImportacoesReconciliador); exige aplicação prévia das migrations C1/C2 no banco alvo. dashboard transaction reconciliation.md Reconciliação somente leitura de transações de Dashboard no SQL Server Procedimento auditável sem mutação de dados para verificar paridade transacional de dashboards. document ocr.md Operação do gateway de enriquecimento documental via ZELLA AI (DocumentOcr) Controlado por DocumentOcr:Enabled; requer conectividade backchannel da API ao serviço ZELLA AI. pending rollout.md Checklist de pendências manuais/ambiente abertas (registro de 15/10/2026) (1) Confirmar aplicação das migrations de impressão de ticket em SQL Server e Oracle; (2) Validar impressão de bags/paletes e impressora física em ambiente real; (3) Reavaliar avisos antigos de compilação Angular (NG8113, budget e preloading.css).",
     "status": "verified"
+  },
+  {
+    "id": "page:guia-instalacao-clone-web-api",
+    "title": "Guia de instalação e execução local do ZELLA WEB e API",
+    "category": "DevOps",
+    "kind": "page",
+    "route": "/docs/guia-instalacao-clone-web-api",
+    "summary": "Pré-requisitos para clonar o ZELLA no Windows, preparar WEB e API e iniciar os projetos localmente.",
+    "tags": [
+      "instalacao",
+      "setup-local",
+      "web",
+      "api"
+    ],
+    "headings": [
+      "1. Pré-requisitos",
+      "2. Instalar as ferramentas",
+      "3. Clonar o repositório",
+      "4. Preparar e iniciar o WEB",
+      "5. Preparar e iniciar a API",
+      "6. Banco local com Docker e SSMS",
+      "7. Executar os dois projetos",
+      "Documentos relacionados",
+      "Referências oficiais de instalação"
+    ],
+    "body": "1. Pré requisitos Este roteiro considera Windows e o repositório https://github.com/Zella Sistemas/ZELLA. Para clonar, sua conta precisa ter acesso ao repositório. Ferramenta Para que serve Requisito deste checkout Git for Windows Clonar e atualizar o código Instale pelo site oficial do Git. Node.js e npm Instalar dependências e executar o WEB Use Node.js 22 LTS, com versão 22.12 ou superior. O npm é instalado junto com Node.js. O WEB usa Angular 21, compatível com Node 20.19+, 22.12+ ou 24+. .NET SDK Restaurar e executar a API Instale o SDK .NET 10. O API/global.json solicita 10.0.100 e permite versões posteriores da linha de recursos do SDK 10. Docker Desktop Executar dependências em containers, como SQL Server e Testcontainers Instale o Docker Desktop para Windows com backend WSL 2. Habilite virtualização no BIOS/UEFI e instale/atualize o WSL 2 conforme a documentação Docker. SQL Server Management Studio 22 (SSMS) Conectar e administrar uma instância SQL Server Opcional para executar WEB/API; útil para inspecionar o banco. Baixe pelo guia oficial de instalação do SSMS 22. O SSMS é uma ferramenta cliente e não instala o mecanismo do SQL Server. O banco local em container é uma opção separada; o compose do repositório define uma imagem SQL Server 2022. O Docker Desktop atende às dependências containerizadas, mas não substitui as configurações de acesso e conexão exigidas pela API. O WEB está configurado em Angular 21 e seu README registra Node 20 no fluxo de CI. A tabela de compatibilidade do Angular 21 também aceita Node 22.12 ou superior; por isso este guia usa Node 22 LTS. Confira os requisitos atuais de compatibilidade do Angular. Visual Studio completo não é necessário para executar a API pela linha de comando. SSMS 22 usa o Visual Studio Installer para instalar o próprio SSMS; isso não exige instalar a IDE Visual Studio. 2. Instalar as ferramentas 1. Instale Git for Windows e confirme no PowerShell: 2. Instale Node.js 22 LTS pelo site oficial. Feche e reabra o terminal e confirme: 3. Instale o .NET SDK 10 para Windows e confirme: 4. Instale e inicie o Docker Desktop. Para o backend WSL 2, confira a instalação do WSL 2 e depois valide: 5. Se precisar administrar o SQL Server pelo SSMS, baixe e execute vs SSMS.exe. O instalador abre o Visual Studio Installer; selecione os componentes do SQL Server Management Studio e conclua a instalação. 3. Clonar o repositório Abra o PowerShell na pasta em que deseja guardar o código e execute: Se o repositório solicitar autenticação, use o método aprovado pela organização. Não grave tokens ou credenciais na URL do clone. 4. Preparar e iniciar o WEB Em um terminal PowerShell, a partir da raiz do clone: O script debug inicia o Angular na porta 4200. Acesse http://localhost:4200. O alvo da API e as demais opções do ambiente debug vêm dos arquivos em WEB/src/environments/; confirme que a configuração local aponta para a API disponível e não adicione segredos ao repositório. O README do WEB descreve npm ci legacy peer deps como instalação usada no CI. Este procedimento usa npm install force para atender ao fluxo solicitado para setup local. Se o npm alterar package lock.json, descarte essa alteração local antes de atualizar ou enviar mudanças que não façam parte do seu trabalho. 5. Preparar e iniciar a API Abra um segundo terminal PowerShell. A API usa .NET 10 e não depende de Node.js para iniciar. Execute: O perfil de desenvolvimento declara http://localhost:5009. A API depende das configurações locais de banco, autenticação e serviços integrados. Configure esses valores pelos mecanismos locais aprovados pela equipe; não copie segredos de appsettings .json para arquivos versionados ou documentação. O comando dotnet run não executa migrations automaticamente. 6. Banco local com Docker e SSMS O repositório inclui API/docker compose smartz sql.yml, com SQL Server 2022. Se o ambiente local da equipe usar esse compose, inicie o Docker Desktop e, dentro de API, execute: Use as credenciais e parâmetros definidos pelo procedimento local aprovado; não reutilize valores de produção. A API ainda precisa receber sua connection string e demais opções locais por configuração segura. O compose de banco não configura sozinho a API nem cria os dados funcionais necessários. No SSMS, conecte se usando o servidor e a autenticação definidos para o container/ambiente local. A porta e credenciais devem ser obtidas da configuração local vigente, sem assumir valores de outro ambiente. 7. Executar os dois projetos Mantenha os dois terminais abertos: Terminal Diretório Comando Endereço local API ZELLA/API dotnet run project SmartZ.API/SmartZ.API.csproj http://localhost:5009 WEB ZELLA/WEB npm run debug http://localhost:4200 Inicie primeiro a API e os serviços locais necessários; depois inicie o WEB. Se o frontend abrir, mas não carregar dados, confirme a URL configurada no ambiente Angular debug, o estado da API, a connection string local, autenticação e disponibilidade das integrações necessárias. Documentos relacionados Mapa de servidores e ambientes Catálogo de clientes, tecnologias e repositórios Referências oficiais de instalação Node.js para Windows Git for Windows Instalação do .NET no Windows Docker Desktop no Windows Instalação do WSL Instalação do SSMS 22",
+    "status": "partial"
+  },
+  {
+    "id": "page:mapa-servidores-e-ambientes",
+    "title": "Mapa de servidores e ambientes ZELLA",
+    "category": "DevOps",
+    "kind": "page",
+    "route": "/docs/mapa-servidores-e-ambientes",
+    "summary": "Hosts, ambientes, URLs WEB/API, health checks e funções dos servidores Cloud, Poseidon, Hefesto e Hades.",
+    "tags": [
+      "servidores",
+      "ambientes",
+      "infraestrutura"
+    ],
+    "headings": [
+      "1. Mapa de servidores e ambientes",
+      "Cloud — 10.0.1.92",
+      "Poseidon — 192.168.1.109",
+      "Hefesto — 192.168.1.205",
+      "Hades — 192.168.1.201",
+      "Documentos relacionados"
+    ],
+    "body": "Os endereços e associações desta página foram fornecidos para documentação interna. Confirme disponibilidade e ownership com a equipe responsável antes de usar como configuração de deploy. 1. Mapa de servidores e ambientes Cloud — 10.0.1.92 Ambiente Identificador CI WEB API HealthCheck AMAGGI CI AMAGGI STG smartz qas amaggi api qas amaggi HealthCheck PRODUTO — produto api produto HealthCheck SAOMARTINHO CI SAOMARTINHO STG smartz qas saomartinho api qas saomartinho HealthCheck TEREOS CI TEREOS STG smartz qas tereos api qas tereos HealthCheck ZELLA PRD — smartz api HealthCheck ZELLA QAS — smartz qas api qas HealthCheck Poseidon — 192.168.1.109 Ambiente WEB API HealthCheck CORBION http://192.168.1.109:85 http://192.168.1.109:88 HealthCheck Também estão associados a esse servidor os ambientes ATVOS, ATVOS UCP, BEMBRASIL, MBRF e SUZANO; não foram informadas URLs para eles. Hefesto — 192.168.1.205 Servidor de build da organização Zella Sistemas: CI ZELLA BUILD. Hades — 192.168.1.201 Servidor de deploy e build do Zeca IA. Repositório: ZELLA AI. HealthCheck: http://192.168.1.201/health. Documentos relacionados Guia de instalação e execução local Catálogo de clientes, tecnologias e repositórios",
+    "status": "partial"
   },
   {
     "id": "page:qualidade-estrategia-testes",

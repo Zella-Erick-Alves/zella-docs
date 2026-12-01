@@ -56,8 +56,8 @@
     "route": "/docs/devops-ambientes-web-e-api"
   },
   "next": {
-    "id": "qualidade-estrategia-testes",
-    "title": "Estratégia de Testes e Qualidade",
-    "route": "/docs/qualidade-estrategia-testes"
+    "id": "guia-instalacao-clone-web-api",
+    "title": "Guia de instalação e execução local do ZELLA WEB e API",
+    "route": "/docs/guia-instalacao-clone-web-api"
   }
 }

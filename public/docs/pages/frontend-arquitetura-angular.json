@@ -66,9 +66,9 @@
     "seguranca-autenticacao-autorizacao"
   ],
   "prev": {
-    "id": "arquitetura-central-escalation",
-    "title": "Central de Escalation (Arquitetura, Estados e Regras)",
-    "route": "/docs/arquitetura-central-escalation"
+    "id": "catalogo-clientes-e-produtos",
+    "title": "Catálogo de clientes, tecnologias e repositórios",
+    "route": "/docs/catalogo-clientes-e-produtos"
   },
   "next": {
     "id": "frontend-features-catalogo",

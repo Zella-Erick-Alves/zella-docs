@@ -1,0 +1,68 @@
+{
+  "id": "catalogo-clientes-e-produtos",
+  "title": "Catálogo de clientes, tecnologias e repositórios",
+  "section": "arquitetura",
+  "sectionLabel": "Arquitetura",
+  "order": 21,
+  "summary": "Distribuição de clientes por versão do Smartz, tecnologias, bancos, integrações e repositórios GitHub.",
+  "tags": [
+    "clientes",
+    "tecnologias",
+    "integracoes",
+    "repositorios"
+  ],
+  "status": "partial",
+  "audience": "internal",
+  "markdown": "> As tecnologias, integrações e associações de clientes abaixo foram fornecidas para este catálogo. As referências de código cobrem o checkout principal ZELLA; confirme os dados dos demais repositórios com os respectivos responsáveis.\n\n## 1. Organização dos repositórios\n\n### Organização `Zella-Sistemas`\n\n| Produto/cliente | Repositório |\n|---|---|\n| ZELLA | [github.com/Zella-Sistemas/ZELLA](https://github.com/Zella-Sistemas/ZELLA) |\n| SAOMARTINHO | [github.com/Zella-Sistemas/SAOMARTINHO](https://github.com/Zella-Sistemas/SAOMARTINHO) |\n| SAOMARTINHO-HML | [github.com/Zella-Sistemas/SAOMARTINHO-HML](https://github.com/Zella-Sistemas/SAOMARTINHO-HML) |\n| TEREOS | [github.com/Zella-Sistemas/TEREOS](https://github.com/Zella-Sistemas/TEREOS) |\n| CORBION | [github.com/Zella-Sistemas/CORBION](https://github.com/Zella-Sistemas/CORBION) |\n| AMAGGI | [github.com/Zella-Sistemas/AMAGGI](https://github.com/Zella-Sistemas/AMAGGI) |\n| ZELLA-AI | [github.com/Zella-Sistemas/ZELLA-AI](https://github.com/Zella-Sistemas/ZELLA-AI) |\n\n### Organização `zella-dev`\n\n| Produto/cliente | WEB | API |\n|---|---|---|\n| ADECOAGRO | [WEB — branch `hml/adecoagro`](https://github.com/zella-dev/web/tree/hml/adecoagro) | [API — branch `hml/adecoagro`](https://github.com/zella-dev/api/tree/hml/adecoagro) |\n| ATVOS | Repositório não informado | Repositório não informado |\n| ATVOS UCP | Repositório não informado | Repositório não informado |\n| BEMBRASIL | Repositório não informado | Repositório não informado |\n\n## 2. Ambientes, tecnologias e integrações\n\nO inventário informado agrupa ZELLA e AMAGGI em Smartz 3.0; SAOMARTINHO, TEREOS, CORBION, ADECOAGRO e ATVOS em Smartz 1.0/2.0.\n\n| Ambiente | Versão / tecnologias | Banco de dados | Recursos e integrações |\n|---|---|---|---|\n| ZELLA | Smartz 3.0; Angular 21; .NET 10; Docker; RabbitMQ | SQL Server; MongoDB | Zeca IA; Checklist; Integrador; DataValid |\n| AMAGGI | Smartz 3.0; Angular 21; .NET 10 | SQL Server; MongoDB | Zeca IA; Integrador OPUS |\n| SAOMARTINHO | Smartz 2.0 com PIMS; Angular 16; .NET 6; Docker | SQL Server; MongoDB | Microsoft Entra ID; MFA; Integradores SAP e RUMU |\n| TEREOS | Smartz; Angular 16; .NET 6 | SQL Server | Checklist; Integrador SAP; DataValid |\n| CORBION | Smartz; Angular 16; .NET 6 | SQL Server | Checklist Offline |\n| ATVOS | Smartz; Angular 16; .NET 6 | SQL Server | Checklist; Integrador Apisul |\n| ATVOS UCP | Smartz; Angular 16; .NET 6 | SQL Server | Integrador Apisul |\n| ADECOAGRO | Smartz; Angular 16; .NET 6 | Oracle; MongoDB | Integrador EBS |\n| BEMBRASIL | Smartz; Angular 16; .NET 6 | SQL Server; MongoDB | Integrador Senior |\n\n## Documentos relacionados\n\n- [Guia de instalação e execução local](./guia-instalacao-clone-web-api.md)\n- [Mapa de servidores e ambientes](./mapa-servidores-e-ambientes.md)",
+  "toc": [
+    {
+      "id": "1-organizacao-dos-repositorios",
+      "text": "1. Organização dos repositórios",
+      "level": 2
+    },
+    {
+      "id": "organizacao-zella-sistemas",
+      "text": "Organização Zella-Sistemas",
+      "level": 3
+    },
+    {
+      "id": "organizacao-zella-dev",
+      "text": "Organização zella-dev",
+      "level": 3
+    },
+    {
+      "id": "2-ambientes-tecnologias-e-integracoes",
+      "text": "2. Ambientes, tecnologias e integrações",
+      "level": 2
+    },
+    {
+      "id": "documentos-relacionados",
+      "text": "Documentos relacionados",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "../ZELLA/WEB/package.json",
+      "note": "Versão e dependências do WEB ZELLA neste checkout."
+    },
+    {
+      "path": "../ZELLA/API/SmartZ.API/SmartZ.API.csproj",
+      "note": "Target framework e dependências da API ZELLA neste checkout."
+    }
+  ],
+  "related": [
+    "guia-instalacao-clone-web-api",
+    "mapa-servidores-e-ambientes"
+  ],
+  "prev": {
+    "id": "arquitetura-central-escalation",
+    "title": "Central de Escalation (Arquitetura, Estados e Regras)",
+    "route": "/docs/arquitetura-central-escalation"
+  },
+  "next": {
+    "id": "frontend-arquitetura-angular",
+    "title": "Arquitetura Frontend Angular",
+    "route": "/docs/frontend-arquitetura-angular"
+  }
+}

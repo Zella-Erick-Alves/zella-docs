@@ -6,8 +6,8 @@
     "sourceCommit": "8bb9533a6dc21a3b8a33b162a485bfe6b9b999e2",
     "analysisDate": "2026-11-30",
     "portalVersion": "1.0.0",
-    "generatedAt": "2026-12-01T11:22:00.123Z",
-    "pageCount": 48,
+    "generatedAt": "2026-12-01T15:30:58.724Z",
+    "pageCount": 51,
     "diagramCount": 24,
     "moduleCount": 10,
     "adrCount": 16,
@@ -262,6 +262,23 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/arquitetura-central-escalation"
+        },
+        {
+          "id": "catalogo-clientes-e-produtos",
+          "title": "Catálogo de clientes, tecnologias e repositórios",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 21,
+          "summary": "Distribuição de clientes por versão do Smartz, tecnologias, bancos, integrações e repositórios GitHub.",
+          "tags": [
+            "clientes",
+            "tecnologias",
+            "integracoes",
+            "repositorios"
+          ],
+          "status": "partial",
+          "audience": "internal",
+          "route": "/docs/catalogo-clientes-e-produtos"
         }
       ]
     },
@@ -826,6 +843,39 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/devops-criptografia-runbooks"
+        },
+        {
+          "id": "guia-instalacao-clone-web-api",
+          "title": "Guia de instalação e execução local do ZELLA WEB e API",
+          "section": "devops",
+          "sectionLabel": "DevOps",
+          "order": 20,
+          "summary": "Pré-requisitos para clonar o ZELLA no Windows, preparar WEB e API e iniciar os projetos localmente.",
+          "tags": [
+            "instalacao",
+            "setup-local",
+            "web",
+            "api"
+          ],
+          "status": "partial",
+          "audience": "internal",
+          "route": "/docs/guia-instalacao-clone-web-api"
+        },
+        {
+          "id": "mapa-servidores-e-ambientes",
+          "title": "Mapa de servidores e ambientes ZELLA",
+          "section": "devops",
+          "sectionLabel": "DevOps",
+          "order": 21,
+          "summary": "Hosts, ambientes, URLs WEB/API, health checks e funções dos servidores Cloud, Poseidon, Hefesto e Hades.",
+          "tags": [
+            "servidores",
+            "ambientes",
+            "infraestrutura"
+          ],
+          "status": "partial",
+          "audience": "internal",
+          "route": "/docs/mapa-servidores-e-ambientes"
         }
       ]
     },
@@ -1209,6 +1259,23 @@
       "status": "verified",
       "audience": "internal",
       "route": "/docs/arquitetura-central-escalation"
+    },
+    {
+      "id": "catalogo-clientes-e-produtos",
+      "title": "Catálogo de clientes, tecnologias e repositórios",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 21,
+      "summary": "Distribuição de clientes por versão do Smartz, tecnologias, bancos, integrações e repositórios GitHub.",
+      "tags": [
+        "clientes",
+        "tecnologias",
+        "integracoes",
+        "repositorios"
+      ],
+      "status": "partial",
+      "audience": "internal",
+      "route": "/docs/catalogo-clientes-e-produtos"
     },
     {
       "id": "frontend-arquitetura-angular",
@@ -1725,6 +1792,39 @@
       "status": "verified",
       "audience": "internal",
       "route": "/docs/devops-criptografia-runbooks"
+    },
+    {
+      "id": "guia-instalacao-clone-web-api",
+      "title": "Guia de instalação e execução local do ZELLA WEB e API",
+      "section": "devops",
+      "sectionLabel": "DevOps",
+      "order": 20,
+      "summary": "Pré-requisitos para clonar o ZELLA no Windows, preparar WEB e API e iniciar os projetos localmente.",
+      "tags": [
+        "instalacao",
+        "setup-local",
+        "web",
+        "api"
+      ],
+      "status": "partial",
+      "audience": "internal",
+      "route": "/docs/guia-instalacao-clone-web-api"
+    },
+    {
+      "id": "mapa-servidores-e-ambientes",
+      "title": "Mapa de servidores e ambientes ZELLA",
+      "section": "devops",
+      "sectionLabel": "DevOps",
+      "order": 21,
+      "summary": "Hosts, ambientes, URLs WEB/API, health checks e funções dos servidores Cloud, Poseidon, Hefesto e Hades.",
+      "tags": [
+        "servidores",
+        "ambientes",
+        "infraestrutura"
+      ],
+      "status": "partial",
+      "audience": "internal",
+      "route": "/docs/mapa-servidores-e-ambientes"
     },
     {
       "id": "qualidade-estrategia-testes",

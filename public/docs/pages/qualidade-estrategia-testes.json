@@ -62,9 +62,9 @@
     "engenharia-governanca-sdd-agents"
   ],
   "prev": {
-    "id": "devops-criptografia-runbooks",
-    "title": "Criptografia de Documentos e Runbooks Operacionais",
-    "route": "/docs/devops-criptografia-runbooks"
+    "id": "mapa-servidores-e-ambientes",
+    "title": "Mapa de servidores e ambientes ZELLA",
+    "route": "/docs/mapa-servidores-e-ambientes"
   },
   "next": {
     "id": "qualidade-testes-api",

@@ -1,0 +1,68 @@
+{
+  "id": "mapa-servidores-e-ambientes",
+  "title": "Mapa de servidores e ambientes ZELLA",
+  "section": "devops",
+  "sectionLabel": "DevOps",
+  "order": 21,
+  "summary": "Hosts, ambientes, URLs WEB/API, health checks e funções dos servidores Cloud, Poseidon, Hefesto e Hades.",
+  "tags": [
+    "servidores",
+    "ambientes",
+    "infraestrutura"
+  ],
+  "status": "partial",
+  "audience": "internal",
+  "markdown": "> Os endereços e associações desta página foram fornecidos para documentação interna. Confirme disponibilidade e ownership com a equipe responsável antes de usar como configuração de deploy.\n\n## 1. Mapa de servidores e ambientes\n\n### Cloud — `10.0.1.92`\n\n| Ambiente | Identificador CI | WEB | API | HealthCheck |\n|---|---|---|---|---|\n| AMAGGI | `CI-AMAGGI-STG` | [smartz-qas-amaggi](https://smartz-qas-amaggi.zellasistemas.com.br) | [api-qas-amaggi](https://api-qas-amaggi.zellasistemas.com.br) | [HealthCheck](https://api-qas-amaggi.zellasistemas.com.br/api/v1/HealthCheck) |\n| PRODUTO | — | [produto](https://produto.zellasistemas.com.br) | [api-produto](https://api-produto.zellasistemas.com.br) | [HealthCheck](https://api-produto.zellasistemas.com.br/api/v1/HealthCheck) |\n| SAOMARTINHO | `CI-SAOMARTINHO-STG` | [smartz-qas-saomartinho](https://smartz-qas-saomartinho.zellasistemas.com.br) | [api-qas-saomartinho](https://api-qas-saomartinho.zellasistemas.com.br) | [HealthCheck](https://api-qas-saomartinho.zellasistemas.com.br/api/v1/HealthCheck) |\n| TEREOS | `CI-TEREOS-STG` | [smartz-qas-tereos](https://smartz-qas-tereos.zellasistemas.com.br) | [api-qas-tereos](https://api-qas-tereos.zellasistemas.com.br) | [HealthCheck](https://api-qas-tereos.zellasistemas.com.br/api/v1/HealthCheck) |\n| ZELLA PRD | — | [smartz](https://smartz.zellasistemas.com.br) | [api](https://api.zellasistemas.com.br) | [HealthCheck](https://api.zellasistemas.com.br/api/v1/HealthCheck) |\n| ZELLA QAS | — | [smartz-qas](https://smartz-qas.zellasistemas.com.br) | [api-qas](https://api-qas.zellasistemas.com.br) | [HealthCheck](https://api-qas.zellasistemas.com.br/api/v1/HealthCheck) |\n\n### Poseidon — `192.168.1.109`\n\n| Ambiente | WEB | API | HealthCheck |\n|---|---|---|---|\n| CORBION | [http://192.168.1.109:85](http://192.168.1.109:85) | [http://192.168.1.109:88](http://192.168.1.109:88) | [HealthCheck](http://192.168.1.109:88/api/v1/HealthCheck) |\n\nTambém estão associados a esse servidor os ambientes ATVOS, ATVOS UCP, BEMBRASIL, MBRF e SUZANO; não foram informadas URLs para eles.\n\n### Hefesto — `192.168.1.205`\n\nServidor de build da organização Zella-Sistemas: `CI-ZELLA-BUILD`.\n\n### Hades — `192.168.1.201`\n\nServidor de deploy e build do Zeca IA. Repositório: [ZELLA-AI](https://github.com/Zella-Sistemas/ZELLA-AI). HealthCheck: [http://192.168.1.201/health](http://192.168.1.201/health).\n\n## Documentos relacionados\n\n- [Guia de instalação e execução local](./guia-instalacao-clone-web-api.md)\n- [Catálogo de clientes, tecnologias e repositórios](./catalogo-clientes-e-produtos.md)",
+  "toc": [
+    {
+      "id": "1-mapa-de-servidores-e-ambientes",
+      "text": "1. Mapa de servidores e ambientes",
+      "level": 2
+    },
+    {
+      "id": "cloud-100192",
+      "text": "Cloud — 10.0.1.92",
+      "level": 3
+    },
+    {
+      "id": "poseidon-1921681109",
+      "text": "Poseidon — 192.168.1.109",
+      "level": 3
+    },
+    {
+      "id": "hefesto-1921681205",
+      "text": "Hefesto — 192.168.1.205",
+      "level": 3
+    },
+    {
+      "id": "hades-1921681201",
+      "text": "Hades — 192.168.1.201",
+      "level": 3
+    },
+    {
+      "id": "documentos-relacionados",
+      "text": "Documentos relacionados",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "../ZELLA/.github/workflows/",
+      "note": "Referência do repositório para workflows; o mapeamento operacional foi informado pelo usuário e as URLs não foram testadas nesta documentação."
+    }
+  ],
+  "related": [
+    "guia-instalacao-clone-web-api",
+    "catalogo-clientes-e-produtos"
+  ],
+  "prev": {
+    "id": "guia-instalacao-clone-web-api",
+    "title": "Guia de instalação e execução local do ZELLA WEB e API",
+    "route": "/docs/guia-instalacao-clone-web-api"
+  },
+  "next": {
+    "id": "qualidade-estrategia-testes",
+    "title": "Estratégia de Testes e Qualidade",
+    "route": "/docs/qualidade-estrategia-testes"
+  }
+}
