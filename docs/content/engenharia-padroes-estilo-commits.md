@@ -15,6 +15,8 @@ audience: internal
 sources:
   - path: WEB/.commitlintrc.cjs
     note: Regra real de commitlint exigindo prefixo SMZ-NNN ou ZIA-NNN
+  - path: WEB/.husky/commit-msg
+    note: Hook Git que executa commitlint sobre a mensagem do commit
   - path: WEB/src/styles.scss
     note: Entrypoint de estilos PrimeNG 21, PrimeFlex 4, dark-theme e high-contrast
   - path: WEB/src/styles/core/_variables.scss
@@ -97,17 +99,55 @@ export class ExemploListarComponent {
 
 ## 3. Padrão de Commits e Hooks (`WEB/.commitlintrc.cjs`)
 
-O repositório `ZELLA` utiliza **Husky**, **`lint-staged`** e **`@commitlint/cli`** com uma regra própria de equipe (validada via `header-match-team-pattern`):
+O repositório `ZELLA` utiliza **Husky** e **`@commitlint/cli`** para validar a mensagem no hook Git `WEB/.husky/commit-msg`. O hook chama `commitlint --edit` para analisar a mensagem do commit; se o cabeçalho não corresponder à regra, o commit é rejeitado.
+
+A regra `header-match-team-pattern`, configurada em `WEB/.commitlintrc.cjs`, exige este formato:
 
 ```text
-Formato obrigatório: /^((?:SMZ|ZIA)-\d+):\s(.+)$/
+^(?:SMZ|ZIA)-\d+: .+$
 ```
+
+Use o identificador da tarefa (`SMZ` ou `ZIA`), seguido de hífen e um ou mais dígitos, dois-pontos, um espaço e uma descrição não vazia. O padrão não exige um tipo Conventional Commit como `feat` ou `fix`.
 
 | Exemplo | Situação |
 |---|---|
 | `SMZ-1420: Corrige validação de tolerância na ordem de pesagem` | **Válido** |
 | `ZIA-318: Ajusta bridge postMessage do iframe ZECA` | **Válido** |
 | `feat: adiciona tela de agendamento` | **Rejeitado pelo commitlint** (ausência do código `SMZ-` ou `ZIA-`) |
+| `SMZ-1420 Corrige validação` | **Rejeitado pelo commitlint** (faltam os dois-pontos e o espaço exigidos) |
+| `ZIA-318:` sem descrição após o espaço obrigatório | **Rejeitado pelo commitlint** (descrição vazia) |
+
+## 4. Fluxo Básico de Trabalho com Git
+
+Comece atualizando `stg` e crie uma branch de trabalho a partir dela. Use o código da tarefa no nome da branch para facilitar a identificação:
+
+```bash
+git switch stg
+git pull origin stg
+git switch -c feature/SMZ-1420-ajusta-tolerancia
+```
+
+Implemente e salve suas alterações. Antes de incorporar atualizações recentes de `stg`, guarde o trabalho local, atualize a branch atual com `stg` e reaplique as alterações guardadas:
+
+```bash
+git stash
+git pull origin stg
+git stash pop
+```
+
+Se houver conflitos após o `pull` ou o `stash pop`, resolva-os nos arquivos afetados e confira o resultado. Arquivos novos ainda não rastreados não entram no `git stash` padrão; para incluí-los, use `git stash -u`.
+
+Depois de revisar os arquivos alterados, prepare todos eles para o commit, registre o conjunto em um commit com a mensagem no formato exigido e publique a branch de trabalho no remoto:
+
+```bash
+git add .
+git commit -m "SMZ-1420: Ajusta tolerância da ordem de pesagem"
+git push -u origin feature/SMZ-1420-ajusta-tolerancia
+```
+
+`git add .` prepara as alterações do diretório atual para inclusão no commit; `git commit` registra esse conjunto no histórico local, e o hook valida a mensagem. `git push` envia a branch e seus commits para `origin`, onde ela pode ser revisada. Confira com `git status` se todos os arquivos esperados foram incluídos antes de finalizar.
+
+Como o trabalho foi criado em uma branch própria, publique essa branch para revisão. `git push origin stg` envia a branch local chamada `stg`; use esse comando somente quando a intenção e o fluxo da equipe forem publicar diretamente nela.
 
 ### Regras Adicionais de Clean Code (`.agents/rules/workspace-rules.md`)
 
