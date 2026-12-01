@@ -51,9 +51,9 @@
     "integracoes-importacoes-planilhas"
   ],
   "prev": {
-    "id": "devops-appsettings-ci-validacoes",
-    "title": "Guia de appsettings, CI/CD e Validações",
-    "route": "/docs/devops-appsettings-ci-validacoes"
+    "id": "devops-ambientes-web-e-api",
+    "title": "Ambientes e Configurações (WEB, API e Precedência)",
+    "route": "/docs/devops-ambientes-web-e-api"
   },
   "next": {
     "id": "qualidade-estrategia-testes",

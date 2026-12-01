@@ -1,0 +1,174 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Catálogo de Ambientes e Configurações (WEB × API)</h1>
+    <p>
+      Inventário sanitizado extraído do <code>ZELLA</code>. Nenhum segredo, senha ou token real é
+      armazenado no portal. Consulte a documentação editorial completa em
+      <a routerLink="/docs/devops-ambientes-web-e-api">Ambientes e Configurações</a>.
+    </p>
+
+    <div class="zd-toolbar">
+      <div class="zd-search-field">
+        <zd-icon name="search" [size]="15" />
+        <input
+          type="search"
+          placeholder="Filtrar por chave, seção ou categoria (ex.: urlAPI, Serilog, DocumentOcr)..."
+          [value]="query()"
+          (input)="onQuery($event)"
+          aria-label="Filtrar configurações"
+        />
+      </div>
+
+      <div class="zd-pills" role="tablist" aria-label="Categorias de configuração">
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="activeTab() === 'web'"
+          (click)="activeTab.set('web')"
+        >
+          WEB Environments ({{ webCatalog()?.summary?.totalKeys ?? 0 }})
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="activeTab() === 'api'"
+          (click)="activeTab.set('api')"
+        >
+          API AppSettings ({{ apiCatalog()?.summary?.totalKeys ?? 0 }})
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="activeTab() === 'options'"
+          (click)="activeTab.set('options')"
+        >
+          Classes Options ({{ apiCatalog()?.summary?.optionsClassCount ?? 0 }})
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="activeTab() === 'matrix'"
+          (click)="activeTab.set('matrix')"
+        >
+          Matriz de Ambientes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  @if (activeTab() === 'web') {
+    <div class="zd-table-wrap">
+      <table class="zd-table">
+        <thead>
+          <tr>
+            <th>Chave</th>
+            <th>Tipo / Entrega</th>
+            <th>Sensibilidade</th>
+            <th>Responsabilidade</th>
+            <th>Overrides</th>
+            <th>Consumidores</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of filteredWebKeys(); track item.id) {
+            <tr>
+              <td><code>{{ item.key }}</code></td>
+              <td>{{ item.type }} · <span class="zd-tag">{{ item.delivery }}</span></td>
+              <td>
+                <span class="zd-badge" [class.zd-badge--warn]="item.sensitivity === 'sensitive'">
+                  {{ item.sensitivity === 'sensitive' ? 'Sensível (Bundle)' : 'Pública' }}
+                </span>
+              </td>
+              <td>{{ item.responsibility }}</td>
+              <td>{{ item.overriddenIn.length > 0 ? item.overriddenIn.join(', ') : 'Apenas common' }}</td>
+              <td>{{ item.consumerCount }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (activeTab() === 'api') {
+    <div class="zd-table-wrap">
+      <table class="zd-table">
+        <thead>
+          <tr>
+            <th>Chave</th>
+            <th>Categoria</th>
+            <th>Tipo</th>
+            <th>Sensibilidade</th>
+            <th>Ambientes presentes</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of filteredApiKeys(); track item.id) {
+            <tr>
+              <td><code>{{ item.key }}</code></td>
+              <td>{{ item.category }}</td>
+              <td><code>{{ item.type }}</code></td>
+              <td>
+                <span class="zd-badge" [class.zd-badge--warn]="item.sensitivity === 'sensitive'">
+                  {{ item.sensitivity === 'sensitive' ? 'Segredo (Sanitizado)' : 'Configuração' }}
+                </span>
+              </td>
+              <td>{{ item.environments.join(', ') }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (activeTab() === 'options' && apiCatalog(); as api) {
+    <div class="zd-table-wrap">
+      <table class="zd-table">
+        <thead>
+          <tr>
+            <th>Classe</th>
+            <th>Seção</th>
+            <th>Arquivo no ZELLA</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (opt of api.optionsClasses; track opt.file) {
+            <tr>
+              <td><code>{{ opt.className }}</code></td>
+              <td><code>{{ opt.section ?? 'Dinâmica / DI' }}</code></td>
+              <td><code>{{ opt.file }}</code></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (activeTab() === 'matrix') {
+    <div class="zd-table-wrap">
+      <table class="zd-table">
+        <thead>
+          <tr>
+            <th>Ambiente</th>
+            <th>WEB</th>
+            <th>API</th>
+            <th>Banco</th>
+            <th>Autenticação</th>
+            <th>Observações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of matrixRows(); track row.environment) {
+            <tr>
+              <td><strong>{{ row.environment }}</strong></td>
+              <td><code>{{ row.webConfig }}</code></td>
+              <td><code>{{ row.apiConfig }}</code></td>
+              <td>{{ row.database }}</td>
+              <td>{{ row.authMode }}</td>
+              <td>{{ row.notes }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

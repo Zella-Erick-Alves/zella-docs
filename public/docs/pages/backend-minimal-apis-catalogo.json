@@ -1,0 +1,93 @@
+{
+  "id": "backend-minimal-apis-catalogo",
+  "title": "Minimal APIs — Implementação, Contratos e Guia",
+  "section": "backend",
+  "sectionLabel": "Backend",
+  "order": 5,
+  "summary": "Auditoria técnica das 1.430 operações Minimal API em 199 arquivos da SmartZ.API, padrão EndpointBase, binding, respostas HTTP/ProblemDetails, autorização, OpenAPI e guia de criação.",
+  "tags": [
+    "minimal-apis",
+    "endpoints",
+    "endpoint-base",
+    "problemdetails",
+    "openapi"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Visão geral na ZELLA\n\nA `SmartZ.API` adota **ASP.NET Core Minimal APIs** como padrão exclusivo de exposição HTTP: foram auditadas **1.430 rotas** distribuídas em **199 arquivos** sob `API/SmartZ.API/Endpoints/` (organizados em 13 subpastas de domínio + `RelatoriosEndpoints.cs`).\n\n> [!NOTE]\n> **Coexistência com Controllers MVC:** embora `Program.cs` mantenha `app.MapControllers()`, a auditoria confirmou **0 Controllers MVC** na solução (`API/SmartZ.API/Controllers/CodigoExecucao.cs` é apenas uma classe utilitária, não um `ControllerBase`).\n\n## Organização e registro de rotas\n\nO registro ocorre em `Program.cs` via `app.MapEndpoints()`, que delega para `EndpointsConfig.cs` e `EndpointModuleExtensions.cs`:\n\n- **Módulos registrados (14 grupos):** `Importacoes` (condicional a `TipoBanco == \"sqlserver\"`), `Balanca`, `Processos`, `Dashboards`, `Relatorios`, `Logistica`, `Documentos`, `Integracao`, `Configuracao`, `Organizacao`, `IA`, `Observability`, `Frota` e `Sistema`.\n- **Route Groups e versionamento:** cada arquivo herda de `EndpointBase` e abre um grupo versionado via `app.MapGroup(\"/api/v1/<Recurso>\").RequireAuthorization()`. Rotas evoluídas utilizam `/api/v2/` (ex.: `IntegraAgendamentoV2Endpoints`, `AgendamentoHistoricoEndpoints`, `AutorizacaoAgendamentoEndpoints`).\n- **Segurança por operação:** sobre o grupo autenticado, cada endpoint declara claims via `.RequireClaimPermission(\"Recurso\", \"Acao\")` (ou operador OR com tuplas adicionais) ou `.AllowAnonymous()` quando público (login, health, autoatendimento).\n\n## Binding de parâmetros e contratos HTTP\n\nNas Minimal APIs da ZELLA, o ASP.NET Core injeta automaticamente:\n\n- **Parâmetros de rota e query:** `Guid id`, `[FromQuery] int? pagina`, enums com valor padrão (`RecursoSistema`, `TipoOperacao`, `TipoFluxo`).\n- **Corpo JSON:** `[FromBody]` ou binding implícito em `POST`/`PUT`.\n- **Serviços via DI:** `IMediator`, `IUsuarioAPI`, `INotificador`, `IStringLocalizer<SharedResources>`, `HttpContext` e `CancellationToken`.\n\n### Relação com o ADR de Contratos CQRS (`PROPOSED`)\n\nNa implementação atual (`VERIFIED`), grande parte dos endpoints faz binding **diretamente para o Command** (ex.: `AtualizarFuncionalidadeEstabelecimentoCommand command`) e preenche `EstabelecimentoId` / `UsuarioId` antes de `mediator.Send(command, cancellationToken)`. A separação estrita entre Request DTO HTTP e Command de Application faz parte da proposta `ADR-PROP-ARQ-CQRS-CONTRACTS`, ainda **não aprovada nem aplicada de forma generalizada**.\n\n## Result de Application vs Resposta HTTP\n\n| Camada | Tipo / Mecanismo | Responsabilidade |\n| --- | --- | --- |\n| Application | Retorno tipado do Handler + `INotificador` | Executa o caso de uso e registra inconsistências de negócio sem conhecer HTTP. |\n| Endpoint (`EndpointBase`) | `Resultado(dados, notificador)`, `Aceito(...)`, `Ausente(...)`, `Paginado(...)` | Converte o resultado de Application em `TypedResults.Ok<EndpointEnvelope<T>>` (`{ dados, notificacoes }`), `202 Accepted`, `400 Bad Request` ou `404 Not Found`. |\n| Pipeline Global | `ApiExceptionHandler` + `AddProblemDetails` | Converte `ValidationException`, `UnauthorizedAccessException` e falhas inesperadas em RFC 7807 `ProblemDetails` enriquecido com `traceId` e `X-Correlation-ID`. |\n\n## OpenAPI, Swagger e Scalar\n\nA especificação OpenAPI é configurada em `API/SmartZ.API/Configuration/SwaggerConfig.cs` com `BearerAndHeadersOperationFilter`, agrupando automaticamente os endpoints Minimal API por tags/rotas e expondo a interface interativa (Swagger/Scalar).\n\n## Guia prático: como criar um novo endpoint Minimal API\n\n1. Escolha a pasta de domínio correta em `API/SmartZ.API/Endpoints/<Modulo>/` e crie uma classe `public sealed class <Recurso>Endpoints : EndpointBase`.\n2. Crie um método estático `Map<Recurso>Endpoints(WebApplication app)` com `app.MapGroup(\"/api/v1/<Recurso>\").RequireAuthorization()`.\n3. Receba `IMediator`, `IUsuarioAPI`, `INotificador` e `CancellationToken` nos delegates; **nunca** acesse `SmartZDbContext` ou repositórios diretamente no endpoint.\n4. Aplique `.RequireClaimPermission(\"<Claim>\", \"<Acao>\")` alinhado à matriz em [Claims e Permissões](/docs/seguranca-claims-permissoes).\n5. Retorne respostas via helpers de `EndpointBase` (`Resultado`, `Aceito`, `Ausente`, `Paginado`) ou `ApiProblemResults`.\n6. Registre a chamada em `EndpointModuleExtensions.cs` dentro do módulo correspondente.\n7. Escreva testes unitários/integração e execute `npm run docs:api:scan` no ZELLA-DOCS.",
+  "toc": [
+    {
+      "id": "visao-geral-na-zella",
+      "text": "Visão geral na ZELLA",
+      "level": 2
+    },
+    {
+      "id": "organizacao-e-registro-de-rotas",
+      "text": "Organização e registro de rotas",
+      "level": 2
+    },
+    {
+      "id": "binding-de-parametros-e-contratos-http",
+      "text": "Binding de parâmetros e contratos HTTP",
+      "level": 2
+    },
+    {
+      "id": "relacao-com-o-adr-de-contratos-cqrs-proposed",
+      "text": "Relação com o ADR de Contratos CQRS (PROPOSED)",
+      "level": 3
+    },
+    {
+      "id": "result-de-application-vs-resposta-http",
+      "text": "Result de Application vs Resposta HTTP",
+      "level": 2
+    },
+    {
+      "id": "openapi-swagger-e-scalar",
+      "text": "OpenAPI, Swagger e Scalar",
+      "level": 2
+    },
+    {
+      "id": "guia-pratico-como-criar-um-novo-endpoint-minimal-api",
+      "text": "Guia prático: como criar um novo endpoint Minimal API",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "API/SmartZ.API/Configuration/EndpointsConfig.cs",
+      "symbol": "EndpointsConfig.MapEndpoints",
+      "note": "Ponto de entrada único que registra os 14 módulos de endpoints Minimal API"
+    },
+    {
+      "path": "API/SmartZ.API/Configuration/EndpointModuleExtensions.cs",
+      "symbol": "EndpointModuleExtensions",
+      "note": "Métodos de extensão por domínio (MapBalancaEndpoints, MapConfiguracaoEndpoints, etc.)"
+    },
+    {
+      "path": "API/SmartZ.API/Endpoints/EndpointBase.cs",
+      "symbol": "EndpointBase",
+      "note": "Helpers padronizados de resposta (Resultado, Aceito, Ausente, Falha, Paginado, EndpointEnvelope)"
+    },
+    {
+      "path": "API/SmartZ.API/Middleware/ApiExceptionHandler.cs",
+      "symbol": "ApiExceptionHandler",
+      "note": "Conversão global de exceções e ValidationException para RFC 7807 ProblemDetails"
+    }
+  ],
+  "related": [
+    "backend-smartz-api",
+    "backend-smartz-mediator-pipeline",
+    "backend-transacoes-unit-of-work",
+    "arquitetura-classes-base-toasts-endpoints"
+  ],
+  "prev": {
+    "id": "backend-cqrs-conceito-e-pratica",
+    "title": "CQRS na Teoria e na Prática da ZELLA",
+    "route": "/docs/backend-cqrs-conceito-e-pratica"
+  },
+  "next": {
+    "id": "backend-regras-calculos-dominio",
+    "title": "Motor de Regras e Cálculos de Domínio (SmartZ.Domain)",
+    "route": "/docs/backend-regras-calculos-dominio"
+  }
+}

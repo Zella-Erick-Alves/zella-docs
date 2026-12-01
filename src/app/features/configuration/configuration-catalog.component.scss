@@ -1,0 +1,124 @@
+.zd-page {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.zd-page__header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+    color: var(--zd-text-muted);
+    max-width: 78ch;
+  }
+}
+
+.zd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zd-search-field {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--zd-bg-subtle);
+  border: 1px solid var(--zd-border-strong);
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem;
+
+  input {
+    border: 0;
+    background: transparent;
+    color: var(--zd-text);
+    width: 100%;
+    outline: none;
+    font-size: 0.9rem;
+  }
+}
+
+.zd-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.zd-pill {
+  border: 1px solid var(--zd-border);
+  background: var(--zd-bg-subtle);
+  color: var(--zd-text-muted);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &--active {
+    background: var(--zd-accent);
+    color: #fff;
+    border-color: var(--zd-accent);
+  }
+}
+
+.zd-table-wrap {
+  background: var(--zd-bg-subtle);
+  border: 1px solid var(--zd-border-strong);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.zd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+
+  th,
+  td {
+    padding: 0.7rem 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--zd-border);
+    vertical-align: top;
+    word-break: break-word;
+  }
+
+  th {
+    background: var(--zd-bg);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--zd-text-muted);
+  }
+}
+
+.zd-tag {
+  font-size: 0.75rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  background: var(--zd-bg);
+}
+
+.zd-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--zd-bg);
+  color: var(--zd-text);
+
+  &--warn {
+    background: rgba(234, 88, 12, 0.15);
+    color: #ea580c;
+  }
+}

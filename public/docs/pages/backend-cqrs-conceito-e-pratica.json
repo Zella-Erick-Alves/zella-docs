@@ -80,8 +80,8 @@
     "route": "/docs/backend-domain-data"
   },
   "next": {
-    "id": "backend-regras-calculos-dominio",
-    "title": "Motor de Regras e Cálculos de Domínio (SmartZ.Domain)",
-    "route": "/docs/backend-regras-calculos-dominio"
+    "id": "backend-minimal-apis-catalogo",
+    "title": "Minimal APIs — Implementação, Contratos e Guia",
+    "route": "/docs/backend-minimal-apis-catalogo"
   }
 }

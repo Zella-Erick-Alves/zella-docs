@@ -148,6 +148,42 @@
           <zd-icon name="alert" [size]="15" />
           <span>Divergências de Segurança</span>
         </a>
+        <a
+          routerLink="/configuracoes/catalogo"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="terminal" [size]="15" />
+          <span>Ambientes & Configs</span>
+        </a>
+        <a
+          routerLink="/modulos/modularizacao"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="boxes" [size]="15" />
+          <span>Modularização</span>
+        </a>
+        <a
+          routerLink="/modulos/central-escalation"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="activity" [size]="15" />
+          <span>Central de Escalation</span>
+        </a>
+        <a
+          routerLink="/integracoes/catalogo"
+          routerLinkActive="zd-nav-link--active"
+          class="zd-nav-link zd-nav-link--root"
+          (click)="closeMobileNav()"
+        >
+          <zd-icon name="cpu" [size]="15" />
+          <span>Integrações & Pipeline</span>
+        </a>
       </div>
 
       @for (section of sections(); track section.key) {

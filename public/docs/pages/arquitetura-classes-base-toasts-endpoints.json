@@ -90,8 +90,8 @@
     "route": "/docs/arquitetura-funcionalidades-estabelecimento"
   },
   "next": {
-    "id": "arquitetura-fluxos-negocio-pims",
-    "title": "Fluxos de Negócio por Tipo de Fluxo (PIMS e Processos)",
-    "route": "/docs/arquitetura-fluxos-negocio-pims"
+    "id": "arquitetura-interceptors-guards-middlewares",
+    "title": "Interceptors, Guards, Middlewares e Filters (WEB e API)",
+    "route": "/docs/arquitetura-interceptors-guards-middlewares"
   }
 }

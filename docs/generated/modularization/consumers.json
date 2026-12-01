@@ -1,0 +1,410 @@
+{
+  "generatedAt": "2026-12-01T11:09:23.799Z",
+  "consumers": [
+    {
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/AbrirOrdemPesagem/AbrirOrdemPesagemCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/EditarOrdemPesagem/EditarOrdemPesagemCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/RegistrarPesosOrdemPesagem/RegistrarPesosOrdemPesagemCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagemFerroviarias/Commands/AbrirOrdemPesagemFerroviaria/AbrirOrdemPesagemFerroviariaCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagemFerroviarias/Tolflux/TolfluxAcessoOrdem.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Checklists/Integracao/Commands/EnviarCancelamentoChecklist/EnviarCancelamentoChecklistCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Checklists/Integracao/Commands/EnviarChecklistAgendamento/EnviarChecklistAgendamentoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Checklists/Integracao/Commands/ReenviarChecklistAgendamento/ReenviarChecklistAgendamentoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Checklists/Integracao/Queries/ObterChecklistPorAgendamento/ObterChecklistPorAgendamentoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Checklists/Integracao/Queries/ObterRespostaChecklist/ObterRespostaChecklistQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Checklists/Integracao/Queries/ObterResultadoChecklist/ObterResultadoChecklistQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Checklists/Integracao/Queries/ObterVolumeChecklist/ObterVolumeChecklistQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/CatalogoIntegracoes.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Commands/AlterarHabilitacaoIntegracao/AlterarHabilitacaoIntegracaoCommand.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Commands/AlterarHabilitacaoIntegracao/AlterarHabilitacaoIntegracaoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Models/HistoricoIntegracaoResult.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Models/IntegracaoCentralResult.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Queries/ListarIntegracoes/ListarIntegracoesQuery.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Queries/ListarIntegracoes/ListarIntegracoesQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Queries/ObterHistoricoIntegracao/ObterHistoricoIntegracaoQuery.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Queries/ObterHistoricoIntegracao/ObterHistoricoIntegracaoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Queries/VerificarIntegracaoHabilitada/VerificarIntegracaoHabilitadaQuery.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/CentralIntegracoes/Queries/VerificarIntegracaoHabilitada/VerificarIntegracaoHabilitadaQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/FuncionalidadesEstabelecimento/Commands/AtualizarFuncionalidadeEstabelecimento/AtualizarFuncionalidadeEstabelecimentoCommand.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/FuncionalidadesEstabelecimento/Commands/AtualizarFuncionalidadeEstabelecimento/AtualizarFuncionalidadeEstabelecimentoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/FuncionalidadesEstabelecimento/Commands/AtualizarFuncionalidadeEstabelecimento/AtualizarFuncionalidadeEstabelecimentoCommandValidator.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/FuncionalidadesEstabelecimento/Commands/AtualizarFuncionalidadesEstabelecimento/AtualizarFuncionalidadesEstabelecimentoCommand.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/FuncionalidadesEstabelecimento/Commands/AtualizarFuncionalidadesEstabelecimento/AtualizarFuncionalidadesEstabelecimentoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/FuncionalidadesEstabelecimento/Queries/ObterFuncionalidadesEstabelecimento/ObterFuncionalidadesEstabelecimentoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/Logs/ChecklistAgendamento/Queries/ObterLogChecklistAgendamentoPorId/ObterLogChecklistAgendamentoPorIdQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/Logs/ChecklistAgendamento/Queries/ObterLogChecklistAgendamentoPorPesquisa/ObterLogChecklistAgendamentoPorPesquisaQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/Logs/ChecklistAgendamento/Queries/ObterTodosLogChecklistAgendamento/ObterTodosLogChecklistAgendamentoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Configuracao/Logs/Tecnico/Queries/Monitoramento/ListarLogsTolfluxQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Frota/Integracao/Commands/CriarEventoCadastroFrota/CriarEventoCadastroFrotaSaomartinhoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Frota/Integracao/Commands/ProcessarCadastrosFrotaSaomartinhoPendentes/ProcessarCadastrosFrotaSaomartinhoPendentesCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/CockpitInsumos/Queries/ListarCockpitInsumos/ListarCockpitInsumosQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/CockpitInsumos/Queries/ObterCockpitInsumosPorCodigo/ObterCockpitInsumosPorCodigoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/CockpitMilho/Queries/ListarCockpitMilho/ListarCockpitMilhoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/CockpitMilho/Queries/ObterPesagemMigo/ObterPesagemMigoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/MateriaisSap/Commands/UpsertMateriaisSap/UpsertMateriaisSapCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/NfeAgendamento/Commands/ReceberNfeAgendamento/ReceberNfeAgendamentoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/OrdemPesagem/Queries/ObterOrdemPesagemIntegrada/ObterOrdemPesagemIntegradaQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/Rumo/Commands/CriarEventoRumo/CriarEventoRumoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/Rumo/Commands/ProcessarEventosRumoPendentes/ProcessarEventosRumoPendentesCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/Rumo/Queries/ListarLogsRumo/ListarLogsRumoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/Rumo/Queries/ObterLogRumo/ObterLogRumoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Commands/CriarSolicitacaoFaturamentoSap/CriarSolicitacaoFaturamentoSapCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Commands/ProcessarFaturamentoFerroviarioSap/ProcessarFaturamentoFerroviarioSapCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Commands/ProcessarOutboxFaturamentoFerroviarioSap/ProcessarOutboxFaturamentoFerroviarioSapCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Commands/ProcessarOutboxFaturamentoSap/ProcessarOutboxFaturamentoSapCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Commands/ReconciliarFaturamentoSapPorOv/ReconciliarFaturamentoSapPorOvCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Commands/ReenviarFaturamentoSap/ReenviarFaturamentoSapCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Commands/ReenviarFaturamentoSapPorOv/ReenviarFaturamentoSapPorOvCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Commands/TransmitirSimulacaoTecnicaFaturamentoSap/TransmitirSimulacaoTecnicaFaturamentoSapCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Models/DiagnosticoFaturamentoFerroviarioResult.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Queries/AvaliarElegibilidadeReenvioFaturamentoSap/AvaliarElegibilidadeReenvioFaturamentoSapQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Queries/DiagnosticarFaturamentoFerroviario/DiagnosticarFaturamentoFerroviarioQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Queries/ListarEnviosFaturamentoSapPorOv/ListarEnviosFaturamentoSapPorOvQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Queries/ListarLogsFaturamentoSap/ListarLogsFaturamentoSapQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Queries/ListarLogsFaturamentoSapFerroviario/ListarLogsFaturamentoSapFerroviarioQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Queries/ListarLogsFaturamentoSapPorOv/ListarLogsFaturamentoSapPorOvQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Queries/ObterTentativasFaturamentoSap/ObterTentativasFaturamentoSapQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Integracao/SapFaturamento/Queries/PrevisualizarFaturamentoSap/PrevisualizarFaturamentoSapQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Logistica/Agendamentos/Commands/ConfirmarAgendamento/ConfirmarAgendamentoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Logistica/Agendamentos/Commands/ConfirmarAgendamentosEmMassa/ConfirmarAgendamentosEmMassaCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Logistica/Agendamentos/Commands/CriarAgendamento/CriarAgendamentoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Logistica/Eventos/Commands/TratarEvento/TratarEventoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Logistica/FluxosProcesso/Commands/ExecutarFluxoProcesso/ExecutarFluxoProcessoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Logistica/FluxosProcesso/Commands/ExecutarFluxoProcessoBidirecional/ExecutarFluxoProcessoBidirecionalCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Logistica/FluxosProcesso/Handlers/FluxoProcessoHandlerSupport.cs",
+      "layer": "API/Application",
+      "mechanism": "FuncionalidadesEstabelecimento"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Logistica/Kanban/Queries/ObterItensKanban/ObterItensKanbanQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Commands/ConsultarChecklistVagao/ConsultarChecklistVagaoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Commands/ProcessarChecklistsVagaoPendentes/ProcessarChecklistsVagaoPendentesCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Commands/ProcessarReenviosChecklistVagao/ProcessarReenviosChecklistVagaoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Commands/ReconciliarChecklistsVagaoSemVinculo/ReconciliarChecklistsVagaoSemVinculoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Commands/ReconciliarChecklistVagao/ReconciliarChecklistVagaoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Commands/ReprocessarChecklistVagao/ReprocessarChecklistVagaoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Commands/SolicitarChecklistVagao/SolicitarChecklistVagaoCommandHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Queries/ListarLogsChecklistVagao/ListarLogsChecklistVagaoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Queries/ListarOperacoesChecklistVagaoCandidatas/ListarOperacoesChecklistVagaoCandidatasQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    },
+    {
+      "file": "API/SmartZ.Application/Features/Processos/ChecklistsVagao/Queries/ObterRelatorioChecklistVagao/ObterRelatorioChecklistVagaoQueryHandler.cs",
+      "layer": "API/Application",
+      "mechanism": "CentralIntegracoes"
+    }
+  ]
+}

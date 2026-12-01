@@ -1,0 +1,608 @@
+{
+  "generatedAt": "2026-12-01T11:13:16.163Z",
+  "summary": {
+    "totalIntegrations": 17,
+    "activeInCode": 10,
+    "conditionallyEnabled": 6,
+    "implementedNotConfirmed": 1,
+    "mapped": 17
+  },
+  "integrations": [
+    {
+      "id": "sap-faturamento-nodered",
+      "name": "SAP Faturamento via Node-RED (Rodoviário & Ferroviário)",
+      "externalSystem": "SAP ERP / Middleware Node-RED",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "ownerModule": "Integracao / Processos",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "API/SmartZ.API/Services/Integracao/NodeRedFaturamentoSapClient.cs",
+        "API/SmartZ.API/Services/Integracao/OrdemPesagemIntegracaoSapClient.cs"
+      ],
+      "workers": [
+        "ProcessarOutboxFaturamentoSapWorker",
+        "ProcessarOutboxFaturamentoFerroviarioSapWorker",
+        "ReconciliacaoFaturamentoSapFerroviarioWorker"
+      ],
+      "endpoints": [
+        "/api/v1/FaturamentoSap",
+        "/api/v1/CriarSolicitacaoFaturamentoSapFerroviario",
+        "/api/v1/IntegracaoParceirosSap"
+      ],
+      "configKeys": [
+        "IntegraSAP",
+        "HashIntegracao",
+        "NodeRedFaturamentoSap"
+      ],
+      "authMechanism": "Header/Token + HashIntegracao (configurado por ambiente)",
+      "resilience": "Outbox transacional (DispararEventoOutbox) + Worker de reconciliação + Timeout infinito no client HTTP",
+      "observability": "FaturamentoSapLogsEndpoints, FaturamentoSapFerroviarioLogsEndpoints, CorrelationIdPropagationHandler",
+      "modularizationLink": "Central de Integrações / FuncionalidadesEstabelecimento",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.API/Services/Integracao/NodeRedFaturamentoSapClient.cs",
+          "exists": true
+        },
+        {
+          "path": "API/SmartZ.API/Services/Integracao/OrdemPesagemIntegracaoSapClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "rumo-logistica",
+      "name": "Rumo Logística (Ferroviário)",
+      "externalSystem": "Rumo Malha Ferroviária",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "ownerModule": "Integracao / Processos (Transbordo)",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "API/SmartZ.API/Services/Integracao/RumoIntegracaoClient.cs"
+      ],
+      "workers": [
+        "EnvioRumoOutboxWorker"
+      ],
+      "endpoints": [
+        "/api/v1/RumoLogs"
+      ],
+      "configKeys": [
+        "IntegracaoRumo"
+      ],
+      "authMechanism": "OAuth2 Client Credentials (ClientCredentialsTokenClient)",
+      "resilience": "Outbox transacional (EnvioRumoOutboxWorker)",
+      "observability": "RumoLogsEndpoints + Serilog + CorrelationId",
+      "modularizationLink": "Central de Integrações",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.API/Services/Integracao/RumoIntegracaoClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "saomartinho-frota",
+      "name": "São Martinho — Cadastros de Frota",
+      "externalSystem": "API Externa São Martinho",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "ownerModule": "Integracao / Frota",
+      "state": "CONDITIONALLY_ENABLED",
+      "clients": [
+        "API/SmartZ.API/Services/Integracao/SaomartinhoCadastroFrotaClient.cs"
+      ],
+      "workers": [
+        "ProcessarCadastroFrotaSaomartinhoWorker"
+      ],
+      "endpoints": [
+        "/api/v1/SaomartinhoCadastrosFrotaLogs"
+      ],
+      "configKeys": [
+        "Integracao:saomartinho:*"
+      ],
+      "authMechanism": "BearerLoginAuthHandler (login dinâmico em saomartinho.Login)",
+      "resilience": "AddStandardResilienceHandler (15s attempt / 45s total / circuit breaker 50% / retry desativado especificamente para saomartinho)",
+      "observability": "SaomartinhoCadastrosFrotaLogsEndpoints + Serilog",
+      "modularizationLink": "Central de Integrações",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.API/Services/Integracao/SaomartinhoCadastroFrotaClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "bembrasil-external-api",
+      "name": "BemBrasil — API Externa Genérica",
+      "externalSystem": "API Externa BemBrasil",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "ownerModule": "Integracao",
+      "state": "CONDITIONALLY_ENABLED",
+      "clients": [
+        "API/SmartZ.Data/HttpRequests/ExternalApiHttpClient.cs",
+        "API/SmartZ.Data/HttpRequests/Handlers/Responses/BemBrasilResponseHandler.cs"
+      ],
+      "workers": [],
+      "endpoints": [
+        "/api/v1/IntegraAgendamento",
+        "/api/v2/IntegraAgendamento"
+      ],
+      "configKeys": [
+        "Integracao:BemBrasil:*"
+      ],
+      "authMechanism": "BearerLoginAuthHandler / NoOpAuthHandler conforme AuthType",
+      "resilience": "AddStandardResilienceHandler (3 retries exponenciais 2s, 15s attempt, 45s total, Circuit Breaker 50% / 60s)",
+      "observability": "LogIntegracaoEndpoints + CorrelationIdPropagationHandler",
+      "modularizationLink": "Central de Integrações",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.Data/HttpRequests/ExternalApiHttpClient.cs",
+          "exists": true
+        },
+        {
+          "path": "API/SmartZ.Data/HttpRequests/Handlers/Responses/BemBrasilResponseHandler.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "blip-whatsapp",
+      "name": "Blip / WhatsApp (Mensageria & Autoatendimento)",
+      "externalSystem": "Take Blip / WhatsApp Business API",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "ownerModule": "Configuracao (Mensageria / Escalation) / IA (Autoatendimento)",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "API/SmartZ.Data/External/Messaging/BlipWhatsAppMessageTransport.cs",
+        "API/SmartZ.Data/External/Messaging/WhatsAppSender.cs"
+      ],
+      "workers": [
+        "OutboxMensageriaWorker",
+        "DisparoMensageriaWorker"
+      ],
+      "endpoints": [
+        "/api/v1/IntegracaoBlipAutoatendimento",
+        "/api/v1/Mensageria"
+      ],
+      "configKeys": [
+        "Blip:*",
+        "Autoatendimento:Blip:*"
+      ],
+      "authMechanism": "Header Authorization Key (resolvido via ConfigurationSecretResolver)",
+      "resilience": "OutboxMensageria + Timeout 20s + AllowAutoRedirect=false + ProviderEndpointPolicy (anti-SSRF) + RateLimit 30 req/min no inbound Blip",
+      "observability": "MensageriaObservabilityRepository + MensageriaBacklogMetricsWorker + Central de Escalation",
+      "modularizationLink": "Central de Escalation (Canais) + FuncionalidadesEstabelecimento (Autoatendimento)",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.Data/External/Messaging/BlipWhatsAppMessageTransport.cs",
+          "exists": true
+        },
+        {
+          "path": "API/SmartZ.Data/External/Messaging/WhatsAppSender.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "smtp-email",
+      "name": "Servidor SMTP Corporativo (E-mail)",
+      "externalSystem": "Provedor SMTP Configurado",
+      "category": "SMTP",
+      "direction": "OUTBOUND",
+      "ownerModule": "Configuracao (Mensageria / Escalation / Segurança)",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "API/SmartZ.Data/External/Messaging/SmtpMessageTransport.cs",
+        "API/SmartZ.Data/External/Clients/EmailDeliveryClient.cs"
+      ],
+      "workers": [
+        "DisparoMensageriaWorker",
+        "NotificacaoEscalationEmailWorker",
+        "AvisoExpiracaoSenhaWorker"
+      ],
+      "endpoints": [
+        "/api/v1/Mensageria",
+        "/api/v1/MensageriaAdmin"
+      ],
+      "configKeys": [
+        "EmailSettings:*",
+        "SMTP:*"
+      ],
+      "authMechanism": "SMTP UserName/Password + SSL/TLS (EnableSsl)",
+      "resilience": "OutboxMensageria + Polling 1 min (NotificacaoEscalationEmailWorker)",
+      "observability": "MensageriaObservabilityRepository + Serilog",
+      "modularizationLink": "Central de Escalation (Canais)",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.Data/External/Messaging/SmtpMessageTransport.cs",
+          "exists": true
+        },
+        {
+          "path": "API/SmartZ.Data/External/Clients/EmailDeliveryClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "zeca-ia",
+      "name": "ZECA — Assistente de IA e Access Tickets",
+      "externalSystem": "Serviço Externo ZECA IA",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "ownerModule": "IA",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "API/SmartZ.Data/External/Clients/ZecaChatClient.cs",
+        "API/SmartZ.Data/External/Clients/ZecaAccessTicketClient.cs"
+      ],
+      "workers": [],
+      "endpoints": [
+        "/api/v1/ZecaProxy",
+        "/api/v1/ZecaAccessTicket",
+        "/api/v1/Chat",
+        "/api/v1/IaConsulta"
+      ],
+      "configKeys": [
+        "Zeca:BaseUrl",
+        "Zeca:ZellaBaseUrl",
+        "Zeca:ClientId",
+        "WEB:iaZeca"
+      ],
+      "authMechanism": "Access Tickets efêmeros (ADR-2026-10-zeca-access-tickets) + JWT",
+      "resilience": "ZecaProxy timeout 5 min (ResilienceHandler removido para streaming), ZecaChat 3 min, AccessTicket 15s + ZecaMaintenanceCache",
+      "observability": "Serilog + OpenTelemetry + CorrelationIdPropagationHandler",
+      "modularizationLink": "Perfis IA / FuncionalidadesEstabelecimento",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.Data/External/Clients/ZecaChatClient.cs",
+          "exists": true
+        },
+        {
+          "path": "API/SmartZ.Data/External/Clients/ZecaAccessTicketClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "document-ocr",
+      "name": "Serviço de OCR de Documentos",
+      "externalSystem": "Serviço Externo Document OCR",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "ownerModule": "Documentos",
+      "state": "CONDITIONALLY_ENABLED",
+      "clients": [
+        "API/SmartZ.Data/External/Clients/DocumentOcrClient.cs"
+      ],
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Documentos"
+      ],
+      "configKeys": [
+        "DocumentOcr:Enabled",
+        "DocumentOcr:BaseUrl",
+        "DocumentOcr:TimeoutSeconds"
+      ],
+      "authMechanism": "HTTP interno / AllowAutoRedirect=false / UseCookies=false",
+      "resilience": "Timeout controlado por CancellationToken (HttpClient InfiniteTimeSpan, ResilienceHandler removido)",
+      "observability": "Serilog + CorrelationIdPropagationHandler",
+      "modularizationLink": "FuncionalidadesEstabelecimento (Leitura OCR)",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.Data/External/Clients/DocumentOcrClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "datavalid-serpro",
+      "name": "DataValid (Serpro — Validação Biométrica/Cadastral)",
+      "externalSystem": "Serpro DataValid API",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "ownerModule": "Integracao / Frota (Motorista)",
+      "state": "CONDITIONALLY_ENABLED",
+      "clients": [
+        "API/SmartZ.API/Services/Integracao/DataValidClient.cs"
+      ],
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Facial"
+      ],
+      "configKeys": [
+        "DataValid:ConsumerKey",
+        "DataValid:ConsumerSecret"
+      ],
+      "authMechanism": "OAuth2 Client Credentials (ConsumerKey / ConsumerSecret)",
+      "resilience": "HttpClient padrão via IHttpClientFactory",
+      "observability": "Serilog + CorrelationIdPropagationHandler",
+      "modularizationLink": "FuncionalidadesEstabelecimento (Validação Facial/Motorista)",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.API/Services/Integracao/DataValidClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "sefaz-nfe-cte",
+      "name": "SEFAZ (Consulta NF-e e CT-e)",
+      "externalSystem": "SEFAZ / Webservices Fiscais",
+      "category": "SOAP",
+      "direction": "OUTBOUND",
+      "ownerModule": "Integracao / Documentos",
+      "state": "IMPLEMENTED_NOT_CONFIRMED_ACTIVE",
+      "clients": [
+        "API/SmartZ.Data/External/Clients/SefazNfeClient.cs",
+        "API/SmartZ.Data/External/Clients/SefazCteClient.cs"
+      ],
+      "workers": [],
+      "endpoints": [
+        "/api/v1/IntegraOrdemPesagem"
+      ],
+      "configKeys": [
+        "Certificados/Configuração fiscal em banco"
+      ],
+      "authMechanism": "Certificado digital ICP-Brasil (quando configurado)",
+      "resilience": "Sem Polly explícito no client (validação no handler)",
+      "observability": "LogIntegracaoEndpoints + Serilog",
+      "modularizationLink": "FuncionalidadesEstabelecimento (Validação NF-e/CT-e)",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.Data/External/Clients/SefazNfeClient.cs",
+          "exists": true
+        },
+        {
+          "path": "API/SmartZ.Data/External/Clients/SefazCteClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "conecta-checklist",
+      "name": "Conecta Checklist (Checklist Externo)",
+      "externalSystem": "API Externa Conecta Checklist",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "ownerModule": "Processos (Checklists)",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "API/SmartZ.Data/External/Clients/ExternalConectaChecklistClient.cs"
+      ],
+      "workers": [
+        "ValidacaoChecklistWorker",
+        "ReconciliacaoChecklistVagaoWorker",
+        "ReenvioChecklistVagaoWorker"
+      ],
+      "endpoints": [
+        "/api/v1/ChecklistVagao"
+      ],
+      "configKeys": [
+        "ExtApi:BaseUrl",
+        "ExtApi:TokenUrl",
+        "Checklist:*"
+      ],
+      "authMechanism": "Bearer Token via ExtApi:TokenUrl (Email/Password)",
+      "resilience": "Timeout 2 min + Workers dedicados de reconciliação e reenvio",
+      "observability": "LogChecklistAgendamentoEndpoints + Serilog",
+      "modularizationLink": "Central de Integrações / FuncionalidadesEstabelecimento",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.Data/External/Clients/ExternalConectaChecklistClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "zio-telemetria",
+      "name": "ZIO (Telemetria e Indicadores de Pátio/IoT)",
+      "externalSystem": "Serviço ZIO IoT",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "ownerModule": "Integracao / Dashboards / IoT",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "API/SmartZ.Data/Repository/ZIO/ZioRepository.cs"
+      ],
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Zio"
+      ],
+      "configKeys": [
+        "ZIO:Url"
+      ],
+      "authMechanism": "Configuração por URL interna",
+      "resilience": "Sem Polly explícito no ZioRepository",
+      "observability": "Serilog + LogIntegracao",
+      "modularizationLink": "Central de Integrações",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.Data/Repository/ZIO/ZioRepository.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "automacao-balanca-tolflux-tulha",
+      "name": "Automação de Pátio, Balança, Tolflux, Tulha e Impressora de Tickets",
+      "externalSystem": "Equipamentos de Balança, Tolflux, Tulha, Monitor Automação e Impressora",
+      "category": "DEVICE",
+      "direction": "BIDIRECTIONAL",
+      "ownerModule": "Balanca / Processos / IoT",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "API/SmartZ.API/Services/Integracao/TolfluxClient.cs",
+        "API/SmartZ.API/Services/Integracao/TulhaClient.cs",
+        "API/SmartZ.Data/External/Clients/MonitorAutomacaoClient.cs",
+        "API/SmartZ.API/Services/Impressao/TicketPrinterClient.cs"
+      ],
+      "workers": [],
+      "endpoints": [
+        "/api/v1/RegistroPeso",
+        "/api/v1/OrdensPesagem",
+        "/api/v1/TicketImpressao"
+      ],
+      "configKeys": [
+        "UrlControladorBalanca",
+        "WEB:urlBalanca"
+      ],
+      "authMechanism": "Rede industrial local (AllowAutoRedirect=false em Tolflux/Tulha)",
+      "resilience": "Timeout 15s (Tolflux/Tulha) e 5s (MonitorAutomacao)",
+      "observability": "LogOrdemPesagemEndpoints + LogComandoAutonomo",
+      "modularizationLink": "FuncionalidadesEstabelecimento / TicketImpressao",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.API/Services/Integracao/TolfluxClient.cs",
+          "exists": true
+        },
+        {
+          "path": "API/SmartZ.API/Services/Integracao/TulhaClient.cs",
+          "exists": true
+        },
+        {
+          "path": "API/SmartZ.Data/External/Clients/MonitorAutomacaoClient.cs",
+          "exists": true
+        },
+        {
+          "path": "API/SmartZ.API/Services/Impressao/TicketPrinterClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "talend-contratos",
+      "name": "Talend — Integração de Contratos (Inbound)",
+      "externalSystem": "Talend ESB / ETL",
+      "category": "WEBHOOK",
+      "direction": "INBOUND",
+      "ownerModule": "Integracao / Logistica",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "API/SmartZ.API/Endpoints/Integracao/Talend/Contratos/TalendContratosEndpoints.cs"
+      ],
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Talend/Contratos"
+      ],
+      "configKeys": [
+        "AuthenticationSettings / Claims de integração"
+      ],
+      "authMechanism": "JWT Bearer / Claims",
+      "resilience": "Validação FluentValidation + ProblemDetails",
+      "observability": "LogIntegracaoEndpoints + Serilog",
+      "modularizationLink": "Central de Integrações",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.API/Endpoints/Integracao/Talend/Contratos/TalendContratosEndpoints.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "smartz-log-externo",
+      "name": "SmartZLogClient (Envio de Logs Externo)",
+      "externalSystem": "Serviço LogsSmartz",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "ownerModule": "Observability",
+      "state": "CONDITIONALLY_ENABLED",
+      "clients": [
+        "API/SmartZ.Data/External/Clients/SmartZLogClient.cs"
+      ],
+      "workers": [],
+      "endpoints": [],
+      "configKeys": [
+        "LogsSmartz:Url",
+        "LogsSmartz:TipoLog"
+      ],
+      "authMechanism": "URL interna configurada",
+      "resilience": "Fire-and-forget / tratamento de erro no client",
+      "observability": "Serilog interno",
+      "modularizationLink": "Nenhuma",
+      "verifiedClients": [
+        {
+          "path": "API/SmartZ.Data/External/Clients/SmartZLogClient.cs",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "esri-arcgis-maps",
+      "name": "Esri ArcGIS (Mapas no Frontend WEB)",
+      "externalSystem": "ArcGIS Location Services",
+      "category": "SDK",
+      "direction": "OUTBOUND",
+      "ownerModule": "WEB (Logística / Localização)",
+      "state": "ACTIVE_IN_CODE",
+      "clients": [
+        "WEB/src/environments/environment.common.ts"
+      ],
+      "workers": [],
+      "endpoints": [],
+      "configKeys": [
+        "WEB:esriApiKey"
+      ],
+      "authMechanism": "API Key embutida no bundle Angular (pública client-side)",
+      "resilience": "SDK client-side",
+      "observability": "Console / GlobalErrorHandler WEB",
+      "modularizationLink": "Nenhuma",
+      "verifiedClients": [
+        {
+          "path": "WEB/src/environments/environment.common.ts",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    },
+    {
+      "id": "entra-id-sso",
+      "name": "Microsoft Entra ID (SSO Corporativo)",
+      "externalSystem": "Microsoft Entra ID (Azure AD)",
+      "category": "SDK",
+      "direction": "BIDIRECTIONAL",
+      "ownerModule": "Seguranca / Autenticacao",
+      "state": "CONDITIONALLY_ENABLED",
+      "clients": [
+        "WEB/src/environments/environment.common.ts"
+      ],
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Autenticacao"
+      ],
+      "configKeys": [
+        "WEB:entra.clientId",
+        "WEB:entra.tenantId",
+        "WEB:entra.apiScope"
+      ],
+      "authMechanism": "OAuth 2.0 / OIDC",
+      "resilience": "Fallback para autenticação padrão JWT",
+      "observability": "Serilog + Auditoria Sessao",
+      "modularizationLink": "modoAutenticacao",
+      "verifiedClients": [
+        {
+          "path": "WEB/src/environments/environment.common.ts",
+          "exists": true
+        }
+      ],
+      "coverageStatus": "MAPPED"
+    }
+  ]
+}

@@ -77,9 +77,9 @@
     "observabilidade-monitoramento"
   ],
   "prev": {
-    "id": "backend-classes-funcoes-compartilhadas",
-    "title": "Classes, Helpers e Utilitários Compartilhados da API",
-    "route": "/docs/backend-classes-funcoes-compartilhadas"
+    "id": "backend-transacoes-unit-of-work",
+    "title": "Camada Transacional, Unit of Work e Outbox",
+    "route": "/docs/backend-transacoes-unit-of-work"
   },
   "next": {
     "id": "integracoes-ia-zeca-ocr-autoatendimento",

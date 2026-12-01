@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-01T11:09:24.598Z",
+  "permissions": [
+    {
+      "scope": "WEB Rota /central/workflow",
+      "claim": "Escalation",
+      "action": "Consultar",
+      "source": "WEB/src/app/features/configuracao/mensageria-central/mensageria-central.routes.ts"
+    },
+    {
+      "scope": "WEB Rota /central/cadastros-escalation",
+      "claim": "Escalation",
+      "action": "Consultar / Adicionar / Atualizar",
+      "source": "WEB/src/app/features/configuracao/mensageria-central/mensageria-central.routes.ts"
+    },
+    {
+      "scope": "WEB Rota /central/modelos",
+      "claim": "TemplateMensagem",
+      "action": "Consultar / Adicionar / Atualizar",
+      "source": "WEB/src/app/features/configuracao/mensageria-central/mensageria-central.routes.ts"
+    },
+    {
+      "scope": "WEB Rota /central/canais e /mensagens",
+      "claim": "MensageriaNotificacoes",
+      "action": "Consultar",
+      "source": "WEB/src/app/features/configuracao/mensageria-central/mensageria-central.routes.ts"
+    },
+    {
+      "scope": "WEB Rota /central/eventos",
+      "claim": "EventoSistema",
+      "action": "Consultar / Adicionar / Atualizar",
+      "source": "WEB/src/app/features/configuracao/mensageria-central/mensageria-central.routes.ts"
+    },
+    {
+      "scope": "API GET /api/v1/EscalationWorkflow/**/regras|configuracoes-operacionais|instancias",
+      "claim": "Escalation",
+      "action": "Consultar",
+      "source": "API/SmartZ.API/Endpoints/Balanca/EscalationWorkflowEndpoints.cs"
+    },
+    {
+      "scope": "API POST /api/v1/EscalationWorkflow/**/regras|instancias",
+      "claim": "Escalation",
+      "action": "Adicionar",
+      "source": "API/SmartZ.API/Endpoints/Balanca/EscalationWorkflowEndpoints.cs"
+    },
+    {
+      "scope": "API POST /api/v1/EscalationWorkflow/**/decisao|cancelamento",
+      "claim": "Escalation",
+      "action": "Atualizar",
+      "source": "API/SmartZ.API/Endpoints/Balanca/EscalationWorkflowEndpoints.cs"
+    },
+    {
+      "scope": "API CRUD /api/v1/Escalation",
+      "claim": "Escalation",
+      "action": "Consultar / Adicionar / Atualizar / Excluir",
+      "source": "API/SmartZ.API/Endpoints/Balanca/EscalationsEndpoints.cs"
+    }
+  ]
+}

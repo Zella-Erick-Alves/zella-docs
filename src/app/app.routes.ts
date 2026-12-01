@@ -60,6 +60,34 @@ export const routes: Routes = [
       ).then((m) => m.AuthorizationFindingsComponent),
   },
   {
+    path: 'configuracoes/catalogo',
+    loadComponent: () =>
+      import('./features/configuration/configuration-catalog.component').then(
+        (m) => m.ConfigurationCatalogComponent,
+      ),
+  },
+  {
+    path: 'modulos/modularizacao',
+    loadComponent: () =>
+      import('./features/modularization/modularization-explorer.component').then(
+        (m) => m.ModularizationExplorerComponent,
+      ),
+  },
+  {
+    path: 'modulos/central-escalation',
+    loadComponent: () =>
+      import('./features/escalation-center/escalation-center.component').then(
+        (m) => m.EscalationCenterComponent,
+      ),
+  },
+  {
+    path: 'integracoes/catalogo',
+    loadComponent: () =>
+      import('./features/integrations/integrations-catalog.component').then(
+        (m) => m.IntegrationsCatalogComponent,
+      ),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

@@ -1,0 +1,79 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Modularização do Sistema (Configuração → Modularização)</h1>
+    <p>
+      Inventário real dos <strong>{{ catalog()?.summary?.totalSubmenus ?? 6 }} subitens</strong> do
+      submenu funcional Modularização no ZELLA, com suas rotas WEB, endpoints API
+      ({{ catalog()?.summary?.totalApiRoutes ?? 0 }}), matriz de impacto e
+      {{ catalog()?.summary?.apiConsumerCount ?? 0 }} consumidores na camada Application. Leia a
+      análise completa em
+      <a routerLink="/docs/arquitetura-modularizacao-sistema">Documentação de Modularização</a>.
+    </p>
+
+    <div class="zd-search-field">
+      <zd-icon name="search" [size]="15" />
+      <input
+        type="search"
+        placeholder="Filtrar subitens, claims ou áreas de impacto..."
+        [value]="query()"
+        (input)="onQuery($event)"
+        aria-label="Filtrar Modularização"
+      />
+    </div>
+  </header>
+
+  <div class="zd-cards">
+    @for (item of filteredItems(); track item.id) {
+      <article class="zd-card">
+        <div class="zd-card__head">
+          <div>
+            <span class="zd-eyebrow">Código menu: {{ item.menuCode }} · Claim: {{ item.claim }}</span>
+            <h2>{{ item.name }}</h2>
+          </div>
+          <zd-status-badge [status]="item.status" />
+        </div>
+
+        <p class="zd-card__desc">{{ item.description }}</p>
+
+        <dl class="zd-meta">
+          <div>
+            <dt>Rota WEB</dt>
+            <dd><code>{{ item.webRoute }}</code></dd>
+          </div>
+          <div>
+            <dt>API Base</dt>
+            <dd><code>{{ item.apiBaseRoute }}</code> ({{ item.apiRoutes.length }} rotas)</dd>
+          </div>
+          <div>
+            <dt>Escopo</dt>
+            <dd>{{ item.scope }}</dd>
+          </div>
+          <div>
+            <dt>Relação com Escalation</dt>
+            <dd>{{ item.escalationRelation }}</dd>
+          </div>
+        </dl>
+
+        <div class="zd-chips">
+          @for (area of item.impactAreas; track area) {
+            <span class="zd-chip">{{ area }}</span>
+          }
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (consumers().length > 0) {
+    <section class="zd-consumers" aria-label="Consumidores na camada Application">
+      <h2>Consumidores de Modularização na SmartZ.Application ({{ consumers().length }})</h2>
+      <div class="zd-consumer-list">
+        @for (c of consumers().slice(0, 30); track c.file) {
+          <div class="zd-consumer-row">
+            <code>{{ c.file }}</code>
+            <span class="zd-chip">{{ c.mechanism }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>

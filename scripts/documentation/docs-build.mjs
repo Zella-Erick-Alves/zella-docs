@@ -161,6 +161,35 @@ export function buildDocs() {
     }
   }
 
+  // Copy generated configuration, modularization, escalation, api and integrations catalogs
+  const generatedRoot = path.join(INVENTORY_DIR, '..', 'generated');
+  const copyGroups = [
+    ['configuration', ['web-environments.json', 'api-configurations.json', 'configuration-matrix.json']],
+    ['modularization', ['settings-catalog.json', 'consumers.json']],
+    ['escalation-center', ['components.json', 'flows.json', 'permissions.json']],
+    ['api', ['endpoint-catalog.json', 'mediator-catalog.json', 'transaction-catalog.json']],
+    ['integrations', ['integration-catalog.json', 'integration-dependencies.json', 'integration-configuration-links.json']],
+  ];
+  for (const [sub, filesToCopy] of copyGroups) {
+    const srcDir = path.join(generatedRoot, sub);
+    if (!fs.existsSync(srcDir)) continue;
+    const dstDir = path.join(PUBLIC_DOCS_DIR, sub);
+    fs.mkdirSync(dstDir, { recursive: true });
+    for (const fileName of filesToCopy) {
+      const src = path.join(srcDir, fileName);
+      if (fs.existsSync(src)) {
+        fs.copyFileSync(src, path.join(dstDir, fileName));
+      }
+    }
+  }
+
+  const integrationEntries = fs.existsSync(path.join(generatedRoot, 'integrations', 'integration-catalog.json'))
+    ? readJson(path.join(generatedRoot, 'integrations', 'integration-catalog.json')).integrations ?? []
+    : [];
+  const modItems = fs.existsSync(path.join(generatedRoot, 'modularization', 'settings-catalog.json'))
+    ? readJson(path.join(generatedRoot, 'modularization', 'settings-catalog.json')).items ?? []
+    : [];
+
   // Build search index across pages, modules, ADRs and endpoints
   const searchIndex = [
     ...parsedPages.map((p) => ({
@@ -232,6 +261,30 @@ export function buildDocs() {
       tags: [f.severity, f.category],
       headings: [f.evidence],
       body: `${f.description} ${f.impact} ${f.recommendation} ${f.evidence}`,
+    })),
+    ...integrationEntries.map((i) => ({
+      id: `integration:${i.id}`,
+      title: i.name,
+      category: `Integração · ${i.category}`,
+      kind: 'spec',
+      route: '/integracoes/catalogo',
+      summary: `${i.externalSystem} (${i.direction}) — ${i.resilience}`,
+      tags: [i.category, i.direction, i.state, i.ownerModule, ...i.configKeys],
+      headings: i.endpoints,
+      body: `${i.externalSystem} ${i.ownerModule} ${i.authMechanism} ${i.resilience} ${i.workers.join(' ')}`,
+      status: i.coverageStatus === 'MAPPED' ? 'verified' : 'partial',
+    })),
+    ...modItems.map((m) => ({
+      id: `modularization:${m.id}`,
+      title: `Modularização · ${m.name}`,
+      category: 'Modularização',
+      kind: 'module',
+      route: '/modulos/modularizacao',
+      summary: m.description,
+      tags: [m.menuCode, m.claim, m.scope, ...m.impactAreas],
+      headings: [m.webRoute, m.apiBaseRoute],
+      body: `${m.description} ${m.impactAreas.join(' ')} ${m.escalationRelation}`,
+      status: m.status,
     })),
   ];
 

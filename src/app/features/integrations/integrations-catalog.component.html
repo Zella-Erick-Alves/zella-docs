@@ -1,0 +1,199 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Integrações Externas, SmartZ.Mediator e Transações</h1>
+    <p>
+      Catálogo verificado das <strong>{{ catalog()?.summary?.totalIntegrations ?? 17 }} integrações externas</strong>
+      do ZELLA (clientes HTTP, SOAP, SMTP, dispositivos e SDKs), além do mapa de pipeline do
+      <code>SmartZ.Mediator</code> e fluxos Outbox/Transações. Veja também
+      <a routerLink="/docs/integracoes-catalogo-externo">Documentação de Integrações</a> e
+      <a routerLink="/docs/backend-transacoes-unit-of-work">Camada Transacional & UoW</a>.
+    </p>
+
+    <div class="zd-toolbar">
+      <div class="zd-search-field">
+        <zd-icon name="search" [size]="15" />
+        <input
+          type="search"
+          placeholder="Filtrar por sistema externo, módulo, protocolo ou chave..."
+          [value]="query()"
+          (input)="onQuery($event)"
+          aria-label="Filtrar integrações externas"
+        />
+      </div>
+
+      <div class="zd-pills" role="tablist">
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="activeTab() === 'integrations'"
+          (click)="activeTab.set('integrations')"
+        >
+          Integrações ({{ catalog()?.summary?.totalIntegrations ?? 0 }})
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="activeTab() === 'backend-pipeline'"
+          (click)="activeTab.set('backend-pipeline')"
+        >
+          Mediator & Transações
+        </button>
+      </div>
+    </div>
+
+    @if (activeTab() === 'integrations') {
+      <div class="zd-subpills">
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="stateFilter() === 'all'"
+          (click)="stateFilter.set('all')"
+        >
+          Todos
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="stateFilter() === 'ACTIVE_IN_CODE'"
+          (click)="stateFilter.set('ACTIVE_IN_CODE')"
+        >
+          ACTIVE_IN_CODE ({{ catalog()?.summary?.activeInCode ?? 0 }})
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="stateFilter() === 'CONDITIONALLY_ENABLED'"
+          (click)="stateFilter.set('CONDITIONALLY_ENABLED')"
+        >
+          CONDITIONALLY_ENABLED ({{ catalog()?.summary?.conditionallyEnabled ?? 0 }})
+        </button>
+        <button
+          type="button"
+          class="zd-pill"
+          [class.zd-pill--active]="stateFilter() === 'IMPLEMENTED_NOT_CONFIRMED_ACTIVE'"
+          (click)="stateFilter.set('IMPLEMENTED_NOT_CONFIRMED_ACTIVE')"
+        >
+          NOT_CONFIRMED_ACTIVE ({{ catalog()?.summary?.implementedNotConfirmed ?? 0 }})
+        </button>
+      </div>
+    }
+  </header>
+
+  @if (activeTab() === 'integrations') {
+    <div class="zd-grid">
+      @for (item of filtered(); track item.id) {
+        <article class="zd-card">
+          <div class="zd-card__head">
+            <div>
+              <span class="zd-eyebrow">
+                {{ item.category }} · {{ item.direction }} · {{ item.ownerModule }}
+              </span>
+              <h2>{{ item.name }}</h2>
+            </div>
+            <zd-status-badge [status]="item.coverageStatus === 'MAPPED' ? 'verified' : 'partial'" />
+          </div>
+
+          <dl class="zd-meta">
+            <div>
+              <dt>Sistema Externo</dt>
+              <dd>{{ item.externalSystem }}</dd>
+            </div>
+            <div>
+              <dt>Estado</dt>
+              <dd><code>{{ item.state }}</code></dd>
+            </div>
+            <div>
+              <dt>Autenticação</dt>
+              <dd>{{ item.authMechanism }}</dd>
+            </div>
+            <div>
+              <dt>Resiliência</dt>
+              <dd>{{ item.resilience }}</dd>
+            </div>
+            <div>
+              <dt>Configurações</dt>
+              <dd><code>{{ item.configKeys.join(', ') }}</code></dd>
+            </div>
+            <div>
+              <dt>Modularização</dt>
+              <dd>{{ item.modularizationLink }}</dd>
+            </div>
+          </dl>
+
+          @if (item.workers.length > 0) {
+            <div class="zd-chips">
+              @for (w of item.workers; track w) {
+                <span class="zd-chip">Worker: {{ w }}</span>
+              }
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+
+  @if (activeTab() === 'backend-pipeline') {
+    @if (mediator(); as med) {
+      <section class="zd-section">
+        <h2>SmartZ.Mediator — Pipeline Real ({{ med.summary.handlers }} Handlers)</h2>
+        <p class="zd-muted">
+          {{ med.libraryType }} · {{ med.summary.commands }} Commands ({{ med.summary.transactionalCommands }} transacionais) ·
+          {{ med.summary.queries }} Queries · {{ med.summary.validators }} Validators.
+        </p>
+
+        <div class="zd-table-wrap">
+          <table class="zd-table">
+            <thead>
+              <tr>
+                <th>Ordem</th>
+                <th>Behavior</th>
+                <th>Responsabilidade</th>
+                <th>Arquivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (b of med.pipelineBehaviors; track b.order) {
+                <tr>
+                  <td><strong>{{ b.order }}</strong></td>
+                  <td><code>{{ b.name }}</code></td>
+                  <td>{{ b.responsibility }}</td>
+                  <td><code>{{ b.path }}</code></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+
+    @if (transactions(); as tx) {
+      <section class="zd-section">
+        <h2>Transações, Unit of Work ({{ tx.adrReference.id }}) e Outbox</h2>
+        <p class="zd-muted">{{ tx.adrReference.decisionSummary }}</p>
+
+        <div class="zd-table-wrap">
+          <table class="zd-table">
+            <thead>
+              <tr>
+                <th>Fluxo Outbox</th>
+                <th>Entidade</th>
+                <th>Workers</th>
+                <th>Escopo</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (o of tx.outboxFlows; track o.name) {
+                <tr>
+                  <td><strong>{{ o.name }}</strong></td>
+                  <td><code>{{ o.entity }}</code></td>
+                  <td><code>{{ o.worker }}</code></td>
+                  <td>{{ o.scope }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  }
+</div>

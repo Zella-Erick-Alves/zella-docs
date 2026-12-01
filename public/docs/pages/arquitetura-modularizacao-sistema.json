@@ -1,0 +1,117 @@
+{
+  "id": "arquitetura-modularizacao-sistema",
+  "title": "Submenu Modularização (WEB e API)",
+  "section": "arquitetura",
+  "sectionLabel": "Arquitetura",
+  "order": 8,
+  "summary": "Documentação funcional e técnica completa do submenu Configuração → Modularização no ZELLA, cobrindo seus 6 subitens reais, 23 rotas API, 81 consumidores na Application e matriz de impacto.",
+  "tags": [
+    "modularizacao",
+    "funcionalidades-estabelecimento",
+    "central-integracoes",
+    "kanban",
+    "configuracao"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## O que é a Modularização no ZELLA\n\nNo **ZELLA**, **Modularização** não se refere apenas à arquitetura de código feature-based: ela é um **submenu funcional administrativo** localizado em **Configuração → Modularização** (`WEB/src/app/shared/layout/app.menu.service.ts`, linhas 815–855). Seu objetivo é permitir que cada cliente ou estabelecimento adapte identidade visual, formulários, cartões de pátio, regras de validação e integrações externas **sem necessidade de alterar código ou recompilar a aplicação**.\n\n> [!TIP]\n> Para explorar os 6 submódulos, suas 23 rotas de API e os 81 consumidores identificados na camada `SmartZ.Application`, acesse a visão interativa em `/modulos/modularizacao`.\n\n## Os 6 subitens reais do menu Modularização\n\n| Subitem | Código Menu | Rota WEB | Endpoint API base | Claim | Escopo |\n| --- | --- | --- | --- | --- | --- |\n| **Imagens do Sistema** | `imgsys` | `/configuracao/imagens-sistema` | `/api/v1/ImagensSistema` | `ImagensSistema` | Global / Estabelecimento |\n| **Campos Complementares** | `campcomp` | `/configuracao/campo-complementar` | `/api/v1/CamposComplementares` | `CampoComplementar` | Global / Recurso |\n| **Modelo de Agendamento** | `modagt` | `/configuracao/modelo-agendamento` | `/api/v1/ModeloAgendamento` | `ModeloAgendamento` | Estabelecimento / Tipo de Operação |\n| **Modelo de Card (Cartões Kanban)** | `cartoeskanban` | `/configuracao/cartoes-kanban` | `/api/v1/ConfiguracaoCardWorkflow` | `ConfiguracaoCardWorkflow` | Estabelecimento / Fluxo |\n| **Funcionalidades por Estabelecimento** | `funcestab` | `/configuracao/funcionalidades-estabelecimento` | `/api/v1/FuncionalidadesEstabelecimento` | `FuncionalidadeEstabelecimento` | Estabelecimento + Recurso + Operação + Fluxo + Material |\n| **Central de Integrações** | `centralintegracoes` | `/configuracao/central-integracoes` | `/api/v1/CentralIntegracoes` | `CentralIntegracoes` | Estabelecimento / Integração |\n\n## Arquitetura de ponta a ponta\n\n```mermaid\nflowchart LR\n  Menu[\"Menu: Configuração → Modularização\"] --> UI[\"6 Features Angular em features/configuracao/*\"]\n  UI --> Guard[\"DefaultGuard (Claim do subitem)\"]\n  Guard --> API[\"Minimal APIs (/api/v1/*)\"]\n  API --> Med[\"SmartZ.Mediator (Commands/Queries)\"]\n  Med --> DB[(\"SmartZDbContext (SQL Server)\")]\n  DB --> Cons1[\"81 consumidores em SmartZ.Application\"]\n  DB --> Cons2[\"Telas WEB (AppInitializer, Kanban, Agendamento)\"]\n  DB --> Cons3[\"Workers de Integração e Escalation\"]\n```\n\n## Detalhamento e matriz de impacto\n\n### 1. Imagens do Sistema\n\n- **WEB:** `WEB/src/app/features/configuracao/imagens-sistema/` (consumido no boot via `ImagensSistemaService.getImages()` em `app.config.ts`).\n- **API:** `API/SmartZ.API/Endpoints/Sistema/ImagensSistemaEndpoints.cs`.\n- **Impacto:** substitui logotipos do shell, login, relatórios e tickets impressos.\n\n### 2. Campos Complementares\n\n- **WEB:** `WEB/src/app/features/configuracao/campo-complementar/` (`listar` e `editar`).\n- **API:** `API/SmartZ.API/Endpoints/Sistema/CamposComplementaresEndpoints.cs`.\n- **Impacto:** injeta atributos dinâmicos em agendamentos, ordens de pesagem e cadastros operacionais.\n\n### 3. Modelo de Agendamento\n\n- **WEB:** `WEB/src/app/features/configuracao/modelo-agendamento/`.\n- **API:** `API/SmartZ.API/Endpoints/Configuracao/ModeloAgendamentoEndpoints.cs`.\n- **Impacto:** controla obrigatoriedade e visibilidade de campos nos fluxos de agendamento rodoviário e autoatendimento.\n\n### 4. Modelo de Card (Cartões Kanban)\n\n- **WEB:** `WEB/src/app/features/configuracao/cartoes-kanban/`.\n- **API:** `API/SmartZ.API/Endpoints/Logistica/ConfiguracaoCardWorkflowEndpoints.cs`.\n- **Impacto:** define quais informações aparecem nos cards do Kanban de pátio e como o operador visualiza gargalos.\n\n### 5. Funcionalidades por Estabelecimento\n\n- **WEB:** `WEB/src/app/features/configuracao/funcionalidades-estabelecimento/`.\n- **API:** `API/SmartZ.API/Endpoints/Configuracao/FuncionalidadesEstabelecimentoEndpoints.cs` (`GET /{estabelecimentoId}`, `PUT /{estabelecimentoId}`, `PUT /{estabelecimentoId}/lote`).\n- **Impacto:** núcleo de feature flags hierárquicas (estabelecimento → recurso → tipo de operação → tipo de fluxo → material) que habilita/desabilita validações críticas em pesagem, tolerância, PIMS, autoatendimento e OCR. Consulte a tabela detalhada de cada flag em [Funcionalidades por Estabelecimento](/docs/arquitetura-funcionalidades-estabelecimento).\n\n### 6. Central de Integrações\n\n- **WEB:** `WEB/src/app/features/configuracao/central-integracoes/`.\n- **API:** `API/SmartZ.API/Endpoints/Configuracao/CentralIntegracoesEndpoints.cs`.\n- **Impacto:** controla habilitação e parâmetros de integrações externas por estabelecimento, impactando workers de Outbox e clientes HTTP.\n\n## Relação com a Central de Escalation\n\n- **Funcionalidades por Estabelecimento** controla validações de divergência de peso, tolerâncias e bloqueios operacionais que disparam eventos elegíveis para **Escalation**.\n- **Central de Integrações** governa integrações e canais externos utilizados no ecossistema de Mensageria/Escalation.\n- **Modelo de Card (Kanban)** expõe visualmente no pátio os veículos/ordens retidos aguardando aprovação.\n\n## Riscos e atenção operacional\n\n- **Concorrência otimista:** `FuncionalidadesEstabelecimentoEndpoints` trata explicitamente `DbUpdateConcurrencyException` retornando `409 Conflict` (`Error_WorkflowCard_Conflict`) para evitar sobrescrita silenciosa entre dois administradores.\n- **Acesso escopado:** todas as operações validam se `usuarioAPI.Id` possui acesso ao `estabelecimentoId` solicitado, retornando `403 Forbidden` em caso de violação.",
+  "toc": [
+    {
+      "id": "o-que-e-a-modularizacao-no-zella",
+      "text": "O que é a Modularização no ZELLA",
+      "level": 2
+    },
+    {
+      "id": "os-6-subitens-reais-do-menu-modularizacao",
+      "text": "Os 6 subitens reais do menu Modularização",
+      "level": 2
+    },
+    {
+      "id": "arquitetura-de-ponta-a-ponta",
+      "text": "Arquitetura de ponta a ponta",
+      "level": 2
+    },
+    {
+      "id": "detalhamento-e-matriz-de-impacto",
+      "text": "Detalhamento e matriz de impacto",
+      "level": 2
+    },
+    {
+      "id": "1-imagens-do-sistema",
+      "text": "1. Imagens do Sistema",
+      "level": 3
+    },
+    {
+      "id": "2-campos-complementares",
+      "text": "2. Campos Complementares",
+      "level": 3
+    },
+    {
+      "id": "3-modelo-de-agendamento",
+      "text": "3. Modelo de Agendamento",
+      "level": 3
+    },
+    {
+      "id": "4-modelo-de-card-cartoes-kanban",
+      "text": "4. Modelo de Card (Cartões Kanban)",
+      "level": 3
+    },
+    {
+      "id": "5-funcionalidades-por-estabelecimento",
+      "text": "5. Funcionalidades por Estabelecimento",
+      "level": 3
+    },
+    {
+      "id": "6-central-de-integracoes",
+      "text": "6. Central de Integrações",
+      "level": 3
+    },
+    {
+      "id": "relacao-com-a-central-de-escalation",
+      "text": "Relação com a Central de Escalation",
+      "level": 2
+    },
+    {
+      "id": "riscos-e-atencao-operacional",
+      "text": "Riscos e atenção operacional",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "WEB/src/app/shared/layout/app.menu.service.ts",
+      "symbol": "modularizacao",
+      "note": "Definição do submenu Configuração → Modularização com 6 itens reais"
+    },
+    {
+      "path": "API/SmartZ.API/Endpoints/Configuracao/FuncionalidadesEstabelecimentoEndpoints.cs",
+      "symbol": "FuncionalidadesEstabelecimentoEndpoints",
+      "note": "Endpoints de leitura e atualização em lote das flags por estabelecimento"
+    },
+    {
+      "path": "API/SmartZ.API/Endpoints/Configuracao/CentralIntegracoesEndpoints.cs",
+      "symbol": "CentralIntegracoesEndpoints",
+      "note": "Endpoints da Central de Integrações"
+    },
+    {
+      "path": "API/SmartZ.API/Endpoints/Logistica/ConfiguracaoCardWorkflowEndpoints.cs",
+      "symbol": "ConfiguracaoCardWorkflowEndpoints",
+      "note": "Endpoints de configuração dos Cartões Kanban"
+    }
+  ],
+  "related": [
+    "arquitetura-funcionalidades-estabelecimento",
+    "arquitetura-central-escalation",
+    "integracoes-catalogo-externo"
+  ],
+  "prev": {
+    "id": "arquitetura-fluxos-negocio-pims",
+    "title": "Fluxos de Negócio por Tipo de Fluxo (PIMS e Processos)",
+    "route": "/docs/arquitetura-fluxos-negocio-pims"
+  },
+  "next": {
+    "id": "arquitetura-central-escalation",
+    "title": "Central de Escalation (Arquitetura, Estados e Regras)",
+    "route": "/docs/arquitetura-central-escalation"
+  }
+}

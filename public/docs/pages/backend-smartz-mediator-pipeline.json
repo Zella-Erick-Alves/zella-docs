@@ -1,0 +1,88 @@
+{
+  "id": "backend-smartz-mediator-pipeline",
+  "title": "SmartZ.Mediator, Pipeline Behaviors e Exemplos CQRS",
+  "section": "backend",
+  "sectionLabel": "Backend",
+  "order": 6,
+  "summary": "Análise profunda da biblioteca interna SmartZ.Mediator, registro DI, ordem exata dos 4 Pipeline Behaviors, 5 exemplos reais de Commands/Queries e guia prático de implementação CQRS.",
+  "tags": [
+    "smartz-mediator",
+    "cqrs",
+    "pipeline-behaviors",
+    "fluentvalidation",
+    "opentelemetry"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## O que é o `SmartZ.Mediator`\n\nO **ZELLA não utiliza MediatR de terceiros**: ele possui uma **biblioteca interna própria** em `API/SmartZ.Mediator` com zero dependências externas além de `Microsoft.Extensions.DependencyInjection.Abstractions`.\n\n- **Separação conceitual:** **CQRS** é o padrão arquitetural que separa leitura (`IQuery<TResponse>`) de escrita (`ICommand` / `ICommand<TResponse>`); o **`SmartZ.Mediator`** é o mecanismo leve de despacho em memória que desacopla os endpoints Minimal API dos handlers e compõe comportamentos transversais (`IPipelineBehavior<TRequest, TResponse>`).\n- **Escala atual auditada:** **633 Commands**, **867 Queries**, **1.499 Handlers** e **523 Commands transacionais** (`ITransactionalCommand`).\n\n## Implementação real e ciclo de vida no DI\n\n1. **Contratos (`SmartZ.Mediator/Abstractions/`):** `IMediator` (`Send<TResponse>`, `Send`, `Publish`), `IRequest<TResponse>`, `IRequest`, `ICommand<TResponse>`, `ICommand`, `IQuery<TResponse>`, `IRequestHandler<,>`, `ICommandHandler<,>`, `IQueryHandler<,>`, `INotification`, `INotificationHandler<>` e `IPipelineBehavior<,>`.\n2. **Descoberta e Lifetime (`ServiceCollectionExtensions.cs`):** `AddMediator(...)` escaneia os assemblies (`SmartZ.Application` e `SmartZ.API`), registrando `IMediator`, todos os handlers e todos os `IPipelineBehavior<,>` como **Transient** (resolvidos a partir do `IServiceProvider` do escopo HTTP/Worker atual).\n3. **Cache e composição (`RequestHandlerWrapper.cs`):** `RequestHandlerWrapperCache` evita reflection repetida por request. Para cada chamada, o wrapper obtém `GetServices<IPipelineBehavior<TRequest, TResponse>>()`, inverte a sequência com `.Reverse()` e encadeia delegates até `handler.Handle(request, cancellationToken)`.\n\n## Fluxo de despacho e ordem real dos 4 Behaviors\n\nExtraído diretamente de `API/SmartZ.Application/DependencyInjection.cs` (linhas 70–76):\n\n```mermaid\nsequenceDiagram\n  participant EP as Endpoint Minimal API\n  participant M as SmartZ.Mediator\n  participant B1 as 1. TracingBehavior\n  participant B2 as 2. LoggingBehavior\n  participant B3 as 3. ValidationBehavior\n  participant B4 as 4. TransactionBehavior\n  participant H as Command/Query Handler\n  EP->>M: Send(request, ct)\n  M->>B1: StartActivity(\"CQRS ...\")\n  B1->>B2: LogContext + Stopwatch\n  B2->>B3: FluentValidation (paralelo)\n  alt Validação falhou\n    B3-->>EP: ValidationException → 400 ProblemDetails\n  else Válido\n    B3->>B4: Verifica ITransactionalCommand\n    B4->>H: Handle(request, ct)\n    H-->>B4: Response / INotificador\n    B4-->>B2: Commit ou Rollback + PostCommitQueue\n    B2-->>B1: Log Completed (ms)\n    B1-->>EP: Status Ok → EndpointEnvelope<T>\n  end\n```\n\n### Detalhamento de cada Behavior\n\n| Ordem | Behavior | Quando executa | Curto-circuito / Falha |\n| --- | --- | --- | --- |\n| 1 | `TracingBehavior` | Todas as Queries e Commands | Cria `Activity` na `ActivitySource(\"SmartZ.Mediator\")`; em exceção marca `ActivityStatusCode.Error` e `exception.type`. |\n| 2 | `LoggingBehavior` | Todas as Queries e Commands | Empurra `CqrsRequestType`, `CqrsRequestName` e `CqrsExecutionId` no Serilog; classifica falhas (`Canceled`, `Timeout`, `Integration`, `Validation`, `Concurrency`, `Persistence`, `Unexpected`) e evita log duplicado de stack trace quando há boundary terminal (`Http`, `Hangfire`, `HostedWorker`). |\n| 3 | `ValidationBehavior` | Requests que possuam `IValidator<TRequest>` | Roda validadores FluentValidation com `Task.WhenAll`, traduz mensagens via `IStringLocalizer<SharedResources>` e lança `ValidationException` antes de tocar no banco. |\n| 4 | `TransactionBehavior` | Somente `ITransactionalCommand` | Queries e Commands não marcados passam direto (`await next()`). Para transacionais, valida sessão, abre `ITransactionExecutor`, gerencia `Transacao`, faz commit/rollback e despacha `IPostCommitNotificationQueue`. |\n\n## 5 Exemplos reais de Commands e Queries no ZELLA\n\n| Categoria | Request | Endpoint | Validator / Transação |\n| --- | --- | --- | --- |\n| **1. Query simples** | `ObterEscalationPorIdQuery` | `GET /api/v1/Escalation/{id}` (`EscalationsEndpoints.cs`) | Sem transação, leitura direta. |\n| **2. Query paginada** | `ObterTodosEscalationsQuery` | `GET /api/v1/Escalation/` (`EscalationsEndpoints.cs`) | Paginação via `EndpointBase.Paginacao(...)` + `PagedList<T>`. |\n| **3. Command simples (leitura/estado)** | `ObterFuncionalidadesEstabelecimentoQuery` / `CancelarEscalationCommand` | `POST /api/v1/EscalationWorkflow/.../cancelamento` (`EscalationWorkflowEndpoints.cs`) | Valida domínio em `InstanciaEscalation.Cancelar(...)`. |\n| **4. Command com FluentValidation** | `CriarRegraEscalationCommand` + `CriarRegraEscalationCommandValidator` | `POST /api/v1/EscalationWorkflow/.../regras` | Validado em `ValidationBehavior` antes do handler. |\n| **5. Command transacional** | `AtualizarFuncionalidadesEstabelecimentoCommand` / `SolicitarImportacaoCommand` | `PUT /api/v1/FuncionalidadesEstabelecimento/{id}/lote` | Implementa `ITransactionalCommand`; commit/rollback gerido por `TransactionBehavior` + pós-commit. |\n\n## Como implementar um novo caso de uso CQRS\n\n1. Crie a pasta da operação em `API/SmartZ.Application/Features/<Modulo>/<Recurso>/(Commands|Queries)/<Operacao>/`.\n2. Defina o Request implementando `IQuery<TResponse>`, `ICommand<TResponse>` ou `ICommand` (adicione `ITransactionalCommand` se houver escrita com múltiplos saves ou auditoria transacional; use `ISerializableTransactionalCommand` apenas quando isolamento `Serializable` for estritamente necessário).\n3. Implemente o `Handler` (`IQueryHandler<,>` ou `ICommandHandler<,>`) propagando `CancellationToken` em todas as chamadas assíncronas.\n4. Crie um `AbstractValidator<TRequest>` quando houver regras de entrada — o `AddValidatorsFromAssembly` registra-o automaticamente.\n5. Registre a rota na Minimal API correspondente com `RequireClaimPermission` e retorno via `EndpointBase`.\n6. Crie testes unitários em `API/Tests/SmartZ.UnitTests/` cobrindo sucesso, validação e falhas de domínio.",
+  "toc": [
+    {
+      "id": "o-que-e-o-smartzmediator",
+      "text": "O que é o SmartZ.Mediator",
+      "level": 2
+    },
+    {
+      "id": "implementacao-real-e-ciclo-de-vida-no-di",
+      "text": "Implementação real e ciclo de vida no DI",
+      "level": 2
+    },
+    {
+      "id": "fluxo-de-despacho-e-ordem-real-dos-4-behaviors",
+      "text": "Fluxo de despacho e ordem real dos 4 Behaviors",
+      "level": 2
+    },
+    {
+      "id": "detalhamento-de-cada-behavior",
+      "text": "Detalhamento de cada Behavior",
+      "level": 3
+    },
+    {
+      "id": "5-exemplos-reais-de-commands-e-queries-no-zella",
+      "text": "5 Exemplos reais de Commands e Queries no ZELLA",
+      "level": 2
+    },
+    {
+      "id": "como-implementar-um-novo-caso-de-uso-cqrs",
+      "text": "Como implementar um novo caso de uso CQRS",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "API/SmartZ.Mediator/Core/Mediator.cs",
+      "symbol": "Mediator",
+      "note": "Implementação própria de IMediator (Send e Publish) com cache de wrappers"
+    },
+    {
+      "path": "API/SmartZ.Mediator/Core/RequestHandlerWrapper.cs",
+      "symbol": "RequestHandlerWrapper",
+      "note": "Montagem reversa da cadeia de IPipelineBehavior e invocação do handler"
+    },
+    {
+      "path": "API/SmartZ.Mediator/DependencyInjection/ServiceCollectionExtensions.cs",
+      "symbol": "AddMediator",
+      "note": "Scanning por reflection e registro Transient de IMediator, handlers e behaviors"
+    },
+    {
+      "path": "API/SmartZ.Application/DependencyInjection.cs",
+      "symbol": "AddApplication",
+      "note": "Ordem exata de registro dos 4 behaviors (Tracing → Logging → Validation → Transaction)"
+    }
+  ],
+  "related": [
+    "backend-minimal-apis-catalogo",
+    "backend-transacoes-unit-of-work",
+    "backend-cqrs-conceito-e-pratica",
+    "observabilidade-monitoramento"
+  ],
+  "prev": {
+    "id": "backend-classes-funcoes-compartilhadas",
+    "title": "Classes, Helpers e Utilitários Compartilhados da API",
+    "route": "/docs/backend-classes-funcoes-compartilhadas"
+  },
+  "next": {
+    "id": "backend-transacoes-unit-of-work",
+    "title": "Camada Transacional, Unit of Work e Outbox",
+    "route": "/docs/backend-transacoes-unit-of-work"
+  }
+}

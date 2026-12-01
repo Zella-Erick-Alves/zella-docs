@@ -44,13 +44,13 @@
     "integracoes-workers"
   ],
   "prev": {
-    "id": "arquitetura-classes-base-toasts-endpoints",
-    "title": "Classes Base, Toasts (WEB/API) e Endpoints de HealthCheck / Scalar",
-    "route": "/docs/arquitetura-classes-base-toasts-endpoints"
+    "id": "arquitetura-interceptors-guards-middlewares",
+    "title": "Interceptors, Guards, Middlewares e Filters (WEB e API)",
+    "route": "/docs/arquitetura-interceptors-guards-middlewares"
   },
   "next": {
-    "id": "frontend-arquitetura-angular",
-    "title": "Arquitetura Frontend Angular",
-    "route": "/docs/frontend-arquitetura-angular"
+    "id": "arquitetura-modularizacao-sistema",
+    "title": "Submenu Modularização (WEB e API)",
+    "route": "/docs/arquitetura-modularizacao-sistema"
   }
 }

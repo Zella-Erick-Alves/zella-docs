@@ -77,7 +77,7 @@ export function extractToc(markdown) {
 
 export function extractMermaidBlocks(markdown) {
   const blocks = [];
-  const regex = /```mermaid(?:\s+([^\n]+))?\r?\n([\s\S]*?)```/g;
+  const regex = /```mermaid(?:[ \t]+([^\r\n]+))?\r?\n([\s\S]*?)```/g;
   let match;
   while ((match = regex.exec(markdown)) !== null) {
     blocks.push({

@@ -55,9 +55,9 @@
     "backend-classes-funcoes-compartilhadas"
   ],
   "prev": {
-    "id": "backend-cqrs-conceito-e-pratica",
-    "title": "CQRS na Teoria e na Prática da ZELLA",
-    "route": "/docs/backend-cqrs-conceito-e-pratica"
+    "id": "backend-minimal-apis-catalogo",
+    "title": "Minimal APIs — Implementação, Contratos e Guia",
+    "route": "/docs/backend-minimal-apis-catalogo"
   },
   "next": {
     "id": "backend-classes-funcoes-compartilhadas",

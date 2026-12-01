@@ -1,0 +1,115 @@
+<div class="zd-page">
+  <header class="zd-page__header">
+    <h1>Central de Escalation — Catálogo Técnico</h1>
+    <p>
+      Visão documental (somente leitura) dos componentes WEB, API, Domain e Workers da Central de
+      Escalation do ZELLA, sua máquina de estados, invariantes de domínio e permissões. Consulte o
+      diagrama e a análise completa em
+      <a routerLink="/docs/arquitetura-central-escalation">Central de Escalation</a>.
+    </p>
+  </header>
+
+  @if (flows(); as flow) {
+    <section class="zd-section">
+      <h2>Estados e Transições (<code>EscalationStatus</code>)</h2>
+      <div class="zd-states-grid">
+        @for (st of flow.states; track st.value) {
+          <div class="zd-state-card">
+            <span class="zd-eyebrow">Enum {{ st.value }}</span>
+            <h3>{{ st.name }}</h3>
+            <p>{{ st.description }}</p>
+          </div>
+        }
+      </div>
+
+      <div class="zd-table-wrap">
+        <table class="zd-table">
+          <thead>
+            <tr>
+              <th>Origem</th>
+              <th>Destino</th>
+              <th>Gatilho</th>
+              <th>Ator permitido</th>
+              <th>Evento Outbox</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (tr of flow.transitions; track $index) {
+              <tr>
+                <td><strong>{{ tr.from }}</strong></td>
+                <td><strong>{{ tr.to }}</strong></td>
+                <td><code>{{ tr.trigger }}</code></td>
+                <td>{{ tr.actor }}</td>
+                <td><code>{{ tr.event }}</code></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Invariantes de Domínio Verificadas</h3>
+      <ul class="zd-invariants">
+        @for (inv of flow.invariants; track inv) {
+          <li>{{ inv }}</li>
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="zd-section">
+    <h2>Componentes Participantes ({{ components().length }})</h2>
+    <div class="zd-table-wrap">
+      <table class="zd-table">
+        <thead>
+          <tr>
+            <th>Camada</th>
+            <th>Componente</th>
+            <th>Rota / Origem</th>
+            <th>Responsabilidade</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (comp of components(); track comp.id) {
+            <tr>
+              <td><span class="zd-chip">{{ comp.layer }}</span></td>
+              <td>
+                <strong>{{ comp.name }}</strong>
+                <div class="zd-path"><code>{{ comp.path }}</code></div>
+              </td>
+              <td><code>{{ comp.route }}</code></td>
+              <td>{{ comp.responsibility }}</td>
+              <td><zd-status-badge [status]="comp.status" /></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="zd-section">
+    <h2>Matriz de Permissões WEB × API ({{ permissions().length }})</h2>
+    <div class="zd-table-wrap">
+      <table class="zd-table">
+        <thead>
+          <tr>
+            <th>Escopo</th>
+            <th>Claim</th>
+            <th>Ação</th>
+            <th>Arquivo de evidência</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of permissions(); track $index) {
+            <tr>
+              <td>{{ p.scope }}</td>
+              <td><code>{{ p.claim }}</code></td>
+              <td><code>{{ p.action }}</code></td>
+              <td><code>{{ p.source }}</code></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

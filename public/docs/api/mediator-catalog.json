@@ -1,0 +1,346 @@
+{
+  "generatedAt": "2026-12-01T11:09:26.736Z",
+  "libraryType": "Biblioteca interna própria (API/SmartZ.Mediator)",
+  "diRegistration": "API/SmartZ.Application/DependencyInjection.cs + API/SmartZ.API/Program.cs",
+  "pipelineBehaviors": [
+    {
+      "order": 1,
+      "name": "TracingBehavior<TRequest, TResponse>",
+      "path": "API/SmartZ.Application/Common/Behaviors/TracingBehavior.cs",
+      "responsibility": "Inicia Activity OpenTelemetry (\"SmartZ.Mediator\") com tags cqrs.request_type, cqrs.request_name e cqrs.execution_id; marca erro em exceções.",
+      "shortCircuits": false
+    },
+    {
+      "order": 2,
+      "name": "LoggingBehavior<TRequest, TResponse>",
+      "path": "API/SmartZ.Application/Common/Behaviors/LoggingBehavior.cs",
+      "responsibility": "Enriquece Serilog LogContext, mede Stopwatch, classifica falhas (Canceled, Timeout, Integration, Validation, Concurrency, Persistence, Unexpected) e distingue boundary terminal vs contexto.",
+      "shortCircuits": false
+    },
+    {
+      "order": 3,
+      "name": "ValidationBehavior<TRequest, TResponse>",
+      "path": "API/SmartZ.Application/Common/Behaviors/ValidationBehavior.cs",
+      "responsibility": "Executa todos os IValidator<TRequest> (FluentValidation) em paralelo, traduz mensagens via IStringLocalizer<SharedResources> e lança ValidationException em falha.",
+      "shortCircuits": true
+    },
+    {
+      "order": 4,
+      "name": "TransactionBehavior<TRequest, TResponse>",
+      "path": "API/SmartZ.Application/Common/Behaviors/TransactionBehavior.cs",
+      "responsibility": "Abre transação física via ITransactionExecutor apenas para ITransactionalCommand, registra auditoria Transacao/Sessao, gerencia commit/rollback, limpa ChangeTracker em falha e despacha IPostCommitNotificationQueue após commit.",
+      "shortCircuits": true
+    }
+  ],
+  "summary": {
+    "commands": 633,
+    "queries": 867,
+    "handlers": 1499,
+    "validators": 439,
+    "transactionalCommands": 523,
+    "serializableCommands": 30,
+    "behaviorCount": 4
+  },
+  "transactionalCommandsSample": [
+    {
+      "command": "AnexarDocumentoOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/AnexosOrdemPesagem/Commands/AnexarDocumentoOrdemPesagem/AnexarDocumentoOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "AtualizarDocumentoAnexoOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/AnexosOrdemPesagem/Commands/AtualizarDocumentoAnexoOrdemPesagem/AtualizarDocumentoAnexoOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "RemoverDocumentoAnexoOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/AnexosOrdemPesagem/Commands/RemoverDocumentoAnexoOrdemPesagem/RemoverDocumentoAnexoOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "AssociarEmLoteCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/Associacoes/Commands/AssociarEmLote/AssociarEmLoteCommand.cs"
+    },
+    {
+      "command": "AssociarLeveduraCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/Associacoes/Commands/AssociarLevedura/AssociarLeveduraCommand.cs"
+    },
+    {
+      "command": "ExcluirAssociacaoTagTanqueCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/Associacoes/Commands/ExcluirAssociacaoTagTanque/ExcluirAssociacaoTagTanqueCommand.cs"
+    },
+    {
+      "command": "ExpedirBagsPaletesLeveduraCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/Associacoes/Commands/ExpedirBagsPaletesLevedura/ExpedirBagsPaletesLeveduraCommand.cs"
+    },
+    {
+      "command": "RemoverAssociacaoLeveduraCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/Associacoes/Commands/RemoverAssociacaoLevedura/RemoverAssociacaoLeveduraCommand.cs"
+    },
+    {
+      "command": "AbrirOrdemPesagemCommand",
+      "isolation": "Serializable",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/AbrirOrdemPesagem/AbrirOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "AceitarOrdemPesagemCommand",
+      "isolation": "Serializable",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/AceitarOrdemPesagem/AceitarOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "AceitarOrdensPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/AceitarOrdensPesagem/AceitarOrdensPesagemCommand.cs"
+    },
+    {
+      "command": "AtualizarLeituraPlacaCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/AtualizarLeituraPlaca/AtualizarLeituraPlacaCommand.cs"
+    },
+    {
+      "command": "AtualizarOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/AtualizarOrdemPesagem/AtualizarOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "CriarOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/CriarOrdemPesagem/CriarOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "DescontarAgendadoParaRealizadoCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/DescontarAgendadoParaRealizado/DescontarAgendadoParaRealizadoCommand.cs"
+    },
+    {
+      "command": "EditarOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/EditarOrdemPesagem/EditarOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "ProcessarDescontosQualidadeCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/ProcessarDescontosQualidade/ProcessarDescontosQualidadeCommand.cs"
+    },
+    {
+      "command": "RegistrarEquipamentosAferidosCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/RegistrarEquipamentosAferidos/RegistrarEquipamentosAferidosCommand.cs"
+    },
+    {
+      "command": "RegistrarPesosOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/RegistrarPesosOrdemPesagem/RegistrarPesosOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "RemoverEquipamentoAferidoOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/RemoverEquipamentoAferidoOrdemPesagem/RemoverEquipamentoAferidoOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "RemoverOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/RemoverOrdemPesagem/RemoverOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "SalvarOrdemPesagemCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagem/Commands/SalvarOrdemPesagem/SalvarOrdemPesagemCommand.cs"
+    },
+    {
+      "command": "AbrirOrdemPesagemFerroviariaCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagemFerroviarias/Commands/AbrirOrdemPesagemFerroviaria/AbrirOrdemPesagemFerroviariaCommand.cs"
+    },
+    {
+      "command": "AceitarOrdemPesagemFerroviariaCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagemFerroviarias/Commands/AceitarOrdemPesagemFerroviaria/AceitarOrdemPesagemFerroviariaCommand.cs"
+    },
+    {
+      "command": "AlterarRegistroPesoFerroviarioCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagemFerroviarias/Commands/AlterarRegistroPesoFerroviario/AlterarRegistroPesoFerroviarioCommand.cs"
+    },
+    {
+      "command": "AtualizarOrdemPesagemFerroviariaCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagemFerroviarias/Commands/AtualizarOrdemPesagemFerroviaria/AtualizarOrdemPesagemFerroviariaCommand.cs"
+    },
+    {
+      "command": "AtualizarTransportadorOrdemPesagemFerroviariaCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagemFerroviarias/Commands/AtualizarTransportadorOrdemPesagemFerroviaria/AtualizarTransportadorOrdemPesagemFerroviariaCommand.cs"
+    },
+    {
+      "command": "RegistrarPesoTolfluxCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/OrdensPesagemFerroviarias/Tolflux/RegistrarPesoTolfluxCommand.cs"
+    },
+    {
+      "command": "CancelarRegistroPesoCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/RegistrosPeso/Commands/CancelarRegistroPeso/CancelarRegistroPesoCommand.cs"
+    },
+    {
+      "command": "RecusarRegistroPesoCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Balanca/RegistrosPeso/Commands/RecusarRegistroPeso/RecusarRegistroPesoCommand.cs"
+    },
+    {
+      "command": "AdicionarAtualizarParametroChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/ChecklistsProcesso/Commands/AdicionarAtualizarParametroChecklist/AdicionarAtualizarParametroChecklistCommand.cs"
+    },
+    {
+      "command": "AdicionarTemplateChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/ChecklistsProcesso/Commands/AdicionarTemplateChecklist/AdicionarTemplateChecklistCommand.cs"
+    },
+    {
+      "command": "AtualizarStatusChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/ChecklistsProcesso/Commands/AtualizarStatusChecklist/AtualizarStatusChecklistCommand.cs"
+    },
+    {
+      "command": "AtualizarTemplateChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/ChecklistsProcesso/Commands/AtualizarTemplateChecklist/AtualizarTemplateChecklistCommand.cs"
+    },
+    {
+      "command": "RemoverParametroChecklistMaterialCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/ChecklistsProcesso/Commands/RemoverParametroChecklistMaterial/RemoverParametroChecklistMaterialCommand.cs"
+    },
+    {
+      "command": "RemoverTemplateChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/ChecklistsProcesso/Commands/RemoverTemplateChecklist/RemoverTemplateChecklistCommand.cs"
+    },
+    {
+      "command": "AdicionarFilialChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/FiliaisChecklist/Commands/AdicionarFilialChecklist/AdicionarFilialChecklistCommand.cs"
+    },
+    {
+      "command": "AtualizarFilialChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/FiliaisChecklist/Commands/AtualizarFilialChecklist/AtualizarFilialChecklistCommand.cs"
+    },
+    {
+      "command": "RemoverFilialChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/FiliaisChecklist/Commands/RemoverFilialChecklist/RemoverFilialChecklistCommand.cs"
+    },
+    {
+      "command": "EnviarCancelamentoChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/Integracao/Commands/EnviarCancelamentoChecklist/EnviarCancelamentoChecklistCommand.cs"
+    },
+    {
+      "command": "EnviarChecklistAgendamentoCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/Integracao/Commands/EnviarChecklistAgendamento/EnviarChecklistAgendamentoCommand.cs"
+    },
+    {
+      "command": "AdicionarOcorrenciaChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/OcorrenciasChecklist/Commands/AdicionarOcorrenciaChecklist/AdicionarOcorrenciaChecklistCommand.cs"
+    },
+    {
+      "command": "AtualizarListaOcorrenciasChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/OcorrenciasChecklist/Commands/AtualizarListaOcorrenciasChecklist/AtualizarListaOcorrenciasChecklistCommand.cs"
+    },
+    {
+      "command": "AtualizarOcorrenciaChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/OcorrenciasChecklist/Commands/AtualizarOcorrenciaChecklist/AtualizarOcorrenciaChecklistCommand.cs"
+    },
+    {
+      "command": "RemoverOcorrenciaChecklistCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Checklists/OcorrenciasChecklist/Commands/RemoverOcorrenciaChecklist/RemoverOcorrenciaChecklistCommand.cs"
+    },
+    {
+      "command": "AtivarMfaTotpCommand",
+      "isolation": "Serializable",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autenticacao/Commands/AtivarMfaTotp/AtivarMfaTotpCommand.cs"
+    },
+    {
+      "command": "PersistirCadastroMotoristaMobileCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autenticacao/Commands/CadastrarMotoristaMobile/PersistirCadastroMotoristaMobileCommand.cs"
+    },
+    {
+      "command": "ConcluirLoginEntraCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autenticacao/Commands/ConcluirLoginEntra/ConcluirLoginEntraCommand.cs"
+    },
+    {
+      "command": "ConfirmarMfaCommand",
+      "isolation": "Serializable",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autenticacao/Commands/ConfirmarMfa/ConfirmarMfaCommand.cs"
+    },
+    {
+      "command": "InscreverUsuarioCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autenticacao/Commands/InscreverUsuario/InscreverUsuarioCommand.cs"
+    },
+    {
+      "command": "AdicionarAutonomoCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autonomos/Commands/AdicionarAutonomo/AdicionarAutonomoCommand.cs"
+    },
+    {
+      "command": "AdicionarLogTAACommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autonomos/Commands/AdicionarLogTAA/AdicionarLogTAACommand.cs"
+    },
+    {
+      "command": "AtualizarAutonomoCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autonomos/Commands/AtualizarAutonomo/AtualizarAutonomoCommand.cs"
+    },
+    {
+      "command": "AtualizarAutonomoTAACommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autonomos/Commands/AtualizarAutonomoTAA/AtualizarAutonomoTAACommand.cs"
+    },
+    {
+      "command": "AtualizarStatusPapelTAACommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autonomos/Commands/AtualizarStatusPapelTAA/AtualizarStatusPapelTAACommand.cs"
+    },
+    {
+      "command": "EnviarComandoAutonomoCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autonomos/Commands/EnviarComandoAutonomo/EnviarComandoAutonomoCommand.cs"
+    },
+    {
+      "command": "RecarregarCrachaTAACommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autonomos/Commands/RecarregarCrachaTAA/RecarregarCrachaTAACommand.cs"
+    },
+    {
+      "command": "RemoverAutonomoCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/Autonomos/Commands/RemoverAutonomo/RemoverAutonomoCommand.cs"
+    },
+    {
+      "command": "AdicionarAutonomoLocalCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/AutonomosLocais/Commands/AdicionarAutonomoLocal/AdicionarAutonomoLocalCommand.cs"
+    },
+    {
+      "command": "AtualizarAutonomoLocalCommand",
+      "isolation": "Default (ReadCommitted)",
+      "file": "API/SmartZ.Application/Features/Configuracao/AutonomosLocais/Commands/AtualizarAutonomoLocal/AtualizarAutonomoLocalCommand.cs"
+    }
+  ]
+}

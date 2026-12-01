@@ -61,8 +61,8 @@
     "route": "/docs/devops-cicd-infraestrutura"
   },
   "next": {
-    "id": "devops-criptografia-runbooks",
-    "title": "Criptografia de Documentos e Runbooks Operacionais",
-    "route": "/docs/devops-criptografia-runbooks"
+    "id": "devops-ambientes-web-e-api",
+    "title": "Ambientes e Configurações (WEB, API e Precedência)",
+    "route": "/docs/devops-ambientes-web-e-api"
   }
 }

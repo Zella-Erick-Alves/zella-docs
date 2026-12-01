@@ -63,9 +63,9 @@
     "seguranca-autenticacao-autorizacao"
   ],
   "prev": {
-    "id": "integracoes-importacoes-planilhas",
-    "title": "Catálogo de Importações de Planilhas Excel (docs/imports)",
-    "route": "/docs/integracoes-importacoes-planilhas"
+    "id": "integracoes-catalogo-externo",
+    "title": "Catálogo Completo de Integrações Externas",
+    "route": "/docs/integracoes-catalogo-externo"
   },
   "next": {
     "id": "observabilidade-tipos-de-logs",

@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-01T11:09:18.666Z",
+  "matrix": [
+    {
+      "environment": "Development / Debug",
+      "webConfig": "development / debug (environment.debug.ts)",
+      "apiConfig": "appsettings.Development.json + launchSettings.json",
+      "database": "SQL Server local (ou Oracle via TipoBanco=oracle)",
+      "authMode": "modoAutenticacao = 1 (Debug) / JWT Cookie HttpOnly",
+      "observability": "Serilog Console + SQL Sink + Aspire CaptureHttpBodies",
+      "notes": "sourceMap=true, optimization=false no WEB; Swagger/Scalar habilitados na API."
+    },
+    {
+      "environment": "Staging (stg)",
+      "webConfig": "stg (environment.stg.ts)",
+      "apiConfig": "appsettings.Staging.json",
+      "database": "SQL Server Staging (DefaultConnection)",
+      "authMode": "modoAutenticacao = 3 / JWT + MFA TOTP",
+      "observability": "Serilog + OpenTelemetry + DocumentOcr habilitado em Staging",
+      "notes": "optimization=true, sourceMap=false no WEB; DocumentOcr presente apenas em Staging."
+    },
+    {
+      "environment": "Production (prod)",
+      "webConfig": "production / prod (environment.prod.ts)",
+      "apiConfig": "appsettings.Production.json + Env Vars",
+      "database": "SQL Server Produção (DefaultConnection)",
+      "authMode": "modoAutenticacao = 3 / JWT + MFA + Rate Limiting",
+      "observability": "Serilog + OpenTelemetry + HealthChecks /health",
+      "notes": "ATENÇÃO: environment.prod.ts não sobrescreve production: true (herda false de common)."
+    }
+  ]
+}

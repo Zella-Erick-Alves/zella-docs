@@ -65,8 +65,8 @@
     "route": "/docs/backend-regras-calculos-dominio"
   },
   "next": {
-    "id": "integracoes-workers",
-    "title": "Integrações Externas, Mensageria e Workers",
-    "route": "/docs/integracoes-workers"
+    "id": "backend-smartz-mediator-pipeline",
+    "title": "SmartZ.Mediator, Pipeline Behaviors e Exemplos CQRS",
+    "route": "/docs/backend-smartz-mediator-pipeline"
   }
 }

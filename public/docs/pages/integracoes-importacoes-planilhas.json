@@ -61,8 +61,8 @@
     "route": "/docs/integracoes-ia-zeca-ocr-autoatendimento"
   },
   "next": {
-    "id": "observabilidade-monitoramento",
-    "title": "Observabilidade, Logging e Health Checks",
-    "route": "/docs/observabilidade-monitoramento"
+    "id": "integracoes-catalogo-externo",
+    "title": "Catálogo Completo de Integrações Externas",
+    "route": "/docs/integracoes-catalogo-externo"
   }
 }

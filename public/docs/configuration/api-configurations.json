@@ -1,0 +1,2171 @@
+{
+  "generatedAt": "2026-12-01T11:09:18.663Z",
+  "sourceFiles": [
+    "API/SmartZ.API/appsettings.json",
+    "API/SmartZ.API/appsettings.Development.json",
+    "API/SmartZ.API/appsettings.Staging.json",
+    "API/SmartZ.API/appsettings.Production.json"
+  ],
+  "precedenceOrder": [
+    "1. appsettings.json (base)",
+    "2. appsettings.{ASPNETCORE_ENVIRONMENT}.json (Development / Staging / Production)",
+    "3. User Secrets (somente em Development, quando configurado)",
+    "4. Variáveis de ambiente (ASPNETCORE_* / DOTNET_* / prefixo duplo __)",
+    "5. Argumentos de linha de comando (args)",
+    "6. Override em memória no Program.cs (Serilog:WriteTo MSSqlServer connectionString resolution)"
+  ],
+  "keys": [
+    {
+      "id": "api:allowedhosts",
+      "key": "AllowedHosts",
+      "section": "AllowedHosts",
+      "category": "Aplicação",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:aspire-capturehttpbodies-enabled",
+      "key": "Aspire:CaptureHttpBodies:Enabled",
+      "section": "Aspire",
+      "category": "Observabilidade e Logs",
+      "type": "boolean",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging"
+      ],
+      "sampleValue": "<boolean>"
+    },
+    {
+      "id": "api:aspire-capturehttpbodies-maximumbodylength",
+      "key": "Aspire:CaptureHttpBodies:MaximumBodyLength",
+      "section": "Aspire",
+      "category": "Observabilidade e Logs",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:authenticationsettings-chavecriptografia",
+      "key": "AuthenticationSettings:ChaveCriptografia",
+      "section": "AuthenticationSettings",
+      "category": "Autenticação e JWT",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:authenticationsettings-emissor",
+      "key": "AuthenticationSettings:Emissor",
+      "section": "AuthenticationSettings",
+      "category": "Autenticação e JWT",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:authenticationsettings-tempoexpiracao",
+      "key": "AuthenticationSettings:TempoExpiracao",
+      "section": "AuthenticationSettings",
+      "category": "Autenticação e JWT",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:authenticationsettings-validopara",
+      "key": "AuthenticationSettings:ValidoPara",
+      "section": "AuthenticationSettings",
+      "category": "Autenticação e JWT",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:autoatendimento-blip-chaveintegracao",
+      "key": "Autoatendimento:Blip:ChaveIntegracao",
+      "section": "Autoatendimento",
+      "category": "IA e Autoatendimento",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:autoatendimento-blip-usuarioemissorid",
+      "key": "Autoatendimento:Blip:UsuarioEmissorId",
+      "section": "Autoatendimento",
+      "category": "IA e Autoatendimento",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:autoatendimento-urlpublica",
+      "key": "Autoatendimento:UrlPublica",
+      "section": "Autoatendimento",
+      "category": "IA e Autoatendimento",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:autoatendimento-validadeconviteminutos",
+      "key": "Autoatendimento:ValidadeConviteMinutos",
+      "section": "Autoatendimento",
+      "category": "IA e Autoatendimento",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:autoatendimento-validadesessaominutos",
+      "key": "Autoatendimento:ValidadeSessaoMinutos",
+      "section": "Autoatendimento",
+      "category": "IA e Autoatendimento",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:blip-authorization",
+      "key": "Blip:Authorization",
+      "section": "Blip",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:blip-componentparametertypewhatsapp",
+      "key": "Blip:ComponentParameterTypeWhatsapp",
+      "section": "Blip",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:blip-componenttype",
+      "key": "Blip:ComponentType",
+      "section": "Blip",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:blip-contenttype",
+      "key": "Blip:ContentType",
+      "section": "Blip",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:blip-languagecode",
+      "key": "Blip:LanguageCode",
+      "section": "Blip",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:blip-languagepolicy",
+      "key": "Blip:LanguagePolicy",
+      "section": "Blip",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:blip-namespacemensagem",
+      "key": "Blip:NamespaceMensagem",
+      "section": "Blip",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:blip-urlenviowhatsapp",
+      "key": "Blip:UrlEnvioWhatsapp",
+      "section": "Blip",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:checklist-filialid",
+      "key": "Checklist:FilialId",
+      "section": "Checklist",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:checklist-password",
+      "key": "Checklist:Password",
+      "section": "Checklist",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:checklist-url",
+      "key": "Checklist:Url",
+      "section": "Checklist",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:checklist-user",
+      "key": "Checklist:User",
+      "section": "Checklist",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:connectionstrings-defaultconnection",
+      "key": "ConnectionStrings:DefaultConnection",
+      "section": "ConnectionStrings",
+      "category": "Banco de Dados",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:connectionstrings-oracleconnection",
+      "key": "ConnectionStrings:OracleConnection",
+      "section": "ConnectionStrings",
+      "category": "Banco de Dados",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:connectionstrings-oracledocker",
+      "key": "ConnectionStrings:OracleDocker",
+      "section": "ConnectionStrings",
+      "category": "Banco de Dados",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:cors-allowedorigins",
+      "key": "Cors:AllowedOrigins",
+      "section": "Cors",
+      "category": "CORS e Rede",
+      "type": "array",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<array>"
+    },
+    {
+      "id": "api:criptografia-chaveaes",
+      "key": "Criptografia:ChaveAES",
+      "section": "Criptografia",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-caminhochaves",
+      "key": "CriptografiaDocumento:CaminhoChaves",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-chavemestraid",
+      "key": "CriptografiaDocumento:ChaveMestraId",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-chavesmestrasbase64",
+      "key": "CriptografiaDocumento:ChavesMestrasBase64",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "object",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-chavesmestrasbase64-development-v1",
+      "key": "CriptografiaDocumento:ChavesMestrasBase64:development-v1",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-chavesprotegidas",
+      "key": "CriptografiaDocumento:ChavesProtegidas",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "object",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-chavesprotegidas-development-v1-arquivo",
+      "key": "CriptografiaDocumento:ChavesProtegidas:development-v1:Arquivo",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-chavesprotegidas-development-v1-certificatethumbprint",
+      "key": "CriptografiaDocumento:ChavesProtegidas:development-v1:CertificateThumbprint",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-chavesprotegidas-development-v1-storelocation",
+      "key": "CriptografiaDocumento:ChavesProtegidas:development-v1:StoreLocation",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-chavesprotegidas-development-v1-storename",
+      "key": "CriptografiaDocumento:ChavesProtegidas:development-v1:StoreName",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:criptografiadocumento-origemchavemestra",
+      "key": "CriptografiaDocumento:OrigemChaveMestra",
+      "section": "CriptografiaDocumento",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:datavalid-consumerkey",
+      "key": "DataValid:ConsumerKey",
+      "section": "DataValid",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:datavalid-consumersecret",
+      "key": "DataValid:ConsumerSecret",
+      "section": "DataValid",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:defaultschema",
+      "key": "DefaultSchema",
+      "section": "DefaultSchema",
+      "category": "Banco de Dados",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:documentocr-baseurl",
+      "key": "DocumentOcr:BaseUrl",
+      "section": "DocumentOcr",
+      "category": "IA e Autoatendimento",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Staging"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:documentocr-enabled",
+      "key": "DocumentOcr:Enabled",
+      "section": "DocumentOcr",
+      "category": "IA e Autoatendimento",
+      "type": "boolean",
+      "sensitivity": "public",
+      "environments": [
+        "Staging"
+      ],
+      "sampleValue": "<boolean>"
+    },
+    {
+      "id": "api:documentocr-timeoutseconds",
+      "key": "DocumentOcr:TimeoutSeconds",
+      "section": "DocumentOcr",
+      "category": "IA e Autoatendimento",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Staging"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:emailsettings-enablessl",
+      "key": "EmailSettings:enableSsl",
+      "section": "EmailSettings",
+      "category": "E-mail e Mensageria",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:emailsettings-password",
+      "key": "EmailSettings:password",
+      "section": "EmailSettings",
+      "category": "E-mail e Mensageria",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:emailsettings-port",
+      "key": "EmailSettings:Port",
+      "section": "EmailSettings",
+      "category": "E-mail e Mensageria",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:emailsettings-senderemail",
+      "key": "EmailSettings:senderEmail",
+      "section": "EmailSettings",
+      "category": "E-mail e Mensageria",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:emailsettings-smtpserver",
+      "key": "EmailSettings:SmtpServer",
+      "section": "EmailSettings",
+      "category": "E-mail e Mensageria",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:emailsettings-username",
+      "key": "EmailSettings:username",
+      "section": "EmailSettings",
+      "category": "E-mail e Mensageria",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:extapi-baseurl",
+      "key": "ExtApi:BaseUrl",
+      "section": "ExtApi",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:extapi-email",
+      "key": "ExtApi:Email",
+      "section": "ExtApi",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:extapi-password",
+      "key": "ExtApi:Password",
+      "section": "ExtApi",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:extapi-tokenurl",
+      "key": "ExtApi:TokenUrl",
+      "section": "ExtApi",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:hashintegracao",
+      "key": "HashIntegracao",
+      "section": "HashIntegracao",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:importacoes-hangfire-atrasofalhasegundos",
+      "key": "Importacoes:Hangfire:AtrasoFalhaSegundos",
+      "section": "Importacoes",
+      "category": "Hangfire e Importações",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:importacoes-hangfire-despacholeasesegundos",
+      "key": "Importacoes:Hangfire:DespachoLeaseSegundos",
+      "section": "Importacoes",
+      "category": "Hangfire e Importações",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:importacoes-hangfire-execucaoleasesegundos",
+      "key": "Importacoes:Hangfire:ExecucaoLeaseSegundos",
+      "section": "Importacoes",
+      "category": "Hangfire e Importações",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:importacoes-hangfire-habilitado",
+      "key": "Importacoes:Hangfire:Habilitado",
+      "section": "Importacoes",
+      "category": "Hangfire e Importações",
+      "type": "boolean",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<boolean>"
+    },
+    {
+      "id": "api:importacoes-hangfire-intervaloreconciliacaosegundos",
+      "key": "Importacoes:Hangfire:IntervaloReconciliacaoSegundos",
+      "section": "Importacoes",
+      "category": "Hangfire e Importações",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:importacoes-hangfire-maximoporciclo",
+      "key": "Importacoes:Hangfire:MaximoPorCiclo",
+      "section": "Importacoes",
+      "category": "Hangfire e Importações",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:importacoes-usuarios-criptografia-chaveatualid",
+      "key": "Importacoes:Usuarios:Criptografia:ChaveAtualId",
+      "section": "Importacoes",
+      "category": "Hangfire e Importações",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:importacoes-usuarios-criptografia-chaves-qas-key-2026-v1",
+      "key": "Importacoes:Usuarios:Criptografia:Chaves:qas-key-2026-v1",
+      "section": "Importacoes",
+      "category": "Hangfire e Importações",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:integracao-bembrasil-bearerlogin",
+      "key": "Integracao:BemBrasil:BearerLogin",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "boolean",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<boolean>"
+    },
+    {
+      "id": "api:integracao-bembrasil-loginpath",
+      "key": "Integracao:BemBrasil:LoginPath",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:integracao-bembrasil-senha",
+      "key": "Integracao:BemBrasil:Senha",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:integracao-bembrasil-url",
+      "key": "Integracao:BemBrasil:Url",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:integracao-bembrasil-usuario",
+      "key": "Integracao:BemBrasil:Usuario",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:integracao-saomartinho-bearerlogin",
+      "key": "Integracao:saomartinho:BearerLogin",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "boolean",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<boolean>"
+    },
+    {
+      "id": "api:integracao-saomartinho-loginpath",
+      "key": "Integracao:saomartinho:LoginPath",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:integracao-saomartinho-senha",
+      "key": "Integracao:saomartinho:Senha",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:integracao-saomartinho-url",
+      "key": "Integracao:saomartinho:Url",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:integracao-saomartinho-usuario",
+      "key": "Integracao:saomartinho:Usuario",
+      "section": "Integracao",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:integrasap",
+      "key": "IntegraSAP",
+      "section": "IntegraSAP",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:logging-loglevel-default",
+      "key": "Logging:LogLevel:Default",
+      "section": "Logging",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:logging-loglevel-microsoft",
+      "key": "Logging:LogLevel:Microsoft",
+      "section": "Logging",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:logging-loglevel-microsoft-hosting-lifetime",
+      "key": "Logging:LogLevel:Microsoft.Hosting.Lifetime",
+      "section": "Logging",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:logssmartz-tipolog",
+      "key": "LogsSmartz:TipoLog",
+      "section": "LogsSmartz",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:logssmartz-url",
+      "key": "LogsSmartz:Url",
+      "section": "LogsSmartz",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:senhaexpiracao-urlpublica",
+      "key": "SenhaExpiracao:UrlPublica",
+      "section": "SenhaExpiracao",
+      "category": "Segurança e Identidade",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:serilog-enrich",
+      "key": "Serilog:Enrich",
+      "section": "Serilog",
+      "category": "Observabilidade e Logs",
+      "type": "array",
+      "sensitivity": "public",
+      "environments": [
+        "Base"
+      ],
+      "sampleValue": "<array>"
+    },
+    {
+      "id": "api:serilog-minimumlevel-default",
+      "key": "Serilog:MinimumLevel:Default",
+      "section": "Serilog",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:serilog-minimumlevel-override-microsoft",
+      "key": "Serilog:MinimumLevel:Override:Microsoft",
+      "section": "Serilog",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:serilog-minimumlevel-override-smartz-application-common-behaviors-transactionbehavior",
+      "key": "Serilog:MinimumLevel:Override:SmartZ.Application.Common.Behaviors.TransactionBehavior",
+      "section": "Serilog",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:serilog-minimumlevel-override-system",
+      "key": "Serilog:MinimumLevel:Override:System",
+      "section": "Serilog",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:serilog-writeto",
+      "key": "Serilog:WriteTo",
+      "section": "Serilog",
+      "category": "Observabilidade e Logs",
+      "type": "array",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<array>"
+    },
+    {
+      "id": "api:serilogcolumnoptions-additionalcolumns",
+      "key": "SerilogColumnOptions:additionalColumns",
+      "section": "SerilogColumnOptions",
+      "category": "Observabilidade e Logs",
+      "type": "array",
+      "sensitivity": "public",
+      "environments": [
+        "Base"
+      ],
+      "sampleValue": "<array>"
+    },
+    {
+      "id": "api:serilogsinkoptions-autocreatesqltable",
+      "key": "SerilogSinkOptions:autoCreateSqlTable",
+      "section": "SerilogSinkOptions",
+      "category": "Observabilidade e Logs",
+      "type": "boolean",
+      "sensitivity": "public",
+      "environments": [
+        "Base"
+      ],
+      "sampleValue": "<boolean>"
+    },
+    {
+      "id": "api:serilogsinkoptions-tablename",
+      "key": "SerilogSinkOptions:tableName",
+      "section": "SerilogSinkOptions",
+      "category": "Observabilidade e Logs",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:signalrcorsurl",
+      "key": "SignalRCorsUrl",
+      "section": "SignalRCorsUrl",
+      "category": "SignalR",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:smtp-host",
+      "key": "SMTP:Host",
+      "section": "SMTP",
+      "category": "E-mail e Mensageria",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:smtp-porta",
+      "key": "SMTP:Porta",
+      "section": "SMTP",
+      "category": "E-mail e Mensageria",
+      "type": "number",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<number>"
+    },
+    {
+      "id": "api:smtp-senha",
+      "key": "SMTP:Senha",
+      "section": "SMTP",
+      "category": "E-mail e Mensageria",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:smtp-username",
+      "key": "SMTP:UserName",
+      "section": "SMTP",
+      "category": "E-mail e Mensageria",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:tdes-chavetdes",
+      "key": "TDES:ChaveTDES",
+      "section": "TDES",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:tdes-ivtdes",
+      "key": "TDES:IvTDES",
+      "section": "TDES",
+      "category": "Criptografia e Segurança",
+      "type": "string",
+      "sensitivity": "sensitive",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<REDACTED_SECRET>"
+    },
+    {
+      "id": "api:tipobanco",
+      "key": "TipoBanco",
+      "section": "TipoBanco",
+      "category": "Banco de Dados",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:urlcontroladorbalanca",
+      "key": "UrlControladorBalanca",
+      "section": "UrlControladorBalanca",
+      "category": "Dispositivos e Balança",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:zeca-baseurl",
+      "key": "Zeca:BaseUrl",
+      "section": "Zeca",
+      "category": "IA e Autoatendimento",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:zeca-clientid",
+      "key": "Zeca:ClientId",
+      "section": "Zeca",
+      "category": "IA e Autoatendimento",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:zeca-clientname",
+      "key": "Zeca:ClientName",
+      "section": "Zeca",
+      "category": "IA e Autoatendimento",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:zeca-zellabaseurl",
+      "key": "Zeca:ZellaBaseUrl",
+      "section": "Zeca",
+      "category": "IA e Autoatendimento",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Base",
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    },
+    {
+      "id": "api:zio-url",
+      "key": "ZIO:Url",
+      "section": "ZIO",
+      "category": "Integrações Externas",
+      "type": "string",
+      "sensitivity": "public",
+      "environments": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "sampleValue": "<string>"
+    }
+  ],
+  "optionsClasses": [
+    {
+      "className": "AuthenticationSettings",
+      "section": null,
+      "file": "API/SmartZ.API/Extensions/AuthenticationSettings.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "AutoatendimentoSettings",
+      "section": null,
+      "file": "API/SmartZ.Application/Features/IA/AutoatendimentoAgendamento/AutoatendimentoSettings.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "ChaveMestraProtegidaOptions",
+      "section": null,
+      "file": "API/SmartZ.Domain/Models/Seguranca/ChaveMestraProtegidaOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "ClientesImportacaoOptions",
+      "section": "Importacoes:Clientes",
+      "file": "API/SmartZ.Application/Features/Importacoes/Processors/Clientes/ClientesImportacaoOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "CriptografiaDocumentoOptions",
+      "section": null,
+      "file": "API/SmartZ.Domain/Models/Seguranca/CriptografiaDocumentoOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "DocumentOcrOptions",
+      "section": null,
+      "file": "API/SmartZ.Data/External/Clients/DocumentOcrOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "ImportacaoArquivoStorageOptions",
+      "section": "Importacoes:Arquivo",
+      "file": "API/SmartZ.Application/Features/Importacoes/Abstractions/ImportacaoArquivoStorageOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "ImportacoesHangfireOptions",
+      "section": "Importacoes:Hangfire",
+      "file": "API/SmartZ.API/Infrastructure/Importacoes/ImportacoesHangfireOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "IntegracaoRumoOptions",
+      "section": "Integracoes:Rumo",
+      "file": "API/SmartZ.API/Services/Integracao/IntegracaoRumoOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "MensageriaRetencaoOptions",
+      "section": "Mensageria:Retencao",
+      "file": "API/SmartZ.API/Background/Mensageria/MensageriaRetencaoOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "MensageriaRoteamentoOptions",
+      "section": null,
+      "file": "API/SmartZ.Application/Features/Configuracao/Mensageria/Routing/MensageriaRoteamentoOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "NodeRedFaturamentoSapOptions",
+      "section": "IntegracaoSapFaturamentoNodeRed",
+      "file": "API/SmartZ.API/Services/Integracao/NodeRedFaturamentoSapOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "SmtpServerSettings",
+      "section": null,
+      "file": "API/SmartZ.Data/External/Messaging/SmtpServerSettings.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "TransactionOptions",
+      "section": null,
+      "file": "API/SmartZ.TransactionAbstractions/Transactions/TransactionOptions.cs",
+      "hasInlineValidation": false
+    },
+    {
+      "className": "UsuariosImportacaoCriptografiaOptions",
+      "section": "Importacoes:Usuarios:Criptografia",
+      "file": "API/SmartZ.API/Infrastructure/Importacoes/UsuariosImportacaoCriptografiaOptions.cs",
+      "hasInlineValidation": false
+    }
+  ],
+  "envDivergences": [
+    {
+      "key": "Aspire:CaptureHttpBodies:Enabled",
+      "section": "Aspire",
+      "presentIn": [
+        "Development",
+        "Staging"
+      ],
+      "missingFrom": [
+        "Base",
+        "Production"
+      ]
+    },
+    {
+      "key": "Aspire:CaptureHttpBodies:MaximumBodyLength",
+      "section": "Aspire",
+      "presentIn": [
+        "Development",
+        "Staging"
+      ],
+      "missingFrom": [
+        "Base",
+        "Production"
+      ]
+    },
+    {
+      "key": "Blip:Authorization",
+      "section": "Blip",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Blip:ComponentParameterTypeWhatsapp",
+      "section": "Blip",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Blip:ComponentType",
+      "section": "Blip",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Blip:ContentType",
+      "section": "Blip",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Blip:LanguageCode",
+      "section": "Blip",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Blip:LanguagePolicy",
+      "section": "Blip",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Blip:NamespaceMensagem",
+      "section": "Blip",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Blip:UrlEnvioWhatsapp",
+      "section": "Blip",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Checklist:FilialId",
+      "section": "Checklist",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Checklist:Password",
+      "section": "Checklist",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Checklist:Url",
+      "section": "Checklist",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Checklist:User",
+      "section": "Checklist",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "ConnectionStrings:OracleConnection",
+      "section": "ConnectionStrings",
+      "presentIn": [
+        "Development"
+      ],
+      "missingFrom": [
+        "Base",
+        "Staging",
+        "Production"
+      ]
+    },
+    {
+      "key": "ConnectionStrings:OracleDocker",
+      "section": "ConnectionStrings",
+      "presentIn": [
+        "Development"
+      ],
+      "missingFrom": [
+        "Base",
+        "Staging",
+        "Production"
+      ]
+    },
+    {
+      "key": "Cors:AllowedOrigins",
+      "section": "Cors",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Criptografia:ChaveAES",
+      "section": "Criptografia",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:CaminhoChaves",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:ChaveMestraId",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:ChavesMestrasBase64",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base",
+        "Development"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:ChavesMestrasBase64:development-v1",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Development"
+      ],
+      "missingFrom": [
+        "Base",
+        "Staging",
+        "Production"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:ChavesProtegidas",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base",
+        "Development"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:ChavesProtegidas:development-v1:Arquivo",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Development"
+      ],
+      "missingFrom": [
+        "Base",
+        "Staging",
+        "Production"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:ChavesProtegidas:development-v1:CertificateThumbprint",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Development"
+      ],
+      "missingFrom": [
+        "Base",
+        "Staging",
+        "Production"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:ChavesProtegidas:development-v1:StoreLocation",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Development"
+      ],
+      "missingFrom": [
+        "Base",
+        "Staging",
+        "Production"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:ChavesProtegidas:development-v1:StoreName",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Development"
+      ],
+      "missingFrom": [
+        "Base",
+        "Staging",
+        "Production"
+      ]
+    },
+    {
+      "key": "CriptografiaDocumento:OrigemChaveMestra",
+      "section": "CriptografiaDocumento",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "DataValid:ConsumerKey",
+      "section": "DataValid",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "DataValid:ConsumerSecret",
+      "section": "DataValid",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "DefaultSchema",
+      "section": "DefaultSchema",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "DocumentOcr:BaseUrl",
+      "section": "DocumentOcr",
+      "presentIn": [
+        "Staging"
+      ],
+      "missingFrom": [
+        "Base",
+        "Development",
+        "Production"
+      ]
+    },
+    {
+      "key": "DocumentOcr:Enabled",
+      "section": "DocumentOcr",
+      "presentIn": [
+        "Staging"
+      ],
+      "missingFrom": [
+        "Base",
+        "Development",
+        "Production"
+      ]
+    },
+    {
+      "key": "DocumentOcr:TimeoutSeconds",
+      "section": "DocumentOcr",
+      "presentIn": [
+        "Staging"
+      ],
+      "missingFrom": [
+        "Base",
+        "Development",
+        "Production"
+      ]
+    },
+    {
+      "key": "HashIntegracao",
+      "section": "HashIntegracao",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "IntegraSAP",
+      "section": "IntegraSAP",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "LogsSmartz:TipoLog",
+      "section": "LogsSmartz",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "LogsSmartz:Url",
+      "section": "LogsSmartz",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "SignalRCorsUrl",
+      "section": "SignalRCorsUrl",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "SMTP:Host",
+      "section": "SMTP",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "SMTP:Porta",
+      "section": "SMTP",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "SMTP:Senha",
+      "section": "SMTP",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "SMTP:UserName",
+      "section": "SMTP",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "TDES:ChaveTDES",
+      "section": "TDES",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "TDES:IvTDES",
+      "section": "TDES",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "TipoBanco",
+      "section": "TipoBanco",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "UrlControladorBalanca",
+      "section": "UrlControladorBalanca",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    },
+    {
+      "key": "Zeca:ClientId",
+      "section": "Zeca",
+      "presentIn": [
+        "Development",
+        "Staging"
+      ],
+      "missingFrom": [
+        "Base",
+        "Production"
+      ]
+    },
+    {
+      "key": "Zeca:ClientName",
+      "section": "Zeca",
+      "presentIn": [
+        "Development",
+        "Staging"
+      ],
+      "missingFrom": [
+        "Base",
+        "Production"
+      ]
+    },
+    {
+      "key": "ZIO:Url",
+      "section": "ZIO",
+      "presentIn": [
+        "Development",
+        "Staging",
+        "Production"
+      ],
+      "missingFrom": [
+        "Base"
+      ]
+    }
+  ],
+  "summary": {
+    "totalKeys": 104,
+    "sensitiveKeyCount": 31,
+    "optionsClassCount": 15,
+    "envDivergenceCount": 50
+  }
+}

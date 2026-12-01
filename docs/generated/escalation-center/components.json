@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-01T11:09:24.597Z",
+  "components": [
+    {
+      "id": "web-central-shell",
+      "layer": "WEB",
+      "name": "MensageriaCentralComponent (Central de Escalation)",
+      "path": "WEB/src/app/features/configuracao/mensageria-central/mensageria-central.component.ts",
+      "route": "/configuracao/integracao/mensageria/modelo-mensagem/central",
+      "responsibility": "Shell unificado da Central de Escalation com abas: Início, Modelos de Mensagem, Canais, Mensagens/Disparos, Eventos, Cadastros de Escalation e Workflow de Aprovação.",
+      "exists": true,
+      "status": "verified"
+    },
+    {
+      "id": "web-workflow-aprovacao",
+      "layer": "WEB",
+      "name": "WorkflowAprovacaoComponent",
+      "path": "WEB/src/app/features/configuracao/mensageria-central/workflow/workflow-aprovacao.component.ts",
+      "route": "/configuracao/integracao/mensageria/modelo-mensagem/central/workflow",
+      "responsibility": "Gestão de regras multinível de aprovação, vínculo com cadastro operacional de Escalation (ADR-2026-10), visualização de instâncias, decisão (aprovar/reprovar) e cancelamento.",
+      "exists": true,
+      "status": "verified"
+    },
+    {
+      "id": "web-cadastros-escalation",
+      "layer": "WEB",
+      "name": "Escalation Listar/Editar (Legado Operacional)",
+      "path": "WEB/src/app/features/configuracao/escalation/listar/listar.component.ts",
+      "route": "/configuracao/integracao/mensageria/modelo-mensagem/central/cadastros-escalation",
+      "responsibility": "Cadastro operacional de notificadores, eventos do sistema e materiais associados ao Escalation. Rotas antigas /configuracao/escalation redirecionam para a Central.",
+      "exists": true,
+      "status": "verified"
+    },
+    {
+      "id": "api-escalation-workflow-endpoints",
+      "layer": "API",
+      "name": "EscalationWorkflowEndpoints",
+      "path": "API/SmartZ.API/Endpoints/Balanca/EscalationWorkflowEndpoints.cs",
+      "route": "/api/v1/EscalationWorkflow",
+      "responsibility": "Minimal APIs do workflow multinível: listar/criar regras, listar configurações operacionais, iniciar/listar/obter instâncias, registrar decisão e cancelar.",
+      "exists": true,
+      "status": "verified"
+    },
+    {
+      "id": "api-escalations-endpoints",
+      "layer": "API",
+      "name": "EscalationsEndpoints",
+      "path": "API/SmartZ.API/Endpoints/Balanca/EscalationsEndpoints.cs",
+      "route": "/api/v1/Escalation",
+      "responsibility": "Minimal APIs CRUD do cadastro operacional de Escalation (notificadores, eventos e materiais).",
+      "exists": true,
+      "status": "verified"
+    },
+    {
+      "id": "domain-instancia-escalation",
+      "layer": "Domain",
+      "name": "InstanciaEscalation & RegraEscalation",
+      "path": "API/SmartZ.Domain/Models/Escalation/InstanciaEscalation.cs",
+      "route": "SmartZ.Domain.Models.Aprovacao",
+      "responsibility": "Agregado rico que impõe máquina de estados (Pendente → Aprovada/Reprovada/Cancelada), segregação de função (solicitante não pode aprovar), validação de perfil por nível, idempotência e emissão de eventos de integração.",
+      "exists": true,
+      "status": "verified"
+    },
+    {
+      "id": "worker-escalation-email",
+      "layer": "Worker",
+      "name": "NotificacaoEscalationEmailWorker",
+      "path": "API/SmartZ.API/Background/Notificacoes/NotificacaoEscalationEmailWorker.cs",
+      "route": "Polling a cada 1 min",
+      "responsibility": "Processa fila de notificações por e-mail do Escalation operacional via MediatorPollingBackgroundService.",
+      "exists": true,
+      "status": "verified"
+    },
+    {
+      "id": "worker-mensageria-outbox",
+      "layer": "Worker",
+      "name": "OutboxMensageriaWorker & DisparoMensageriaWorker",
+      "path": "API/SmartZ.API/Background/Mensageria/OutboxMensageriaWorker.cs",
+      "route": "Outbox → Mensageria (Email/WhatsApp/InApp)",
+      "responsibility": "Consome eventos de integração (smartz.escalation.pendente.v1, smartz.escalation.decisao.v1, smartz.escalation.encerrado.v1) persistidos no Outbox e despacha pelos canais configurados.",
+      "exists": true,
+      "status": "verified"
+    }
+  ]
+}

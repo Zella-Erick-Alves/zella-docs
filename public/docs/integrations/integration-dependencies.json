@@ -1,0 +1,251 @@
+{
+  "generatedAt": "2026-12-01T11:13:16.166Z",
+  "dependencies": [
+    {
+      "integrationId": "sap-faturamento-nodered",
+      "name": "SAP Faturamento via Node-RED (Rodoviário & Ferroviário)",
+      "ownerModule": "Integracao / Processos",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [
+        "ProcessarOutboxFaturamentoSapWorker",
+        "ProcessarOutboxFaturamentoFerroviarioSapWorker",
+        "ReconciliacaoFaturamentoSapFerroviarioWorker"
+      ],
+      "endpoints": [
+        "/api/v1/FaturamentoSap",
+        "/api/v1/CriarSolicitacaoFaturamentoSapFerroviario",
+        "/api/v1/IntegracaoParceirosSap"
+      ],
+      "modularizationLink": "Central de Integrações / FuncionalidadesEstabelecimento"
+    },
+    {
+      "integrationId": "rumo-logistica",
+      "name": "Rumo Logística (Ferroviário)",
+      "ownerModule": "Integracao / Processos (Transbordo)",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [
+        "EnvioRumoOutboxWorker"
+      ],
+      "endpoints": [
+        "/api/v1/RumoLogs"
+      ],
+      "modularizationLink": "Central de Integrações"
+    },
+    {
+      "integrationId": "saomartinho-frota",
+      "name": "São Martinho — Cadastros de Frota",
+      "ownerModule": "Integracao / Frota",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "state": "CONDITIONALLY_ENABLED",
+      "workers": [
+        "ProcessarCadastroFrotaSaomartinhoWorker"
+      ],
+      "endpoints": [
+        "/api/v1/SaomartinhoCadastrosFrotaLogs"
+      ],
+      "modularizationLink": "Central de Integrações"
+    },
+    {
+      "integrationId": "bembrasil-external-api",
+      "name": "BemBrasil — API Externa Genérica",
+      "ownerModule": "Integracao",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "state": "CONDITIONALLY_ENABLED",
+      "workers": [],
+      "endpoints": [
+        "/api/v1/IntegraAgendamento",
+        "/api/v2/IntegraAgendamento"
+      ],
+      "modularizationLink": "Central de Integrações"
+    },
+    {
+      "integrationId": "blip-whatsapp",
+      "name": "Blip / WhatsApp (Mensageria & Autoatendimento)",
+      "ownerModule": "Configuracao (Mensageria / Escalation) / IA (Autoatendimento)",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [
+        "OutboxMensageriaWorker",
+        "DisparoMensageriaWorker"
+      ],
+      "endpoints": [
+        "/api/v1/IntegracaoBlipAutoatendimento",
+        "/api/v1/Mensageria"
+      ],
+      "modularizationLink": "Central de Escalation (Canais) + FuncionalidadesEstabelecimento (Autoatendimento)"
+    },
+    {
+      "integrationId": "smtp-email",
+      "name": "Servidor SMTP Corporativo (E-mail)",
+      "ownerModule": "Configuracao (Mensageria / Escalation / Segurança)",
+      "category": "SMTP",
+      "direction": "OUTBOUND",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [
+        "DisparoMensageriaWorker",
+        "NotificacaoEscalationEmailWorker",
+        "AvisoExpiracaoSenhaWorker"
+      ],
+      "endpoints": [
+        "/api/v1/Mensageria",
+        "/api/v1/MensageriaAdmin"
+      ],
+      "modularizationLink": "Central de Escalation (Canais)"
+    },
+    {
+      "integrationId": "zeca-ia",
+      "name": "ZECA — Assistente de IA e Access Tickets",
+      "ownerModule": "IA",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [],
+      "endpoints": [
+        "/api/v1/ZecaProxy",
+        "/api/v1/ZecaAccessTicket",
+        "/api/v1/Chat",
+        "/api/v1/IaConsulta"
+      ],
+      "modularizationLink": "Perfis IA / FuncionalidadesEstabelecimento"
+    },
+    {
+      "integrationId": "document-ocr",
+      "name": "Serviço de OCR de Documentos",
+      "ownerModule": "Documentos",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "state": "CONDITIONALLY_ENABLED",
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Documentos"
+      ],
+      "modularizationLink": "FuncionalidadesEstabelecimento (Leitura OCR)"
+    },
+    {
+      "integrationId": "datavalid-serpro",
+      "name": "DataValid (Serpro — Validação Biométrica/Cadastral)",
+      "ownerModule": "Integracao / Frota (Motorista)",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "state": "CONDITIONALLY_ENABLED",
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Facial"
+      ],
+      "modularizationLink": "FuncionalidadesEstabelecimento (Validação Facial/Motorista)"
+    },
+    {
+      "integrationId": "sefaz-nfe-cte",
+      "name": "SEFAZ (Consulta NF-e e CT-e)",
+      "ownerModule": "Integracao / Documentos",
+      "category": "SOAP",
+      "direction": "OUTBOUND",
+      "state": "IMPLEMENTED_NOT_CONFIRMED_ACTIVE",
+      "workers": [],
+      "endpoints": [
+        "/api/v1/IntegraOrdemPesagem"
+      ],
+      "modularizationLink": "FuncionalidadesEstabelecimento (Validação NF-e/CT-e)"
+    },
+    {
+      "integrationId": "conecta-checklist",
+      "name": "Conecta Checklist (Checklist Externo)",
+      "ownerModule": "Processos (Checklists)",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [
+        "ValidacaoChecklistWorker",
+        "ReconciliacaoChecklistVagaoWorker",
+        "ReenvioChecklistVagaoWorker"
+      ],
+      "endpoints": [
+        "/api/v1/ChecklistVagao"
+      ],
+      "modularizationLink": "Central de Integrações / FuncionalidadesEstabelecimento"
+    },
+    {
+      "integrationId": "zio-telemetria",
+      "name": "ZIO (Telemetria e Indicadores de Pátio/IoT)",
+      "ownerModule": "Integracao / Dashboards / IoT",
+      "category": "HTTP_REST",
+      "direction": "BIDIRECTIONAL",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Zio"
+      ],
+      "modularizationLink": "Central de Integrações"
+    },
+    {
+      "integrationId": "automacao-balanca-tolflux-tulha",
+      "name": "Automação de Pátio, Balança, Tolflux, Tulha e Impressora de Tickets",
+      "ownerModule": "Balanca / Processos / IoT",
+      "category": "DEVICE",
+      "direction": "BIDIRECTIONAL",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [],
+      "endpoints": [
+        "/api/v1/RegistroPeso",
+        "/api/v1/OrdensPesagem",
+        "/api/v1/TicketImpressao"
+      ],
+      "modularizationLink": "FuncionalidadesEstabelecimento / TicketImpressao"
+    },
+    {
+      "integrationId": "talend-contratos",
+      "name": "Talend — Integração de Contratos (Inbound)",
+      "ownerModule": "Integracao / Logistica",
+      "category": "WEBHOOK",
+      "direction": "INBOUND",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Talend/Contratos"
+      ],
+      "modularizationLink": "Central de Integrações"
+    },
+    {
+      "integrationId": "smartz-log-externo",
+      "name": "SmartZLogClient (Envio de Logs Externo)",
+      "ownerModule": "Observability",
+      "category": "HTTP_REST",
+      "direction": "OUTBOUND",
+      "state": "CONDITIONALLY_ENABLED",
+      "workers": [],
+      "endpoints": [],
+      "modularizationLink": "Nenhuma"
+    },
+    {
+      "integrationId": "esri-arcgis-maps",
+      "name": "Esri ArcGIS (Mapas no Frontend WEB)",
+      "ownerModule": "WEB (Logística / Localização)",
+      "category": "SDK",
+      "direction": "OUTBOUND",
+      "state": "ACTIVE_IN_CODE",
+      "workers": [],
+      "endpoints": [],
+      "modularizationLink": "Nenhuma"
+    },
+    {
+      "integrationId": "entra-id-sso",
+      "name": "Microsoft Entra ID (SSO Corporativo)",
+      "ownerModule": "Seguranca / Autenticacao",
+      "category": "SDK",
+      "direction": "BIDIRECTIONAL",
+      "state": "CONDITIONALLY_ENABLED",
+      "workers": [],
+      "endpoints": [
+        "/api/v1/Autenticacao"
+      ],
+      "modularizationLink": "modoAutenticacao"
+    }
+  ]
+}

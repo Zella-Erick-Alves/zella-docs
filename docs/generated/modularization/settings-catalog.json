@@ -1,0 +1,201 @@
+{
+  "generatedAt": "2026-12-01T11:09:23.798Z",
+  "menuSource": "WEB/src/app/shared/layout/app.menu.service.ts",
+  "menuLabel": "Configuração → Modularização",
+  "items": [
+    {
+      "id": "imagens-sistema",
+      "name": "Imagens do Sistema",
+      "menuCode": "imgsys",
+      "webRoute": "/configuracao/imagens-sistema",
+      "webFeaturePath": "WEB/src/app/features/configuracao/imagens-sistema",
+      "apiEndpointPath": "API/SmartZ.API/Endpoints/Sistema/ImagensSistemaEndpoints.cs",
+      "apiBaseRoute": "/api/v1/ImagensSistema",
+      "scope": "Global / Estabelecimento",
+      "claim": "ImagensSistema",
+      "description": "Personalização de logotipos, identidade visual e imagens carregadas no inicializador do WEB e em relatórios/tickets.",
+      "impactAreas": [
+        "Layout/Shell WEB (app.config.ts)",
+        "Relatórios e Tickets de Impressão",
+        "Tela de Login"
+      ],
+      "escalationRelation": "Indireta (identidade visual em e-mails/telas)",
+      "verifiedInMenu": true,
+      "verifiedWeb": true,
+      "verifiedApi": true,
+      "apiRoutes": [
+        "GET /api/v1/ImagensSistema/",
+        "POST /api/v1/ImagensSistema/",
+        "DELETE /api/v1/ImagensSistema/{id:guid}"
+      ],
+      "webTests": [
+        "WEB/src/app/features/configuracao/imagens-sistema/imagens-sistema.component.spec.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "campo-complementar",
+      "name": "Campos Complementares",
+      "menuCode": "campcomp",
+      "webRoute": "/configuracao/campo-complementar",
+      "webFeaturePath": "WEB/src/app/features/configuracao/campo-complementar",
+      "apiEndpointPath": "API/SmartZ.API/Endpoints/Sistema/CamposComplementaresEndpoints.cs",
+      "apiBaseRoute": "/api/v1/CamposComplementares",
+      "scope": "Global / Recurso",
+      "claim": "CampoComplementar",
+      "description": "Definição dinâmica de campos extras customizados por cliente/operação sem alteração de schema fixo.",
+      "impactAreas": [
+        "Agendamentos",
+        "Ordens de Pesagem",
+        "Cadastros Operacionais"
+      ],
+      "escalationRelation": "Nenhuma relação direta verificada",
+      "verifiedInMenu": true,
+      "verifiedWeb": true,
+      "verifiedApi": true,
+      "apiRoutes": [
+        "GET /api/v1/CamposComplementares/",
+        "POST /api/v1/CamposComplementares/pesquisa",
+        "GET /api/v1/CamposComplementares/{id:guid}",
+        "GET /api/v1/CamposComplementares/{recurso}",
+        "GET /api/v1/CamposComplementares/codigo/{codigo}",
+        "POST /api/v1/CamposComplementares/",
+        "PUT /api/v1/CamposComplementares/{id:guid}",
+        "DELETE /api/v1/CamposComplementares/{id:guid}"
+      ],
+      "webTests": [
+        "WEB/src/app/features/configuracao/campo-complementar/editar/editar.component.spec.ts",
+        "WEB/src/app/features/configuracao/campo-complementar/listar/listar.component.spec.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "modelo-agendamento",
+      "name": "Modelo de Agendamento",
+      "menuCode": "modagt",
+      "webRoute": "/configuracao/modelo-agendamento",
+      "webFeaturePath": "WEB/src/app/features/configuracao/modelo-agendamento",
+      "apiEndpointPath": "API/SmartZ.API/Endpoints/Configuracao/ModeloAgendamentoEndpoints.cs",
+      "apiBaseRoute": "/api/v1/ModeloAgendamento",
+      "scope": "Estabelecimento / Tipo de Operação",
+      "claim": "ModeloAgendamento",
+      "description": "Configuração modular dos campos, etapas e regras de preenchimento exibidos nos formulários de agendamento.",
+      "impactAreas": [
+        "Agendamento Rodoviário",
+        "Autoatendimento",
+        "Validações de Criação de Agendamento"
+      ],
+      "escalationRelation": "Indireta (eventos de agendamento podem disparar regras de Escalation)",
+      "verifiedInMenu": true,
+      "verifiedWeb": true,
+      "verifiedApi": true,
+      "apiRoutes": [
+        "GET /api/v1/ModeloAgendamento/",
+        "PUT /api/v1/ModeloAgendamento/"
+      ],
+      "webTests": [
+        "WEB/src/app/features/configuracao/modelo-agendamento/modelo-agendamento.component.spec.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "cartoes-kanban",
+      "name": "Modelo de Card (Cartões Kanban)",
+      "menuCode": "cartoeskanban",
+      "webRoute": "/configuracao/cartoes-kanban",
+      "webFeaturePath": "WEB/src/app/features/configuracao/cartoes-kanban",
+      "apiEndpointPath": "API/SmartZ.API/Endpoints/Logistica/ConfiguracaoCardWorkflowEndpoints.cs",
+      "apiBaseRoute": "/api/v1/ConfiguracaoCardWorkflow",
+      "scope": "Estabelecimento / Fluxo",
+      "claim": "ConfiguracaoCardWorkflow",
+      "description": "Configuração modular dos campos visíveis, ordenação e destaque visual nos cartões do Workflow/Kanban de pátio.",
+      "impactAreas": [
+        "Workflow Kanban",
+        "Monitoramento de Pátio",
+        "Fluxo de Processo"
+      ],
+      "escalationRelation": "Indireta (cards do Kanban exibem bloqueios/ocorrências que podem exigir Escalation)",
+      "verifiedInMenu": true,
+      "verifiedWeb": true,
+      "verifiedApi": true,
+      "apiRoutes": [
+        "GET /api/v1/ConfiguracaoCardWorkflow/ConfiguracaoCard/{estabelecimentoId:guid}",
+        "GET /api/v1/ConfiguracaoCardWorkflow/ConfiguracaoCard/Estabelecimentos",
+        "PUT /api/v1/ConfiguracaoCardWorkflow/ConfiguracaoCard/{estabelecimentoId:guid}"
+      ],
+      "webTests": [
+        "WEB/src/app/features/configuracao/cartoes-kanban/cartoes-kanban.component.spec.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "funcionalidades-estabelecimento",
+      "name": "Funcionalidades por Estabelecimento",
+      "menuCode": "funcestab",
+      "webRoute": "/configuracao/funcionalidades-estabelecimento",
+      "webFeaturePath": "WEB/src/app/features/configuracao/funcionalidades-estabelecimento",
+      "apiEndpointPath": "API/SmartZ.API/Endpoints/Configuracao/FuncionalidadesEstabelecimentoEndpoints.cs",
+      "apiBaseRoute": "/api/v1/FuncionalidadesEstabelecimento",
+      "scope": "Estabelecimento + Recurso + TipoOperacao + TipoFluxo + Material (hierárquico)",
+      "claim": "FuncionalidadeEstabelecimento",
+      "description": "Matriz central de feature flags operacionais por estabelecimento (14+ flags) que habilitam ou bloqueiam validações de pesagem, divergência, autoatendimento, OCR, PIMS e integrações.",
+      "impactAreas": [
+        "Agendamento",
+        "Balança / Ordem de Pesagem",
+        "Autoatendimento",
+        "PIMS / Unidades de Medida",
+        "Validações de Handlers"
+      ],
+      "escalationRelation": "Direta/Condicional — controla validações de divergência/tolerância que originam eventos de Escalation na balança",
+      "verifiedInMenu": true,
+      "verifiedWeb": true,
+      "verifiedApi": true,
+      "apiRoutes": [
+        "GET /api/v1/FuncionalidadesEstabelecimento/{estabelecimentoId:guid}",
+        "PUT /api/v1/FuncionalidadesEstabelecimento/{estabelecimentoId:guid}",
+        "PUT /api/v1/FuncionalidadesEstabelecimento/{estabelecimentoId:guid}/lote"
+      ],
+      "webTests": [
+        "WEB/src/app/features/configuracao/funcionalidades-estabelecimento/funcionalidades-estabelecimento.component.spec.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "central-integracoes",
+      "name": "Central de Integrações",
+      "menuCode": "centralintegracoes",
+      "webRoute": "/configuracao/central-integracoes",
+      "webFeaturePath": "WEB/src/app/features/configuracao/central-integracoes",
+      "apiEndpointPath": "API/SmartZ.API/Endpoints/Configuracao/CentralIntegracoesEndpoints.cs",
+      "apiBaseRoute": "/api/v1/CentralIntegracoes",
+      "scope": "Estabelecimento / Integração",
+      "claim": "CentralIntegracoes",
+      "description": "Painel modular de habilitação, parametrização e status das integrações externas por estabelecimento (SAP, Rumo, São Martinho, Blip, OCR, ZIO, etc.).",
+      "impactAreas": [
+        "Workers de Outbox/Integração",
+        "Clientes HTTP Externos",
+        "Logs de Integração"
+      ],
+      "escalationRelation": "Indireta — habilita integrações e canais externos usados pela Mensageria/Escalation",
+      "verifiedInMenu": true,
+      "verifiedWeb": true,
+      "verifiedApi": true,
+      "apiRoutes": [
+        "GET /api/v1/CentralIntegracoes/{codigo}/status",
+        "GET /api/v1/CentralIntegracoes/",
+        "PUT /api/v1/CentralIntegracoes/{codigo}/habilitacao",
+        "GET /api/v1/CentralIntegracoes/{codigo}/historico"
+      ],
+      "webTests": [
+        "WEB/src/app/features/configuracao/central-integracoes/central-integracoes.component.spec.ts"
+      ],
+      "status": "verified"
+    }
+  ],
+  "summary": {
+    "totalSubmenus": 6,
+    "verifiedCount": 6,
+    "totalApiRoutes": 23,
+    "apiConsumerCount": 81
+  }
+}

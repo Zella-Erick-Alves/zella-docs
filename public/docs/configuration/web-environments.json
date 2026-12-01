@@ -1,0 +1,564 @@
+{
+  "generatedAt": "2026-12-01T11:09:18.262Z",
+  "sourceFiles": [
+    "WEB/src/environments/environment-type.ts",
+    "WEB/src/environments/environment.common.ts",
+    "WEB/src/environments/environment.debug.ts",
+    "WEB/src/environments/environment.prod.ts",
+    "WEB/src/environments/environment.stg.ts",
+    "WEB/src/environments/environment.ts"
+  ],
+  "buildConfigurations": [
+    {
+      "name": "development",
+      "fileReplacements": [
+        {
+          "replace": "src/environments/environment.ts",
+          "with": "src/environments/environment.debug.ts"
+        }
+      ],
+      "optimization": false,
+      "sourceMap": true
+    },
+    {
+      "name": "debug",
+      "fileReplacements": [
+        {
+          "replace": "src/environments/environment.ts",
+          "with": "src/environments/environment.debug.ts"
+        }
+      ],
+      "optimization": false,
+      "sourceMap": true
+    },
+    {
+      "name": "production",
+      "fileReplacements": [
+        {
+          "replace": "src/environments/environment.ts",
+          "with": "src/environments/environment.prod.ts"
+        }
+      ],
+      "optimization": true,
+      "sourceMap": false
+    },
+    {
+      "name": "performanceLocal",
+      "fileReplacements": [],
+      "optimization": true,
+      "sourceMap": false
+    },
+    {
+      "name": "prod",
+      "fileReplacements": [
+        {
+          "replace": "src/environments/environment.ts",
+          "with": "src/environments/environment.prod.ts"
+        }
+      ],
+      "optimization": true,
+      "sourceMap": false
+    },
+    {
+      "name": "stg",
+      "fileReplacements": [
+        {
+          "replace": "src/environments/environment.ts",
+          "with": "src/environments/environment.stg.ts"
+        }
+      ],
+      "optimization": true,
+      "sourceMap": false
+    }
+  ],
+  "environmentFiles": {
+    "environment.debug.ts": {
+      "file": "WEB/src/environments/environment.debug.ts",
+      "overriddenKeys": [
+        "environmentName",
+        "iaZeca",
+        "urlAPI",
+        "modoAutenticacao"
+      ]
+    },
+    "environment.prod.ts": {
+      "file": "WEB/src/environments/environment.prod.ts",
+      "overriddenKeys": [
+        "environmentName",
+        "urlAPI",
+        "iaZeca"
+      ]
+    },
+    "environment.stg.ts": {
+      "file": "WEB/src/environments/environment.stg.ts",
+      "overriddenKeys": [
+        "environmentName",
+        "urlAPI",
+        "iaZeca"
+      ]
+    },
+    "environment.ts": {
+      "file": "WEB/src/environments/environment.ts",
+      "overriddenKeys": [
+        "iaZeca",
+        "urlAPI"
+      ]
+    }
+  },
+  "keys": [
+    {
+      "id": "web:esriApiKey",
+      "key": "esriApiKey",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "sensitive",
+      "required": "condicional",
+      "responsibility": "Chave de API ArcGIS/Esri para mapas georreferenciados",
+      "sampleValue": "<REDACTED_ESRI_KEY>",
+      "overriddenIn": [],
+      "consumerCount": 0,
+      "consumers": [],
+      "status": "unused-candidate"
+    },
+    {
+      "id": "web:environmentName",
+      "key": "environmentName",
+      "type": "EnvironmentType",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "sim",
+      "responsibility": "Identificador enumerado do ambiente ativo (Common/Debug/Development/Production/Staging)",
+      "sampleValue": "EnvironmentType.Staging",
+      "overriddenIn": [
+        "environment.debug.ts",
+        "environment.prod.ts",
+        "environment.stg.ts"
+      ],
+      "consumerCount": 0,
+      "consumers": [],
+      "status": "unused-candidate"
+    },
+    {
+      "id": "web:urlAPI",
+      "key": "urlAPI",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "sim",
+      "responsibility": "URL base da SmartZ.API consumida por HttpClient e SignalR",
+      "sampleValue": "https://api.<ambiente>.zella.local",
+      "overriddenIn": [
+        "environment.debug.ts",
+        "environment.prod.ts",
+        "environment.stg.ts",
+        "environment.ts"
+      ],
+      "consumerCount": 16,
+      "consumers": [
+        "WEB/src/app/app.config.ts",
+        "WEB/src/app/features/configuracao/seguranca/perfil-acesso/editar/editar.component.ts",
+        "WEB/src/app/features/gestao/services/digital-twin-signalr.service.ts",
+        "WEB/src/app/features/gestao/services/digital-twin.service.ts",
+        "WEB/src/app/features/processos/services/ordens-recebimento-vagao-signalr.service.ts",
+        "WEB/src/app/features/processos/services/producao-levedura-signalr.service.ts",
+        "WEB/src/app/features/processos/services/regra-codif-signalr.service.ts",
+        "WEB/src/app/features/relatorios/checklist-vagao/checklist-vagao-relatorio.service.ts",
+        "WEB/src/app/shared/chat/autoatendimento/services/autoagendamento.service.ts",
+        "WEB/src/app/shared/chat/services/appointment-chat-flow.service.ts",
+        "WEB/src/app/shared/chat/services/yms-chat-maintenance.service.ts",
+        "WEB/src/app/shared/chat/services/yms-chat.service.ts",
+        "WEB/src/app/shared/components/grafico-duplo/grafico-duplo.component.ts",
+        "WEB/src/app/shared/components/smz-entidade/smz-entidade.service.ts",
+        "WEB/src/app/shared/services/base.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:entra",
+      "key": "entra",
+      "type": "object",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Configuração Microsoft Entra ID (clientId, tenantId, apiScope) para SSO",
+      "sampleValue": "{ clientId, tenantId, apiScope }",
+      "overriddenIn": [],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/features/autenticacao/services/login-entra.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:production",
+      "key": "production",
+      "type": "boolean",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Flag booleana de build de produção (atenção: permanece false se não sobrescrita em prod)",
+      "sampleValue": "false",
+      "overriddenIn": [],
+      "consumerCount": 3,
+      "consumers": [
+        "WEB/src/app/features/processos/services/ordens-recebimento-vagao-signalr.service.ts",
+        "WEB/src/app/features/processos/services/producao-levedura-signalr.service.ts",
+        "WEB/src/app/features/processos/services/regra-codif-signalr.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:chaveTDES",
+      "key": "chaveTDES",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "sensitive",
+      "required": "condicional",
+      "responsibility": "Chave TripleDES legada embutida no bundle (risco de exposição client-side)",
+      "sampleValue": "<REDACTED_TDES_KEY>",
+      "overriddenIn": [],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/features/autenticacao/services/encryption.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:ivTDES",
+      "key": "ivTDES",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "sensitive",
+      "required": "condicional",
+      "responsibility": "Vetor de inicialização TripleDES legado embutido no bundle",
+      "sampleValue": "<REDACTED_TDES_IV>",
+      "overriddenIn": [],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/features/autenticacao/services/encryption.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:modoAutenticacao",
+      "key": "modoAutenticacao",
+      "type": "number",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "sim",
+      "responsibility": "Modo de autenticação do portal (1 = Debug/Local, 3 = Padrão/Cookie+JWT)",
+      "sampleValue": "3",
+      "overriddenIn": [
+        "environment.debug.ts"
+      ],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/features/configuracao/seguranca/usuarios/editar/editar.component.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:urlBalanca",
+      "key": "urlBalanca",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Endpoint HTTP local/rede do controlador de balança",
+      "sampleValue": "http://<host-balanca>:5000",
+      "overriddenIn": [],
+      "consumerCount": 0,
+      "consumers": [],
+      "status": "unused-candidate"
+    },
+    {
+      "id": "web:iaZeca",
+      "key": "iaZeca",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "URL base do serviço de IA ZECA",
+      "sampleValue": "https://zeca.<ambiente>.zella.local",
+      "overriddenIn": [
+        "environment.debug.ts",
+        "environment.prod.ts",
+        "environment.stg.ts",
+        "environment.ts"
+      ],
+      "consumerCount": 3,
+      "consumers": [
+        "WEB/src/app/shared/chat/services/yms-chat.service.ts",
+        "WEB/src/app/shared/chat/yms-chat-host.component.ts",
+        "WEB/src/app/shared/services/document-ocr.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:janela",
+      "key": "janela",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"janela\" na API (/api/v1/janela)",
+      "sampleValue": "/api/v1/janela",
+      "overriddenIn": [],
+      "consumerCount": 0,
+      "consumers": [],
+      "status": "unused-candidate"
+    },
+    {
+      "id": "web:estabelecimento",
+      "key": "estabelecimento",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"estabelecimento\" na API (/api/v1/estabelecimento)",
+      "sampleValue": "/api/v1/estabelecimento",
+      "overriddenIn": [],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/features/logistica/services/janela.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:alocacao",
+      "key": "alocacao",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"alocacao\" na API (/api/v1/alocacao)",
+      "sampleValue": "/api/v1/alocacao",
+      "overriddenIn": [],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/features/logistica/services/janela.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:material",
+      "key": "material",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"material\" na API (/api/v1/material)",
+      "sampleValue": "/api/v1/material",
+      "overriddenIn": [],
+      "consumerCount": 2,
+      "consumers": [
+        "WEB/src/app/features/logistica/services/janela.service.ts",
+        "WEB/src/app/features/logistica/services/material-agendamento.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:categoriaMaterial",
+      "key": "categoriaMaterial",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"categoriaMaterial\" na API (/api/v1/categoriaMaterial)",
+      "sampleValue": "/api/v1/categoriaMaterial",
+      "overriddenIn": [],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/features/logistica/services/janela.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:local",
+      "key": "local",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"local\" na API (/api/v1/local)",
+      "sampleValue": "/api/v1/local",
+      "overriddenIn": [],
+      "consumerCount": 0,
+      "consumers": [],
+      "status": "unused-candidate"
+    },
+    {
+      "id": "web:equipamentoAgendamento",
+      "key": "equipamentoAgendamento",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"equipamentoAgendamento\" na API (/api/v1/equipamentoAgendamento)",
+      "sampleValue": "/api/v1/equipamentoAgendamento",
+      "overriddenIn": [],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/features/logistica/services/equipamento-agendamento.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:tipoEquipamento",
+      "key": "tipoEquipamento",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"tipoEquipamento\" na API (/api/v1/tipoEquipamento)",
+      "sampleValue": "/api/v1/tipoEquipamento",
+      "overriddenIn": [],
+      "consumerCount": 2,
+      "consumers": [
+        "WEB/src/app/features/balanca/service/equipamento-aferido.service.ts",
+        "WEB/src/app/features/logistica/services/equipamento-agendamento.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:veiculo",
+      "key": "veiculo",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"veiculo\" na API (/api/v1/veiculo)",
+      "sampleValue": "/api/v1/veiculo",
+      "overriddenIn": [],
+      "consumerCount": 2,
+      "consumers": [
+        "WEB/src/app/features/balanca/service/equipamento-aferido.service.ts",
+        "WEB/src/app/features/logistica/services/equipamento-agendamento.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:equipamento",
+      "key": "equipamento",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"equipamento\" na API (/api/v1/equipamento)",
+      "sampleValue": "/api/v1/equipamento",
+      "overriddenIn": [],
+      "consumerCount": 2,
+      "consumers": [
+        "WEB/src/app/features/balanca/service/equipamento-aferido.service.ts",
+        "WEB/src/app/features/logistica/services/equipamento-agendamento.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:modeloCarroceria",
+      "key": "modeloCarroceria",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"modeloCarroceria\" na API (/api/v1/modeloCarroceria)",
+      "sampleValue": "/api/v1/modeloCarroceria",
+      "overriddenIn": [],
+      "consumerCount": 2,
+      "consumers": [
+        "WEB/src/app/features/balanca/service/equipamento-aferido.service.ts",
+        "WEB/src/app/features/logistica/services/equipamento-agendamento.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:estado",
+      "key": "estado",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Rota relativa base do recurso \"estado\" na API (/api/v1/estado)",
+      "sampleValue": "/api/v1/estado",
+      "overriddenIn": [],
+      "consumerCount": 2,
+      "consumers": [
+        "WEB/src/app/features/balanca/service/equipamento-aferido.service.ts",
+        "WEB/src/app/features/logistica/services/equipamento-agendamento.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:logoCliente",
+      "key": "logoCliente",
+      "type": "string",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "build-time",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Logo padrão em Base64 (data:image/png) usada como fallback visual",
+      "sampleValue": "data:image/png;base64,...",
+      "overriddenIn": [],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/features/configuracao/services/imagens-sistema.service.ts"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "web:paletaCores",
+      "key": "paletaCores",
+      "type": "object",
+      "origin": "WEB/src/environments/environment.common.ts",
+      "delivery": "runtime-css",
+      "sensitivity": "public",
+      "required": "condicional",
+      "responsibility": "Paleta de cores lida em runtime via CSS custom properties (--cor-*)",
+      "sampleValue": "{ azul, azulmedio, ... }",
+      "overriddenIn": [],
+      "consumerCount": 1,
+      "consumers": [
+        "WEB/src/app/shared/components/grafico-duplo/grafico-duplo.component.ts"
+      ],
+      "status": "verified"
+    }
+  ],
+  "summary": {
+    "totalKeys": 24,
+    "sensitiveKeysInBundle": [
+      "esriApiKey",
+      "chaveTDES",
+      "ivTDES"
+    ],
+    "unusedCandidateKeys": [
+      "esriApiKey",
+      "environmentName",
+      "urlBalanca",
+      "janela",
+      "local"
+    ],
+    "buildConfigCount": 6
+  }
+}

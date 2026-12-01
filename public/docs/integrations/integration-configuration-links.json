@@ -1,0 +1,157 @@
+{
+  "generatedAt": "2026-12-01T11:13:16.167Z",
+  "configLinks": [
+    {
+      "integrationId": "sap-faturamento-nodered",
+      "name": "SAP Faturamento via Node-RED (Rodoviário & Ferroviário)",
+      "configKeys": [
+        "IntegraSAP",
+        "HashIntegracao",
+        "NodeRedFaturamentoSap"
+      ],
+      "authMechanism": "Header/Token + HashIntegracao (configurado por ambiente)"
+    },
+    {
+      "integrationId": "rumo-logistica",
+      "name": "Rumo Logística (Ferroviário)",
+      "configKeys": [
+        "IntegracaoRumo"
+      ],
+      "authMechanism": "OAuth2 Client Credentials (ClientCredentialsTokenClient)"
+    },
+    {
+      "integrationId": "saomartinho-frota",
+      "name": "São Martinho — Cadastros de Frota",
+      "configKeys": [
+        "Integracao:saomartinho:*"
+      ],
+      "authMechanism": "BearerLoginAuthHandler (login dinâmico em saomartinho.Login)"
+    },
+    {
+      "integrationId": "bembrasil-external-api",
+      "name": "BemBrasil — API Externa Genérica",
+      "configKeys": [
+        "Integracao:BemBrasil:*"
+      ],
+      "authMechanism": "BearerLoginAuthHandler / NoOpAuthHandler conforme AuthType"
+    },
+    {
+      "integrationId": "blip-whatsapp",
+      "name": "Blip / WhatsApp (Mensageria & Autoatendimento)",
+      "configKeys": [
+        "Blip:*",
+        "Autoatendimento:Blip:*"
+      ],
+      "authMechanism": "Header Authorization Key (resolvido via ConfigurationSecretResolver)"
+    },
+    {
+      "integrationId": "smtp-email",
+      "name": "Servidor SMTP Corporativo (E-mail)",
+      "configKeys": [
+        "EmailSettings:*",
+        "SMTP:*"
+      ],
+      "authMechanism": "SMTP UserName/Password + SSL/TLS (EnableSsl)"
+    },
+    {
+      "integrationId": "zeca-ia",
+      "name": "ZECA — Assistente de IA e Access Tickets",
+      "configKeys": [
+        "Zeca:BaseUrl",
+        "Zeca:ZellaBaseUrl",
+        "Zeca:ClientId",
+        "WEB:iaZeca"
+      ],
+      "authMechanism": "Access Tickets efêmeros (ADR-2026-10-zeca-access-tickets) + JWT"
+    },
+    {
+      "integrationId": "document-ocr",
+      "name": "Serviço de OCR de Documentos",
+      "configKeys": [
+        "DocumentOcr:Enabled",
+        "DocumentOcr:BaseUrl",
+        "DocumentOcr:TimeoutSeconds"
+      ],
+      "authMechanism": "HTTP interno / AllowAutoRedirect=false / UseCookies=false"
+    },
+    {
+      "integrationId": "datavalid-serpro",
+      "name": "DataValid (Serpro — Validação Biométrica/Cadastral)",
+      "configKeys": [
+        "DataValid:ConsumerKey",
+        "DataValid:ConsumerSecret"
+      ],
+      "authMechanism": "OAuth2 Client Credentials (ConsumerKey / ConsumerSecret)"
+    },
+    {
+      "integrationId": "sefaz-nfe-cte",
+      "name": "SEFAZ (Consulta NF-e e CT-e)",
+      "configKeys": [
+        "Certificados/Configuração fiscal em banco"
+      ],
+      "authMechanism": "Certificado digital ICP-Brasil (quando configurado)"
+    },
+    {
+      "integrationId": "conecta-checklist",
+      "name": "Conecta Checklist (Checklist Externo)",
+      "configKeys": [
+        "ExtApi:BaseUrl",
+        "ExtApi:TokenUrl",
+        "Checklist:*"
+      ],
+      "authMechanism": "Bearer Token via ExtApi:TokenUrl (Email/Password)"
+    },
+    {
+      "integrationId": "zio-telemetria",
+      "name": "ZIO (Telemetria e Indicadores de Pátio/IoT)",
+      "configKeys": [
+        "ZIO:Url"
+      ],
+      "authMechanism": "Configuração por URL interna"
+    },
+    {
+      "integrationId": "automacao-balanca-tolflux-tulha",
+      "name": "Automação de Pátio, Balança, Tolflux, Tulha e Impressora de Tickets",
+      "configKeys": [
+        "UrlControladorBalanca",
+        "WEB:urlBalanca"
+      ],
+      "authMechanism": "Rede industrial local (AllowAutoRedirect=false em Tolflux/Tulha)"
+    },
+    {
+      "integrationId": "talend-contratos",
+      "name": "Talend — Integração de Contratos (Inbound)",
+      "configKeys": [
+        "AuthenticationSettings / Claims de integração"
+      ],
+      "authMechanism": "JWT Bearer / Claims"
+    },
+    {
+      "integrationId": "smartz-log-externo",
+      "name": "SmartZLogClient (Envio de Logs Externo)",
+      "configKeys": [
+        "LogsSmartz:Url",
+        "LogsSmartz:TipoLog"
+      ],
+      "authMechanism": "URL interna configurada"
+    },
+    {
+      "integrationId": "esri-arcgis-maps",
+      "name": "Esri ArcGIS (Mapas no Frontend WEB)",
+      "configKeys": [
+        "WEB:esriApiKey"
+      ],
+      "authMechanism": "API Key embutida no bundle Angular (pública client-side)"
+    },
+    {
+      "integrationId": "entra-id-sso",
+      "name": "Microsoft Entra ID (SSO Corporativo)",
+      "configKeys": [
+        "WEB:entra.clientId",
+        "WEB:entra.tenantId",
+        "WEB:entra.apiScope"
+      ],
+      "authMechanism": "OAuth 2.0 / OIDC"
+    }
+  ]
+}

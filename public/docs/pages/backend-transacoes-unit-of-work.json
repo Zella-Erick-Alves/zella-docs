@@ -1,0 +1,88 @@
+{
+  "id": "backend-transacoes-unit-of-work",
+  "title": "Camada Transacional, Unit of Work e Outbox",
+  "section": "backend",
+  "sectionLabel": "Backend",
+  "order": 7,
+  "summary": "Documentação fiel ao código e ao ADR-ARQ-2026-11-UOW-01 sobre SmartZ.TransactionAbstractions, EfCoreTransactionExecutor, TransactionBehavior, Unit of Work implícito, concorrência e Outbox.",
+  "tags": [
+    "transacoes",
+    "unit-of-work",
+    "transaction-behavior",
+    "outbox",
+    "ef-core"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Decisão arquitetural: `ADR-ARQ-2026-11-UOW-01` (Unit of Work)\n\nEm **05/11/2026**, o ZELLA aprovou o **`ADR-ARQ-2026-11-UOW-01`** estabelecendo o modelo transacional real do sistema:\n\n1. **Não criar `IUnitOfWork`:** o `SmartZDbContext` scoped já é a unidade de persistência do EF Core (ChangeTracker, `SaveChangesAsync`, `AuditLogInterceptor` e provider). Criar `IUnitOfWork` duplicaria responsabilidade sem ganho real.\n2. **Manter `SmartZ.TransactionAbstractions` como projeto-leaf:** na arquitetura atual, `SmartZ.Application` referencia `SmartZ.Data`, enquanto `SmartZ.Data` referencia `SmartZ.Domain`, `SmartZ.Mediator` e `SmartZ.TransactionAbstractions` (sem referenciar `Application`). Manter `ITransactionExecutor`, `ITransactionScope` e `TransactionExecutionContext` em um projeto neutro evita ciclo `Data ↔ Application` e evita acoplar `SmartZ.Mediator` a contratos específicos do SmartZ.\n3. **Repositories não são donos do `DbContext`:** podem chamar `SaveChangesAsync` (que dentro de uma transação root são gravações intermediárias reversíveis), mas **não** expõem `BeginTransactionAsync` no contrato genérico `IRepository<TEntity>` e nunca descartam o `SmartZDbContext`.\n\n## Responsabilidade de cada camada\n\n| Camada / Componente | Projeto | Papel real no código |\n| --- | --- | --- |\n| `TransactionExecutionContextMiddleware` | `SmartZ.API` | Popula identidade, `ExecutionOrigin.Http`, `SessionId`, `CorrelationId` e `TraceId`. |\n| `TransactionBehavior` | `SmartZ.Application` | Intercepta apenas `ITransactionalCommand` (**523 commands**). Queries e commands não marcados executam sem abrir transação explícita. |\n| `ITransactionExecutor` / `EfCoreTransactionExecutor` | `SmartZ.TransactionAbstractions` / `SmartZ.Data` | Abre a transação física root no `SmartZDbContext` scoped (ou participa de uma transação já aberta em nested dispatch) e garante `CommitAsync` ou `RollbackAsync` sem mascarar a exceção primária. |\n| `EfCoreTransactionScope` | `SmartZ.Data` | Máquina de estados thread-safe (`Active`, `Committing`, `Committed`, `RollingBack`, `RolledBack`, `ParticipantActive`, `ParticipantClosed`). Impede que um scope participante dê commit ou rollback na transação root. |\n| `PostCommitNotificationQueue` | `SmartZ.Application` | Enfileira notificações em memória para despacho **somente após `CommitAsync` bem-sucedido**. |\n\n## Fluxo de Commit, Rollback e Falhas\n\n```mermaid\nsequenceDiagram\n  participant TB as TransactionBehavior\n  participant EX as EfCoreTransactionExecutor\n  participant DB as SmartZDbContext (SQL)\n  participant H as Command Handler\n  participant Q as PostCommitNotificationQueue\n  TB->>Q: BeginRootTransaction()\n  TB->>EX: ExecuteAsync(options, op, ct)\n  EX->>DB: BeginTransactionAsync(isolationLevel)\n  EX->>H: next() → Repositories SaveChangesAsync\n  alt Sem inconsistências e response != null\n    TB->>DB: Atualiza Transacao = Concluida\n    TB->>EX: scope.CommitAsync(ct)\n    EX->>DB: COMMIT\n    TB->>Q: CompleteRootTransaction(true) → Despacha notificações\n  else Inconsistência no INotificador ou Exceção\n    TB->>EX: scope.RollbackAsync(ct)\n    EX->>DB: ROLLBACK + ChangeTracker.Clear()\n    TB->>Q: CompleteRootTransaction(false) → Descarta fila\n    TB->>DB: Atualiza Transacao = Cancelada/FalhaExecucao (se antes do commit)\n  end\n```\n\n### Limites reais de atomicidade (o que NÃO é revertido)\n\n- **Chamadas HTTP externas, envio de e-mail SMTP ou mensagens WhatsApp** disparadas sincronamente dentro de um handler **não são revertidas** por rollback SQL.\n- **Exceção durante `CommitAsync`:** `TransactionBehavior` registra warning e **não sobrescreve** o status operacional da `Transacao`, pois o commit pode ter persistido no banco mesmo com falha de rede no retorno.\n- **Nested dispatch:** `SmartZ.Mediator` compartilha o mesmo escopo DI; chamadas aninhadas devem ser **estritamente sequenciais** (`DbContext` não é thread-safe) e não possuem savepoints automáticos.\n\n## Concorrência, Isolation Levels e Transações Especializadas\n\n- **Isolation Levels suportados em `TransactionOptions`:** `null` (padrão do banco / `ReadCommitted`) ou `IsolationLevel.Serializable` (ativado automaticamente quando o command implementa `ISerializableTransactionalCommand`).\n- **ExecutionStrategy com Retry:** `EfCoreTransactionExecutor` recusa explicitamente estratégias EF Core com `RetriesOnFailure == true` para evitar replay silencioso de operações não idempotentes. Quando retry resiliente é necessário, usa-se `ResilientTransactionExtensions.ExecuteSerializableTransactionAsync` (que limpa o `ChangeTracker` entre tentativas).\n- **Concorrência otimista:** `TransactionBehavior` detecta `DbUpdateConcurrencyException`, loga as chaves afetadas e repropaga para conversão em `409 Conflict`.\n- **Transações especializadas fora do `TransactionBehavior`:** permanecem em contratos próprios para fluxos críticos — `SqlImportacaoExecucaoGuard`, `AgendamentoRepository` (`Serializable`), `RecalculoEtanolRepository` (`Serializable`), `CancelamentoVagaoRepository`, `CancelamentoFaturamentoVagaoRepository` e `DashboardLayoutRepository`.\n\n## Outbox e consistência eventual (4 fluxos confirmados)\n\nO ZELLA **não** aplica Outbox globalmente a todas as integrações, mas implementa **4 fluxos reais de Transactional Outbox** para garantir entrega confiável após commit SQL:\n\n| Fluxo Outbox | Entidade / Tabela | Workers responsáveis | Destino |\n| --- | --- | --- | --- |\n| Mensageria e Escalation | `OutboxMensagem` | `OutboxMensageriaWorker` + `DisparoMensageriaWorker` | E-mail (SMTP), WhatsApp (Blip), InApp |\n| Faturamento SAP Rodoviário | `DispararEventoOutbox` | `ProcessarOutboxFaturamentoSapWorker` | Node-RED / SAP |\n| Faturamento SAP Ferroviário | `DispararEventoOutbox` | `ProcessarOutboxFaturamentoFerroviarioSapWorker` + `ReconciliacaoFaturamentoSapFerroviarioWorker` | Node-RED / SAP Ferroviário |\n| Rumo Logística | `DispararEventoOutbox` | `EnvioRumoOutboxWorker` | API Rumo |",
+  "toc": [
+    {
+      "id": "decisao-arquitetural-adr-arq-2026-11-uow-01-unit-of-work",
+      "text": "Decisão arquitetural: ADR-ARQ-2026-11-UOW-01 (Unit of Work)",
+      "level": 2
+    },
+    {
+      "id": "responsabilidade-de-cada-camada",
+      "text": "Responsabilidade de cada camada",
+      "level": 2
+    },
+    {
+      "id": "fluxo-de-commit-rollback-e-falhas",
+      "text": "Fluxo de Commit, Rollback e Falhas",
+      "level": 2
+    },
+    {
+      "id": "limites-reais-de-atomicidade-o-que-nao-e-revertido",
+      "text": "Limites reais de atomicidade (o que NÃO é revertido)",
+      "level": 3
+    },
+    {
+      "id": "concorrencia-isolation-levels-e-transacoes-especializadas",
+      "text": "Concorrência, Isolation Levels e Transações Especializadas",
+      "level": 2
+    },
+    {
+      "id": "outbox-e-consistencia-eventual-4-fluxos-confirmados",
+      "text": "Outbox e consistência eventual (4 fluxos confirmados)",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/architecture/decisions/adr-2026-11-unit-of-work-smartz.md",
+      "symbol": "ADR-ARQ-2026-11-UOW-01",
+      "note": "Decisão aprovada de não criar IUnitOfWork e manter SmartZ.TransactionAbstractions como projeto-leaf"
+    },
+    {
+      "path": "API/SmartZ.TransactionAbstractions/Transactions/ITransactionExecutor.cs",
+      "symbol": "ITransactionExecutor",
+      "note": "Contrato neutro de execução transacional (zero dependências EF/HTTP)"
+    },
+    {
+      "path": "API/SmartZ.Data/Transaction/EfCoreTransactionExecutor.cs",
+      "symbol": "EfCoreTransactionExecutor",
+      "note": "Implementação root/participant sobre SmartZDbContext scoped"
+    },
+    {
+      "path": "API/SmartZ.Application/Common/Behaviors/TransactionBehavior.cs",
+      "symbol": "TransactionBehavior",
+      "note": "Orquestração de transação, auditoria Transacao/Sessao e PostCommitNotificationQueue"
+    }
+  ],
+  "related": [
+    "backend-smartz-mediator-pipeline",
+    "backend-minimal-apis-catalogo",
+    "arquitetura-central-escalation",
+    "integracoes-catalogo-externo"
+  ],
+  "prev": {
+    "id": "backend-smartz-mediator-pipeline",
+    "title": "SmartZ.Mediator, Pipeline Behaviors e Exemplos CQRS",
+    "route": "/docs/backend-smartz-mediator-pipeline"
+  },
+  "next": {
+    "id": "integracoes-workers",
+    "title": "Integrações Externas, Mensageria e Workers",
+    "route": "/docs/integracoes-workers"
+  }
+}

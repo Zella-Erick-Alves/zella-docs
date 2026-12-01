@@ -228,6 +228,33 @@
     "status": "verified"
   },
   {
+    "id": "page:arquitetura-interceptors-guards-middlewares",
+    "title": "Interceptors, Guards, Middlewares e Filters (WEB e API)",
+    "category": "Arquitetura",
+    "kind": "page",
+    "route": "/docs/arquitetura-interceptors-guards-middlewares",
+    "summary": "Inventário completo e ordem real de execução de todos os interceptors, guards, resolvers, middlewares, endpoint filters, EF Core interceptors e DelegatingHandlers no ZELLA.",
+    "tags": [
+      "interceptors",
+      "guards",
+      "middlewares",
+      "filters",
+      "pipeline"
+    ],
+    "headings": [
+      "Visão geral dos pipelines",
+      "Frontend WEB — HTTP Interceptors (ordem real)",
+      "Frontend WEB — Guards, Strategies e Resolvers",
+      "Route Guards",
+      "Preloading, ErrorHandler e Resolvers",
+      "Backend API — Middlewares (ordem real em Program.cs)",
+      "Backend API — Filters, EF Interceptors e DelegatingHandlers",
+      "Próximos passos recomendados"
+    ],
+    "body": "Visão geral dos pipelines Tanto o frontend Angular (WEB) quanto o backend ASP.NET Core (API) processam cada requisição através de cadeias determinísticas de componentes transversais. Esta página consolida 100% dos interceptors, guards, strategies, middlewares, filters e handlers verificados diretamente em WEB/src/app/app.config.ts e API/SmartZ.API/Program.cs. Frontend WEB — HTTP Interceptors (ordem real) Registrados em WEB/src/app/app.config.ts via provideHttpClient(withInterceptors([...])): Ordem Arquivo Responsabilidade 1 WEB/src/app/core/interceptors/auth.interceptor.ts Garante credenciais (withCredentials) e tratamento de sessão/autenticação nas chamadas à API. 2 WEB/src/app/core/interceptors/language.interceptor.ts Injeta o cabeçalho Accept Language conforme idioma ativo no Transloco (pt, en, es, fr). 3 WEB/src/app/core/interceptors/error.interceptor.ts Centraliza tratamento de erros HTTP (401, 403, 400, 500), parse de ProblemDetails e disparo de toasts/redirecionamentos. 4 WEB/src/app/core/interceptors/request policy.interceptor.ts Aplica políticas transversais de requisição (timeouts, headers e regras de política HTTP). 5 WEB/src/app/core/interceptors/date.interceptor.ts Normaliza serialização e formatação de datas nas requisições e respostas HTTP. Frontend WEB — Guards, Strategies e Resolvers Route Guards Guard Caminho Responsabilidade BaseGuard WEB/src/app/core/guards/base.guard.ts Classe/base compartilhada para avaliação de acesso e redirecionamento. DefaultGuard WEB/src/app/core/guards/default.guard.ts Guard principal que valida autenticação e data.claims (ClaimPerfilAcesso) nas rotas protegidas. MonitoramentoCentralGuard WEB/src/app/features/configuracao/monitoramento/guards/monitoramento central.guard.ts Restringe o acesso à Central de Monitoramento Técnico. ImportacoesAcessoGuard WEB/src/app/features/documentos/guards/importacoes acesso.guard.ts Controla acesso às rotas de importações em lote conforme permissões e habilitação. DashboardMenuGuard WEB/src/app/features/gestao/dashboard geral/guards/dashboard menu.guard.ts Valida acesso aos painéis do Dashboard Geral conforme perfil/menu autorizado. Preloading, ErrorHandler e Resolvers SelectivePreloadingStrategy (WEB/src/app/core/routing/selective preloading.strategy.ts): pré carrega módulos/rotas lazy selecionados conforme metadados da rota. GlobalErrorHandler (WEB/src/app/core/errors/global error handler.ts): captura exceções não tratadas da aplicação Angular. FluxoStrategy (WEB/src/app/shared/strategies/fluxo strategy.ts): estratégia de comportamento de fluxo operacional. Resolvers de dados (WEB/src/app/shared/utils/resolvers/ .ts): 47 resolvers utilitários pré carregam entidades auxiliares (estabelecimentos, materiais, motoristas, equipamentos, dashboards, menus e imagens) antes da ativação de rotas legadas/operacionais. Backend API — Middlewares (ordem real em Program.cs) Ordem Middleware Arquivo / Origem Responsabilidade 1 UseForwardedHeaders ASP.NET Core Propaga X Forwarded For e X Forwarded Proto atrás de proxy reverso. 2 UseSerilogRequestLogging Serilog Registra log estruturado por request com RequestId, CorrelationId, UsuarioId e latência. 3 RequestCorrelationMiddleware API/SmartZ.API/Infrastructure/Execution/RequestCorrelationMiddleware.cs Garante e propaga o cabeçalho X Correlation ID em toda a requisição. 4 UseLocalization API/SmartZ.API/Configuration/LocalizationConfig.cs Resolve cultura (pt BR, en, es, fr) para IStringLocalizer<SharedResources . 5 UseExceptionHandler (ApiExceptionHandler) API/SmartZ.API/Middleware/ApiExceptionHandler.cs Converte exceções não tratadas e ValidationException em RFC 7807 ProblemDetails. 6 AspireHttpBodyCaptureMiddleware API/SmartZ.API/Middleware/AspireHttpBodyCaptureMiddleware.cs Captura corpos HTTP em diagnósticos Aspire quando Aspire:CaptureHttpBodies está ativo. 7 UseRouting + UseCorsConfig + UseStatusCodePages ASP.NET Core Roteamento, CORS por ambiente e respostas padronizadas para códigos de erro. 8 EventHandlerMiddleware API/SmartZ.API/Middleware/EventHandlerMiddleware.cs Integra despacho de eventos de requisição/sistema no pipeline HTTP. 9 UseStaticFiles + UseAuthentication ASP.NET Core Arquivos estáticos e validação JWT / Cookie / Autoatendimento. 10 TransactionExecutionContextMiddleware API/SmartZ.API/Infrastructure/Execution/TransactionExecutionContextMiddleware.cs Popula ITransactionExecutionContextAccessor com identidade, origem Http, SessionId, CorrelationId e TraceId. 11 UseAuthorization + UseHangfireDashboard + UseRateLimiter ASP.NET Core / Hangfire Autorização por claims, dashboard condicional (/hangfire importacoes) e rate limiting (Autenticacao, AutoatendimentoResgate, AutoatendimentoIntegracaoBlip). Auxiliar SwaggerAuthorizedMiddleware API/SmartZ.API/Middleware/SwaggerAuthorizedMiddleware.cs Protege acesso à interface OpenAPI/Swagger quando configurado. Backend API — Filters, EF Interceptors e DelegatingHandlers Categoria Componente Caminho Responsabilidade Endpoint Filter ClaimsEndpointFilterExtensions / ClaimsAuthorizationFilter API/SmartZ.API/Extensions/Claims/ClaimsEndpointFilterExtensions.cs Valida claims declaradas via RequireClaimPermission(...) nas Minimal APIs (com suporte a operador OR). Endpoint Filter ClaimsAuthorizationFilterCustom API/SmartZ.API/Extensions/Claims/ClaimCustom/ClaimsAuthorizationFilterCustom.cs Filtro customizado de autorização por claims. Endpoint Filter PaginationValidationFilter API/SmartZ.API/Filters/PaginationValidationFilter.cs Valida parâmetros de paginação antes da execução do endpoint. Hangfire Filter ImportacoesDashboardAuthorizationFilter API/SmartZ.API/Infrastructure/Importacoes/ImportacoesDashboardAuthorizationFilter.cs Autoriza acesso ao dashboard /hangfire importacoes com base nas credenciais/claims da aplicação. OpenAPI Filter BearerAndHeadersOperationFilter API/SmartZ.API/Configuration/Swagger/BearerAndHeadersOperationFilter.cs Injeta cabeçalhos e requisitos de segurança Bearer na especificação OpenAPI. EF Core Interceptor AuditLogInterceptor API/SmartZ.Data/Interceptors/AuditLogInterceptor.cs Intercepta SaveChanges / SaveChangesAsync do SmartZDbContext para gravar trilhas de auditoria vinculadas à TransacaoAuditoriaAtual. HTTP DelegatingHandler CorrelationIdPropagationHandler API/SmartZ.API/Infrastructure/Execution/CorrelationIdPropagationHandler.cs Registrado globalmente via ConfigureHttpClientDefaults; propaga X Correlation ID em todas as chamadas HTTP outbound. HTTP DelegatingHandler BearerLoginAuthHandler API/SmartZ.Data/HttpRequests/Handlers/Authentications/BearerLoginAuthHandler.cs Autentica dinamicamente clientes externos (Integracao: ) via login Bearer e renova token. HTTP DelegatingHandler NoOpAuthHandler API/SmartZ.Data/HttpRequests/Handlers/Authentications/NoOpAuthHandler.cs Handler neutro para clientes externos sem autenticação Bearer dinâmica. Próximos passos recomendados Consulte o pipeline interno do Mediator em SmartZ.Mediator e Pipeline Behaviors. Veja a matriz de claims e divergências em Claims e Permissões.",
+    "status": "verified"
+  },
+  {
     "id": "page:arquitetura-fluxos-negocio-pims",
     "title": "Fluxos de Negócio por Tipo de Fluxo (PIMS e Processos)",
     "category": "Arquitetura",
@@ -247,6 +274,63 @@
       "Mapa Consolidado de TipoFluxo (Referências docs/pims/ × Código Real)"
     ],
     "body": "Mapa Consolidado de TipoFluxo (Referências docs/pims/ × Código Real) Os PDFs e BPMNs em docs/pims/ servem como referência funcional de processo (alterações no sistema continuam regidas por docs/specifications/). A tabela abaixo conecta cada fluxo real às telas, flags de FuncionalidadesEstabelecimento e integrações: Fluxo (docs/pims/) Módulo WEB (features/) Flags de FuncionalidadesEstabelecimento Aplicáveis Integrações & Recursos Específicos Etanol / Etanol Próprio (Etanol Próprio.pdf) processos/etanol (11 subfeatures: analise etanol, calculo multi seta, calculo seta balanca, calculo inpm, certificado etanol, margem pesagem isotanques, regra codif) CriarProcessoOperacao, CriarAnaliseEtanolNoRegistroInicial, CalculoMultiSetaRegistroInicial, CalculoSetaBalancaRegistroFinal, CalculoLimitesIsotanque, CalcularVolumeFaturadoEtanolProprioTransbordo, AssociarTagAposCheckin SignalR /hubs/importacao regra codif, Escalation (CalculoMultiSetaReprovado, CalculoSetaBalancaReprovado) Transbordo Etanol (Transbordo Etanol.pdf) processos/transbordo (7 subfeatures) + processos/etanol (analise etanol vagao, calculo volume etanol vagao) + balanca/ordem pesagem ferroviaria TransbordoOrdemPesagem (sem fallback) , CriarAnaliseEtanolNoRegistroInicial, CalculoLimitesIsotanque, CalcularVolumeFaturadoEtanolProprioTransbordo, ChecklistVagao, SapFaturamentoFerroviarioProprio Tulha, Tolflux, Conecta Checklist Vagão, SAP Faturamento Ferroviário Transbordo Açúcar (Transbordo Açúcar.pdf) processos/acucar (lote acucar) + processos/transbordo (ordens recebimento, ordens recebimento vagao, rateio saldo, tolerancia pesagem) TransbordoOrdemPesagem (sem fallback) , CriarProcessoOperacao, ChecklistVagao, RumoIntegracao, SapFaturamentoFerroviarioProprio Outbox Rumo (DispararEventoOutbox), SAP Faturamento, parser NF e XML transbordo Milho (Recebimento / Expedição) & DDGS / WDG / Óleo processos/graos (associar indicadores, classificacao graos, ordens validacao) ClassificacaoGraosNoFluxo, CriarProcessoOperacao, ChecklistAgendamento, AssociarTagAposCheckin Cockpit Milho (sap cockpit milho), Cockpit Insumos (sap cockpit insumos), Conecta Checklist Bagaço (Bagaço.pdf) processos/bagaco (lote bagaco) CriarProcessoOperacao, AssociarTagAposCheckin Pesagem rodoviária e gestão de lotes Levedura (Levedura.pdf) processos/levedura (producao levedura) + balanca/ordem pesagem/associacao levedura + impressao bags paletes levedura CriarProcessoOperacao, AssociarTagAposCheckin (redireciona para /associacao levedura/:id) Impressão de etiquetas/tickets de bags e paletes Spot (Entrada / Saída) (Spot Entrada.pdf, Spot Saída.pdf) balanca/abrir ordem pesagem + balanca/ordem pesagem CriarProcessoOperacao, SpotPatioExternoPassagemSemPeso, AssociarTagAposCheckin Passagem sem peso em pátio externo (StatusRegistroPeso.Ignorado → TipoEvento.LiberadoPassagem)",
+    "status": "verified"
+  },
+  {
+    "id": "page:arquitetura-modularizacao-sistema",
+    "title": "Submenu Modularização (WEB e API)",
+    "category": "Arquitetura",
+    "kind": "page",
+    "route": "/docs/arquitetura-modularizacao-sistema",
+    "summary": "Documentação funcional e técnica completa do submenu Configuração → Modularização no ZELLA, cobrindo seus 6 subitens reais, 23 rotas API, 81 consumidores na Application e matriz de impacto.",
+    "tags": [
+      "modularizacao",
+      "funcionalidades-estabelecimento",
+      "central-integracoes",
+      "kanban",
+      "configuracao"
+    ],
+    "headings": [
+      "O que é a Modularização no ZELLA",
+      "Os 6 subitens reais do menu Modularização",
+      "Arquitetura de ponta a ponta",
+      "Detalhamento e matriz de impacto",
+      "1. Imagens do Sistema",
+      "2. Campos Complementares",
+      "3. Modelo de Agendamento",
+      "4. Modelo de Card (Cartões Kanban)",
+      "5. Funcionalidades por Estabelecimento",
+      "6. Central de Integrações",
+      "Relação com a Central de Escalation",
+      "Riscos e atenção operacional"
+    ],
+    "body": "O que é a Modularização no ZELLA No ZELLA , Modularização não se refere apenas à arquitetura de código feature based: ela é um submenu funcional administrativo localizado em Configuração → Modularização (WEB/src/app/shared/layout/app.menu.service.ts, linhas 815–855). Seu objetivo é permitir que cada cliente ou estabelecimento adapte identidade visual, formulários, cartões de pátio, regras de validação e integrações externas sem necessidade de alterar código ou recompilar a aplicação . [!TIP] Para explorar os 6 submódulos, suas 23 rotas de API e os 81 consumidores identificados na camada SmartZ.Application, acesse a visão interativa em /modulos/modularizacao. Os 6 subitens reais do menu Modularização Subitem Código Menu Rota WEB Endpoint API base Claim Escopo Imagens do Sistema imgsys /configuracao/imagens sistema /api/v1/ImagensSistema ImagensSistema Global / Estabelecimento Campos Complementares campcomp /configuracao/campo complementar /api/v1/CamposComplementares CampoComplementar Global / Recurso Modelo de Agendamento modagt /configuracao/modelo agendamento /api/v1/ModeloAgendamento ModeloAgendamento Estabelecimento / Tipo de Operação Modelo de Card (Cartões Kanban) cartoeskanban /configuracao/cartoes kanban /api/v1/ConfiguracaoCardWorkflow ConfiguracaoCardWorkflow Estabelecimento / Fluxo Funcionalidades por Estabelecimento funcestab /configuracao/funcionalidades estabelecimento /api/v1/FuncionalidadesEstabelecimento FuncionalidadeEstabelecimento Estabelecimento + Recurso + Operação + Fluxo + Material Central de Integrações centralintegracoes /configuracao/central integracoes /api/v1/CentralIntegracoes CentralIntegracoes Estabelecimento / Integração Arquitetura de ponta a ponta Detalhamento e matriz de impacto 1. Imagens do Sistema WEB: WEB/src/app/features/configuracao/imagens sistema/ (consumido no boot via ImagensSistemaService.getImages() em app.config.ts). API: API/SmartZ.API/Endpoints/Sistema/ImagensSistemaEndpoints.cs. Impacto: substitui logotipos do shell, login, relatórios e tickets impressos. 2. Campos Complementares WEB: WEB/src/app/features/configuracao/campo complementar/ (listar e editar). API: API/SmartZ.API/Endpoints/Sistema/CamposComplementaresEndpoints.cs. Impacto: injeta atributos dinâmicos em agendamentos, ordens de pesagem e cadastros operacionais. 3. Modelo de Agendamento WEB: WEB/src/app/features/configuracao/modelo agendamento/. API: API/SmartZ.API/Endpoints/Configuracao/ModeloAgendamentoEndpoints.cs. Impacto: controla obrigatoriedade e visibilidade de campos nos fluxos de agendamento rodoviário e autoatendimento. 4. Modelo de Card (Cartões Kanban) WEB: WEB/src/app/features/configuracao/cartoes kanban/. API: API/SmartZ.API/Endpoints/Logistica/ConfiguracaoCardWorkflowEndpoints.cs. Impacto: define quais informações aparecem nos cards do Kanban de pátio e como o operador visualiza gargalos. 5. Funcionalidades por Estabelecimento WEB: WEB/src/app/features/configuracao/funcionalidades estabelecimento/. API: API/SmartZ.API/Endpoints/Configuracao/FuncionalidadesEstabelecimentoEndpoints.cs (GET /{estabelecimentoId}, PUT /{estabelecimentoId}, PUT /{estabelecimentoId}/lote). Impacto: núcleo de feature flags hierárquicas (estabelecimento → recurso → tipo de operação → tipo de fluxo → material) que habilita/desabilita validações críticas em pesagem, tolerância, PIMS, autoatendimento e OCR. Consulte a tabela detalhada de cada flag em Funcionalidades por Estabelecimento. 6. Central de Integrações WEB: WEB/src/app/features/configuracao/central integracoes/. API: API/SmartZ.API/Endpoints/Configuracao/CentralIntegracoesEndpoints.cs. Impacto: controla habilitação e parâmetros de integrações externas por estabelecimento, impactando workers de Outbox e clientes HTTP. Relação com a Central de Escalation Funcionalidades por Estabelecimento controla validações de divergência de peso, tolerâncias e bloqueios operacionais que disparam eventos elegíveis para Escalation . Central de Integrações governa integrações e canais externos utilizados no ecossistema de Mensageria/Escalation. Modelo de Card (Kanban) expõe visualmente no pátio os veículos/ordens retidos aguardando aprovação. Riscos e atenção operacional Concorrência otimista: FuncionalidadesEstabelecimentoEndpoints trata explicitamente DbUpdateConcurrencyException retornando 409 Conflict (Error WorkflowCard Conflict) para evitar sobrescrita silenciosa entre dois administradores. Acesso escopado: todas as operações validam se usuarioAPI.Id possui acesso ao estabelecimentoId solicitado, retornando 403 Forbidden em caso de violação.",
+    "status": "verified"
+  },
+  {
+    "id": "page:arquitetura-central-escalation",
+    "title": "Central de Escalation (Arquitetura, Estados e Regras)",
+    "category": "Arquitetura",
+    "kind": "page",
+    "route": "/docs/arquitetura-central-escalation",
+    "summary": "Documentação técnica completa da Central de Escalation do ZELLA — shell unificado mensageria-central, workflow multinível de aprovação, máquina de estados, ADR-2026-10, eventos Outbox e matriz de permissões.",
+    "tags": [
+      "escalation",
+      "workflow",
+      "mensageria",
+      "aprovacao",
+      "outbox"
+    ],
+    "headings": [
+      "Visão geral e propósito de negócio",
+      "Arquitetura dos componentes",
+      "Máquina de estados de InstanciaEscalation",
+      "Regras de negócio e invariantes verificadas no código",
+      "Eventos de integração e entrega assíncrona",
+      "Matriz de permissões (WEB × API)",
+      "Observabilidade e diagnóstico"
+    ],
+    "body": "Visão geral e propósito de negócio A Central de Escalation unifica no ZELLA a governança de aprovações multinível (Workflow de Aprovação) com o cadastro operacional de Escalation e os recursos de Mensageria (modelos de mensagem, canais SMTP/WhatsApp/InApp, eventos de sistema e histórico de disparos). Ela é acessada no menu em Configuração → Mensageria → Central de Escalation (/configuracao/integracao/mensageria/modelo mensagem/central). As rotas legadas em /configuracao/escalation (listar, novo, editar/:id) não mantêm mais uma tela isolada: todas redirecionam automaticamente para /central/cadastros escalation. [!TIP] Consulte a visão interativa de componentes, estados, invariantes e matriz de permissões em /modulos/central escalation. Arquitetura dos componentes Camada Componente Caminho real no ZELLA Papel WEB MensageriaCentralComponent WEB/src/app/features/configuracao/mensageria central/mensageria central.component.ts Shell da Central com abas Início, Modelos, Canais, Mensagens, Eventos, Cadastros e Workflow. WEB WorkflowAprovacaoComponent WEB/src/app/features/configuracao/mensageria central/workflow/workflow aprovacao.component.ts Gestão de regras multinível, acompanhamento de instâncias, decisão e cancelamento. API EscalationWorkflowEndpoints API/SmartZ.API/Endpoints/Balanca/EscalationWorkflowEndpoints.cs Minimal APIs /api/v1/EscalationWorkflow/estabelecimentos/{id}/.... API EscalationsEndpoints API/SmartZ.API/Endpoints/Balanca/EscalationsEndpoints.cs Minimal APIs CRUD /api/v1/Escalation para cadastros operacionais legados. Domain InstanciaEscalation / RegraEscalation API/SmartZ.Domain/Models/Escalation/InstanciaEscalation.cs Máquina de estados, regras de segregação, snapshot de níveis e emissão de eventos. Workers OutboxMensageriaWorker & DisparoMensageriaWorker API/SmartZ.API/Background/Mensageria/OutboxMensageriaWorker.cs Processam eventos de integração persistidos no Outbox e entregam via Email, WhatsApp (Blip) ou InApp. Workers NotificacaoEscalationEmailWorker API/SmartZ.API/Background/Notificacoes/NotificacaoEscalationEmailWorker.cs Polling a cada 1 minuto para envio de e mails pendentes do fluxo operacional de Escalation. Máquina de estados de InstanciaEscalation Os estados são definidos em SmartZ.Domain.Models.Aprovacao.EscalationStatus (Pendente = 1, Aprovada = 2, Reprovada = 3, Cancelada = 4). Regras de negócio e invariantes verificadas no código 1. Segregação de função: o solicitante nunca pode aprovar a própria instância (usuarioId == SolicitanteId lança EscalationDomainException). 2. Aprovação por nível e perfil: somente um usuário cujo PerfilAcessoId corresponda ao NivelAtual e que possua autorização no EstabelecimentoId pode decidir. 3. Cancelamento exclusivo: apenas o SolicitanteId original pode cancelar uma instância, e somente enquanto Status == Pendente (os níveis pendentes passam para DecisaoNivelEscalation.Ignorada). 4. Idempotência obrigatória: toda instância exige ChaveIdempotencia (máx. 200 caracteres), prevenindo duplicação de solicitações em retries. 5. Conclusão idempotente da ação de negócio: TentarRegistrarAcaoNegocioConcluida() exige Status == Aprovada e marca AcaoNegocioConcluidaEmUtc uma única vez (retorna false em chamadas repetidas). 6. Vínculo com o cadastro operacional (ADR 2026 10): RegraEscalation armazena a tupla (EscalationOperacionalId, EventoSistemaOperacionalId, MaterialId) sem Foreign Key SQL para as tabelas legadas (que sofrem remoção física em edições), validando consistência em runtime na camada Application. Eventos de integração e entrega assíncrona Ao transitar de estado, InstanciaEscalation gera eventos de contrato IEventoIntegracao versionados que alimentam o Outbox de Mensageria : smartz.escalation.pendente.v1 (EventoEscalationPendente) — emitido na criação e a cada avanço de nível para notificar o perfil aprovador da etapa seguinte. smartz.escalation.decisao.v1 (EventoEscalationDecidido) — emitido em toda decisão (aprovação intermediária, aprovação final ou reprovação). smartz.escalation.encerrado.v1 (EventoEscalationEncerrado) — emitido ao encerrar por reprovação ou cancelamento para notificar o solicitante. Matriz de permissões (WEB × API) Área / Operação Claim Ação Central → Workflow (tela e consultas GET) Escalation Consultar Criar regra ou iniciar instância (POST) Escalation Adicionar Decidir (aprovar/reprovar) ou cancelar instância (POST) Escalation Atualizar Cadastros de Escalation (CRUD legado) Escalation Consultar, Adicionar, Atualizar, Excluir Modelos de Mensagem TemplateMensagem Consultar, Adicionar, Atualizar Canais e Mensagens/Disparos MensageriaNotificacoes Consultar Eventos do Sistema EventoSistema Consultar, Adicionar, Atualizar Observabilidade e diagnóstico Todas as instâncias carregam CorrelationId, Revisao (controle de versão) e timestamps UTC (CriadaEmUtc, AtualizadaEmUtc, ConcluidaEmUtc, AcaoNegocioConcluidaEmUtc). O backlog de entregas e falhas é monitorado por MensageriaBacklogMetricsWorker, MensageriaWorkerHealthState e MensageriaReadinessHealthCheck (exposto no /health).",
     "status": "verified"
   },
   {
@@ -520,6 +604,32 @@
     "status": "verified"
   },
   {
+    "id": "page:backend-minimal-apis-catalogo",
+    "title": "Minimal APIs — Implementação, Contratos e Guia",
+    "category": "Backend",
+    "kind": "page",
+    "route": "/docs/backend-minimal-apis-catalogo",
+    "summary": "Auditoria técnica das 1.430 operações Minimal API em 199 arquivos da SmartZ.API, padrão EndpointBase, binding, respostas HTTP/ProblemDetails, autorização, OpenAPI e guia de criação.",
+    "tags": [
+      "minimal-apis",
+      "endpoints",
+      "endpoint-base",
+      "problemdetails",
+      "openapi"
+    ],
+    "headings": [
+      "Visão geral na ZELLA",
+      "Organização e registro de rotas",
+      "Binding de parâmetros e contratos HTTP",
+      "Relação com o ADR de Contratos CQRS (PROPOSED)",
+      "Result de Application vs Resposta HTTP",
+      "OpenAPI, Swagger e Scalar",
+      "Guia prático: como criar um novo endpoint Minimal API"
+    ],
+    "body": "Visão geral na ZELLA A SmartZ.API adota ASP.NET Core Minimal APIs como padrão exclusivo de exposição HTTP: foram auditadas 1.430 rotas distribuídas em 199 arquivos sob API/SmartZ.API/Endpoints/ (organizados em 13 subpastas de domínio + RelatoriosEndpoints.cs). [!NOTE] Coexistência com Controllers MVC: embora Program.cs mantenha app.MapControllers(), a auditoria confirmou 0 Controllers MVC na solução (API/SmartZ.API/Controllers/CodigoExecucao.cs é apenas uma classe utilitária, não um ControllerBase). Organização e registro de rotas O registro ocorre em Program.cs via app.MapEndpoints(), que delega para EndpointsConfig.cs e EndpointModuleExtensions.cs: Módulos registrados (14 grupos): Importacoes (condicional a TipoBanco == \"sqlserver\"), Balanca, Processos, Dashboards, Relatorios, Logistica, Documentos, Integracao, Configuracao, Organizacao, IA, Observability, Frota e Sistema. Route Groups e versionamento: cada arquivo herda de EndpointBase e abre um grupo versionado via app.MapGroup(\"/api/v1/<Recurso \").RequireAuthorization(). Rotas evoluídas utilizam /api/v2/ (ex.: IntegraAgendamentoV2Endpoints, AgendamentoHistoricoEndpoints, AutorizacaoAgendamentoEndpoints). Segurança por operação: sobre o grupo autenticado, cada endpoint declara claims via .RequireClaimPermission(\"Recurso\", \"Acao\") (ou operador OR com tuplas adicionais) ou .AllowAnonymous() quando público (login, health, autoatendimento). Binding de parâmetros e contratos HTTP Nas Minimal APIs da ZELLA, o ASP.NET Core injeta automaticamente: Parâmetros de rota e query: Guid id, [FromQuery] int? pagina, enums com valor padrão (RecursoSistema, TipoOperacao, TipoFluxo). Corpo JSON: [FromBody] ou binding implícito em POST/PUT. Serviços via DI: IMediator, IUsuarioAPI, INotificador, IStringLocalizer<SharedResources , HttpContext e CancellationToken. Relação com o ADR de Contratos CQRS (PROPOSED) Na implementação atual (VERIFIED), grande parte dos endpoints faz binding diretamente para o Command (ex.: AtualizarFuncionalidadeEstabelecimentoCommand command) e preenche EstabelecimentoId / UsuarioId antes de mediator.Send(command, cancellationToken). A separação estrita entre Request DTO HTTP e Command de Application faz parte da proposta ADR PROP ARQ CQRS CONTRACTS, ainda não aprovada nem aplicada de forma generalizada . Result de Application vs Resposta HTTP Camada Tipo / Mecanismo Responsabilidade Application Retorno tipado do Handler + INotificador Executa o caso de uso e registra inconsistências de negócio sem conhecer HTTP. Endpoint (EndpointBase) Resultado(dados, notificador), Aceito(...), Ausente(...), Paginado(...) Converte o resultado de Application em TypedResults.Ok<EndpointEnvelope<T ({ dados, notificacoes }), 202 Accepted, 400 Bad Request ou 404 Not Found. Pipeline Global ApiExceptionHandler + AddProblemDetails Converte ValidationException, UnauthorizedAccessException e falhas inesperadas em RFC 7807 ProblemDetails enriquecido com traceId e X Correlation ID. OpenAPI, Swagger e Scalar A especificação OpenAPI é configurada em API/SmartZ.API/Configuration/SwaggerConfig.cs com BearerAndHeadersOperationFilter, agrupando automaticamente os endpoints Minimal API por tags/rotas e expondo a interface interativa (Swagger/Scalar). Guia prático: como criar um novo endpoint Minimal API 1. Escolha a pasta de domínio correta em API/SmartZ.API/Endpoints/<Modulo / e crie uma classe public sealed class <Recurso Endpoints : EndpointBase. 2. Crie um método estático Map<Recurso Endpoints(WebApplication app) com app.MapGroup(\"/api/v1/<Recurso \").RequireAuthorization(). 3. Receba IMediator, IUsuarioAPI, INotificador e CancellationToken nos delegates; nunca acesse SmartZDbContext ou repositórios diretamente no endpoint. 4. Aplique .RequireClaimPermission(\"<Claim \", \"<Acao \") alinhado à matriz em Claims e Permissões. 5. Retorne respostas via helpers de EndpointBase (Resultado, Aceito, Ausente, Paginado) ou ApiProblemResults. 6. Registre a chamada em EndpointModuleExtensions.cs dentro do módulo correspondente. 7. Escreva testes unitários/integração e execute npm run docs:api:scan no ZELLA DOCS.",
+    "status": "verified"
+  },
+  {
     "id": "page:backend-regras-calculos-dominio",
     "title": "Motor de Regras e Cálculos de Domínio (SmartZ.Domain)",
     "category": "Backend",
@@ -558,6 +668,56 @@
       "2. Helpers e Extensões em SmartZ.Domain/"
     ],
     "body": "1. Utilitários e Serviços Comuns em SmartZ.Application/Common/ Classe / Interface Caminho Quando Reutilizar EscopoVisualizacaoUsuario Common/Authorization/EscopoVisualizacaoUsuario.cs Em qualquer Query/CommandHandler que precise restringir dados aos Estabelecimentos, Clientes, Fornecedores, Transportadores ou Materiais permitidos ao usuário (ObterEstabelecimentosAsync, ObterClientesAsync, etc.). ITransactionalCommand & ISerializableTransactionalCommand Common/Interfaces/ Interfaces marcadoras para acionar automaticamente transação raiz (ReadCommitted ou Serializable) e auditoria Transacao no TransactionBehavior. IPostCommitNotificationQueue (PostCommitNotificationQueue) Common/Services/PostCommitNotificationQueue.cs Para agendar notificações/eventos que só devem disparar após o commit efetivo da transação SQL raiz. EmailTemplateBuilder Common/EmailTemplates/EmailTemplateBuilder.cs Construção padronizada de e mails HTML do sistema (coberto por EmailTemplateBuilderTests). PasswordPolicyValidator Common/Services/PasswordPolicyValidator.cs Validação centralizada de complexidade e expiração de senha. PagedListConverter Common/Mappings/PagedListConverter.cs Conversor AutoMapper para projeções paginadas (PagedList<T ). ResultadoImportacao Common/Results/ResultadoImportacao.cs Contrato padronizado de retorno de importações de planilhas. Exceções de Aplicação (RegraNegocioException, RecursoNaoEncontradoException, ConflitoDeDominioException) Common/Exceptions/ Mapeadas automaticamente pelo ApiExceptionHandler para HTTP 400, 404 e 409 em RFC 9457 Problem Details. 2. Helpers e Extensões em SmartZ.Domain/ Classe Caminho Responsabilidade CnpjAlfanumerico SmartZ.Domain/Extensions/CnpjAlfanumerico.cs Validação e cálculo de dígito verificador compatível com o padrão de CNPJ alfanumérico (coberto por CnpjAlfanumericoTests). TextoExtensions SmartZ.Domain/Extensions/TextoExtensions.cs Manipulação, normalização e sanitização auxiliar de strings. DropdownEnumUtility SmartZ.Domain/Utilities/DropdownEnumUtility.cs Conversão de enums de domínio em listas chave/descrição para dropdowns. EvaluatorCS SmartZ.Domain/Helpers/EvaluatorCS.cs Avaliação dinâmica de expressões C via Roslyn (Microsoft.CodeAnalysis.CSharp.Scripting). RegistroLogSanitizer SmartZ.Domain/Models/Seguranca/Log/RegistroLogSanitizer.cs Sanitização obrigatória de JSON e texto livre antes de gravar ou expor logs (SanitizarJson, SanitizarTexto).",
+    "status": "verified"
+  },
+  {
+    "id": "page:backend-smartz-mediator-pipeline",
+    "title": "SmartZ.Mediator, Pipeline Behaviors e Exemplos CQRS",
+    "category": "Backend",
+    "kind": "page",
+    "route": "/docs/backend-smartz-mediator-pipeline",
+    "summary": "Análise profunda da biblioteca interna SmartZ.Mediator, registro DI, ordem exata dos 4 Pipeline Behaviors, 5 exemplos reais de Commands/Queries e guia prático de implementação CQRS.",
+    "tags": [
+      "smartz-mediator",
+      "cqrs",
+      "pipeline-behaviors",
+      "fluentvalidation",
+      "opentelemetry"
+    ],
+    "headings": [
+      "O que é o SmartZ.Mediator",
+      "Implementação real e ciclo de vida no DI",
+      "Fluxo de despacho e ordem real dos 4 Behaviors",
+      "Detalhamento de cada Behavior",
+      "5 Exemplos reais de Commands e Queries no ZELLA",
+      "Como implementar um novo caso de uso CQRS"
+    ],
+    "body": "O que é o SmartZ.Mediator O ZELLA não utiliza MediatR de terceiros : ele possui uma biblioteca interna própria em API/SmartZ.Mediator com zero dependências externas além de Microsoft.Extensions.DependencyInjection.Abstractions. Separação conceitual: CQRS é o padrão arquitetural que separa leitura (IQuery<TResponse ) de escrita (ICommand / ICommand<TResponse ); o SmartZ.Mediator é o mecanismo leve de despacho em memória que desacopla os endpoints Minimal API dos handlers e compõe comportamentos transversais (IPipelineBehavior<TRequest, TResponse ). Escala atual auditada: 633 Commands , 867 Queries , 1.499 Handlers e 523 Commands transacionais (ITransactionalCommand). Implementação real e ciclo de vida no DI 1. Contratos (SmartZ.Mediator/Abstractions/): IMediator (Send<TResponse , Send, Publish), IRequest<TResponse , IRequest, ICommand<TResponse , ICommand, IQuery<TResponse , IRequestHandler<, , ICommandHandler<, , IQueryHandler<, , INotification, INotificationHandler< e IPipelineBehavior<, . 2. Descoberta e Lifetime (ServiceCollectionExtensions.cs): AddMediator(...) escaneia os assemblies (SmartZ.Application e SmartZ.API), registrando IMediator, todos os handlers e todos os IPipelineBehavior<, como Transient (resolvidos a partir do IServiceProvider do escopo HTTP/Worker atual). 3. Cache e composição (RequestHandlerWrapper.cs): RequestHandlerWrapperCache evita reflection repetida por request. Para cada chamada, o wrapper obtém GetServices<IPipelineBehavior<TRequest, TResponse (), inverte a sequência com .Reverse() e encadeia delegates até handler.Handle(request, cancellationToken). Fluxo de despacho e ordem real dos 4 Behaviors Extraído diretamente de API/SmartZ.Application/DependencyInjection.cs (linhas 70–76): Detalhamento de cada Behavior Ordem Behavior Quando executa Curto circuito / Falha 1 TracingBehavior Todas as Queries e Commands Cria Activity na ActivitySource(\"SmartZ.Mediator\"); em exceção marca ActivityStatusCode.Error e exception.type. 2 LoggingBehavior Todas as Queries e Commands Empurra CqrsRequestType, CqrsRequestName e CqrsExecutionId no Serilog; classifica falhas (Canceled, Timeout, Integration, Validation, Concurrency, Persistence, Unexpected) e evita log duplicado de stack trace quando há boundary terminal (Http, Hangfire, HostedWorker). 3 ValidationBehavior Requests que possuam IValidator<TRequest Roda validadores FluentValidation com Task.WhenAll, traduz mensagens via IStringLocalizer<SharedResources e lança ValidationException antes de tocar no banco. 4 TransactionBehavior Somente ITransactionalCommand Queries e Commands não marcados passam direto (await next()). Para transacionais, valida sessão, abre ITransactionExecutor, gerencia Transacao, faz commit/rollback e despacha IPostCommitNotificationQueue. 5 Exemplos reais de Commands e Queries no ZELLA Categoria Request Endpoint Validator / Transação 1. Query simples ObterEscalationPorIdQuery GET /api/v1/Escalation/{id} (EscalationsEndpoints.cs) Sem transação, leitura direta. 2. Query paginada ObterTodosEscalationsQuery GET /api/v1/Escalation/ (EscalationsEndpoints.cs) Paginação via EndpointBase.Paginacao(...) + PagedList<T . 3. Command simples (leitura/estado) ObterFuncionalidadesEstabelecimentoQuery / CancelarEscalationCommand POST /api/v1/EscalationWorkflow/.../cancelamento (EscalationWorkflowEndpoints.cs) Valida domínio em InstanciaEscalation.Cancelar(...). 4. Command com FluentValidation CriarRegraEscalationCommand + CriarRegraEscalationCommandValidator POST /api/v1/EscalationWorkflow/.../regras Validado em ValidationBehavior antes do handler. 5. Command transacional AtualizarFuncionalidadesEstabelecimentoCommand / SolicitarImportacaoCommand PUT /api/v1/FuncionalidadesEstabelecimento/{id}/lote Implementa ITransactionalCommand; commit/rollback gerido por TransactionBehavior + pós commit. Como implementar um novo caso de uso CQRS 1. Crie a pasta da operação em API/SmartZ.Application/Features/<Modulo /<Recurso /(Commands Queries)/<Operacao /. 2. Defina o Request implementando IQuery<TResponse , ICommand<TResponse ou ICommand (adicione ITransactionalCommand se houver escrita com múltiplos saves ou auditoria transacional; use ISerializableTransactionalCommand apenas quando isolamento Serializable for estritamente necessário). 3. Implemente o Handler (IQueryHandler<, ou ICommandHandler<, ) propagando CancellationToken em todas as chamadas assíncronas. 4. Crie um AbstractValidator<TRequest quando houver regras de entrada — o AddValidatorsFromAssembly registra o automaticamente. 5. Registre a rota na Minimal API correspondente com RequireClaimPermission e retorno via EndpointBase. 6. Crie testes unitários em API/Tests/SmartZ.UnitTests/ cobrindo sucesso, validação e falhas de domínio.",
+    "status": "verified"
+  },
+  {
+    "id": "page:backend-transacoes-unit-of-work",
+    "title": "Camada Transacional, Unit of Work e Outbox",
+    "category": "Backend",
+    "kind": "page",
+    "route": "/docs/backend-transacoes-unit-of-work",
+    "summary": "Documentação fiel ao código e ao ADR-ARQ-2026-11-UOW-01 sobre SmartZ.TransactionAbstractions, EfCoreTransactionExecutor, TransactionBehavior, Unit of Work implícito, concorrência e Outbox.",
+    "tags": [
+      "transacoes",
+      "unit-of-work",
+      "transaction-behavior",
+      "outbox",
+      "ef-core"
+    ],
+    "headings": [
+      "Decisão arquitetural: ADR-ARQ-2026-11-UOW-01 (Unit of Work)",
+      "Responsabilidade de cada camada",
+      "Fluxo de Commit, Rollback e Falhas",
+      "Limites reais de atomicidade (o que NÃO é revertido)",
+      "Concorrência, Isolation Levels e Transações Especializadas",
+      "Outbox e consistência eventual (4 fluxos confirmados)"
+    ],
+    "body": "Decisão arquitetural: ADR ARQ 2026 11 UOW 01 (Unit of Work) Em 05/11/2026 , o ZELLA aprovou o ADR ARQ 2026 11 UOW 01 estabelecendo o modelo transacional real do sistema: 1. Não criar IUnitOfWork: o SmartZDbContext scoped já é a unidade de persistência do EF Core (ChangeTracker, SaveChangesAsync, AuditLogInterceptor e provider). Criar IUnitOfWork duplicaria responsabilidade sem ganho real. 2. Manter SmartZ.TransactionAbstractions como projeto leaf: na arquitetura atual, SmartZ.Application referencia SmartZ.Data, enquanto SmartZ.Data referencia SmartZ.Domain, SmartZ.Mediator e SmartZ.TransactionAbstractions (sem referenciar Application). Manter ITransactionExecutor, ITransactionScope e TransactionExecutionContext em um projeto neutro evita ciclo Data ↔ Application e evita acoplar SmartZ.Mediator a contratos específicos do SmartZ. 3. Repositories não são donos do DbContext: podem chamar SaveChangesAsync (que dentro de uma transação root são gravações intermediárias reversíveis), mas não expõem BeginTransactionAsync no contrato genérico IRepository<TEntity e nunca descartam o SmartZDbContext. Responsabilidade de cada camada Camada / Componente Projeto Papel real no código TransactionExecutionContextMiddleware SmartZ.API Popula identidade, ExecutionOrigin.Http, SessionId, CorrelationId e TraceId. TransactionBehavior SmartZ.Application Intercepta apenas ITransactionalCommand ( 523 commands ). Queries e commands não marcados executam sem abrir transação explícita. ITransactionExecutor / EfCoreTransactionExecutor SmartZ.TransactionAbstractions / SmartZ.Data Abre a transação física root no SmartZDbContext scoped (ou participa de uma transação já aberta em nested dispatch) e garante CommitAsync ou RollbackAsync sem mascarar a exceção primária. EfCoreTransactionScope SmartZ.Data Máquina de estados thread safe (Active, Committing, Committed, RollingBack, RolledBack, ParticipantActive, ParticipantClosed). Impede que um scope participante dê commit ou rollback na transação root. PostCommitNotificationQueue SmartZ.Application Enfileira notificações em memória para despacho somente após CommitAsync bem sucedido . Fluxo de Commit, Rollback e Falhas Limites reais de atomicidade (o que NÃO é revertido) Chamadas HTTP externas, envio de e mail SMTP ou mensagens WhatsApp disparadas sincronamente dentro de um handler não são revertidas por rollback SQL. Exceção durante CommitAsync: TransactionBehavior registra warning e não sobrescreve o status operacional da Transacao, pois o commit pode ter persistido no banco mesmo com falha de rede no retorno. Nested dispatch: SmartZ.Mediator compartilha o mesmo escopo DI; chamadas aninhadas devem ser estritamente sequenciais (DbContext não é thread safe) e não possuem savepoints automáticos. Concorrência, Isolation Levels e Transações Especializadas Isolation Levels suportados em TransactionOptions: null (padrão do banco / ReadCommitted) ou IsolationLevel.Serializable (ativado automaticamente quando o command implementa ISerializableTransactionalCommand). ExecutionStrategy com Retry: EfCoreTransactionExecutor recusa explicitamente estratégias EF Core com RetriesOnFailure == true para evitar replay silencioso de operações não idempotentes. Quando retry resiliente é necessário, usa se ResilientTransactionExtensions.ExecuteSerializableTransactionAsync (que limpa o ChangeTracker entre tentativas). Concorrência otimista: TransactionBehavior detecta DbUpdateConcurrencyException, loga as chaves afetadas e repropaga para conversão em 409 Conflict. Transações especializadas fora do TransactionBehavior: permanecem em contratos próprios para fluxos críticos — SqlImportacaoExecucaoGuard, AgendamentoRepository (Serializable), RecalculoEtanolRepository (Serializable), CancelamentoVagaoRepository, CancelamentoFaturamentoVagaoRepository e DashboardLayoutRepository. Outbox e consistência eventual (4 fluxos confirmados) O ZELLA não aplica Outbox globalmente a todas as integrações, mas implementa 4 fluxos reais de Transactional Outbox para garantir entrega confiável após commit SQL: Fluxo Outbox Entidade / Tabela Workers responsáveis Destino Mensageria e Escalation OutboxMensagem OutboxMensageriaWorker + DisparoMensageriaWorker E mail (SMTP), WhatsApp (Blip), InApp Faturamento SAP Rodoviário DispararEventoOutbox ProcessarOutboxFaturamentoSapWorker Node RED / SAP Faturamento SAP Ferroviário DispararEventoOutbox ProcessarOutboxFaturamentoFerroviarioSapWorker + ReconciliacaoFaturamentoSapFerroviarioWorker Node RED / SAP Ferroviário Rumo Logística DispararEventoOutbox EnvioRumoOutboxWorker API Rumo",
     "status": "verified"
   },
   {
@@ -631,6 +791,31 @@
       "3. Demais Planilhas Modelo Versionadas (docs/imports/ — 20 modelos)"
     ],
     "body": "1. As 8 Importações Assíncronas (Central de Importações + Hangfire) Suportam arquivos .xlsx/.xls até 10 MB , persistem acompanhamento em Importacao, ImportacaoArquivo, ImportacaoLote e ImportacaoErro ( exclusivo SQL Server ), notificam progresso em /hubs/central importacoes (ImportacaoAtualizada) com fallback de polling a cada 30s e possuem retomada automática por lease: Entidade Endpoint de Upload (POST multipart arquivo) Planilha Modelo (docs/imports/) Clientes /api/v1/Cliente/importar [Importação] Clientes.xlsx Transportadores /api/v1/Transportador/importar (Importação) Transportadores Atualizado (2).xlsx Motoristas /api/v1/Motorista/importar [Importação] Motoristas Atualizado (2).xlsx Fornecedores /api/v1/Fornecedor/importar (Importação) Fornecedor Atualizado.xlsx Materiais /api/v1/Material/importar (Importação) Planilhas Materiais.xlsx Equipamentos /api/v1/Equipamento/importar assincrono [Importação] Equipamento1.xlsx Usuários (arquivo criptografado) /api/v1/Usuario/importar assincrono [Importação] Usuários.xlsx Categorias de Equipamento /api/v1/CategoriaEquipamento/importar assincrono [Importação] Categoria EquipamentoATT.xlsx 2. Importação com Hub SignalR Próprio Regra CODIF ([Importação] Regra CODIF.xlsx): utiliza hub dedicado /hubs/importacao regra codif (ImportacaoRegraCodifHub, único hub que aceita ?access token= na query string). (Nota: ImportacaoOrdensRecebimentoVagaoHub.cs e ImportacaoProducaoLeveduraHub.cs existem no disco, mas não possuem MapHub em Program.cs.) 3. Demais Planilhas Modelo Versionadas (docs/imports/ — 20 modelos) Utilizadas em importações síncronas/pontuais por módulo (GenericService.importarDados → POST /api/v1/{recurso}/Importar ou endpoints dedicados): Organização: Empresas, Estabelecimentos, Grupos Cliente, Grupos Empresa, Grupos Fornecedor, Grupos Transportador. Frota: Fabricantes, Modelo Carroceria, Modelos Fabricantes, Tipo Equipamento, Vagões, Veículos. Logística & Contratos: Agendamentos, Categoria Contrato, Unidade de Medida. Processos: Fator de Redução, Temperatura de Medição, Produção de Levedura.",
+    "status": "verified"
+  },
+  {
+    "id": "page:integracoes-catalogo-externo",
+    "title": "Catálogo Completo de Integrações Externas",
+    "category": "Integrações",
+    "kind": "page",
+    "route": "/docs/integracoes-catalogo-externo",
+    "summary": "Inventário auditado de todas as 17 integrações externas reais do ZELLA (SAP/Node-RED, Rumo, São Martinho, BemBrasil, Blip, SMTP, ZECA, OCR, DataValid, SEFAZ, Conecta, ZIO, Balança/IoT, Talend, Logs, Esri e Entra ID).",
+    "tags": [
+      "integracoes",
+      "sap",
+      "rumo",
+      "blip",
+      "zeca",
+      "resiliencia"
+    ],
+    "headings": [
+      "Visão geral do ecossistema externo",
+      "Arquitetura de comunicação e resiliência",
+      "Estratégias de resiliência realmente implementadas",
+      "Matriz completa das 17 integrações externas",
+      "Vínculo com Modularização e Central de Escalation"
+    ],
+    "body": "Visão geral do ecossistema externo A auditoria direta de DependencyInjectionConfig.cs, ExternalApiHttpClientsConfig.cs, SmartZ.API/Services/Integracao/, SmartZ.Data/External/, SmartZ.Data/HttpRequests/ e WEB/src/environments/ confirmou 17 integrações externas reais (excluindo comunicação interna WEB ↔ API): 10 com estado ACTIVE IN CODE 6 com estado CONDITIONALLY ENABLED 1 com estado IMPLEMENTED NOT CONFIRMED ACTIVE (SEFAZ NF e/CT e) [!TIP] Para pesquisar, filtrar por categoria/sentido/estado e inspecionar configurações e módulos dependentes de cada integração, acesse o catálogo interativo em /integracoes/catalogo. Arquitetura de comunicação e resiliência Estratégias de resiliência realmente implementadas Polly (AddStandardResilienceHandler): aplicado em ExternalApiHttpClientsConfig.cs aos clientes dinâmicos da seção Integracao: (BemBrasil, saomartinho): attempt timeout 15s, total timeout 45s, circuit breaker 50% (mín. 10 reqs, abertura 60s), e 3 retries exponenciais (2s) — com retry explicitamente desativado para saomartinho . Remoção intencional de ResilienceHandler: ZecaProxy (timeout 5 min) e DocumentOcrClient (InfiniteTimeSpan) removem o ResilienceHandler padrão para suportar streaming/uploads longos controlados via CancellationToken. Anti SSRF e segurança HTTP: SmartZ.Mensageria.WhatsApp (Blip), Tolflux, Tulha, ZecaProxy e DocumentOcrClient configuram AllowAutoRedirect = false; a Mensageria valida destinos com ProviderEndpointPolicy. Observabilidade transversal: CorrelationIdPropagationHandler é adicionado globalmente em ConfigureHttpClientDefaults, propagando X Correlation ID para todas as chamadas outbound. Matriz completa das 17 integrações externas Integração Categoria Sentido Módulo Proprietário Estado Resiliência / Mecanismo SAP Faturamento (Node RED) HTTP REST BIDIRECTIONAL Integracao / Processos ACTIVE IN CODE Outbox (DispararEventoOutbox) + Worker de reconciliação Rumo Logística HTTP REST OUTBOUND Integracao / Transbordo ACTIVE IN CODE Outbox (EnvioRumoOutboxWorker) + OAuth2 Client Credentials São Martinho (Frota) HTTP REST OUTBOUND Integracao / Frota CONDITIONALLY ENABLED BearerLoginAuthHandler + Circuit Breaker (sem retry) BemBrasil (ExternalApi) HTTP REST BIDIRECTIONAL Integracao CONDITIONALLY ENABLED StandardResilienceHandler (3 retries + Circuit Breaker) Blip / WhatsApp HTTP REST BIDIRECTIONAL Configuracao / IA ACTIVE IN CODE Outbox Mensageria + Timeout 20s + ProviderEndpointPolicy + RateLimit 30/min SMTP Corporativo SMTP OUTBOUND Configuracao / Segurança ACTIVE IN CODE Outbox Mensageria + NotificacaoEscalationEmailWorker (1 min) ZECA IA & Access Tickets HTTP REST BIDIRECTIONAL IA ACTIVE IN CODE Access Tickets efêmeros + ZecaMaintenanceCache Document OCR HTTP REST OUTBOUND Documentos CONDITIONALLY ENABLED DocumentOcrOptions (presente em Staging) + CancellationToken DataValid (Serpro) HTTP REST OUTBOUND Integracao / Frota CONDITIONALLY ENABLED OAuth2 Client Credentials via DataValidClient SEFAZ (NF e / CT e) SOAP OUTBOUND Integracao / Documentos IMPLEMENTED NOT CONFIRMED ACTIVE SefazNfeClient / SefazCteClient (sem Polly explícito) Conecta Checklist HTTP REST BIDIRECTIONAL Processos (Checklists) ACTIVE IN CODE Timeout 2 min + 3 workers de validação/reconciliação/reenvio ZIO (Telemetria IoT) HTTP REST BIDIRECTIONAL Integracao / Dashboards ACTIVE IN CODE ZioRepository via ZIO:Url Balança, Tolflux, Tulha, Monitor & Impressora DEVICE BIDIRECTIONAL Balanca / Processos ACTIVE IN CODE Timeouts 5s–15s + AllowAutoRedirect=false Talend Contratos WEBHOOK INBOUND Integracao / Logistica ACTIVE IN CODE Minimal API /api/v1/Talend/Contratos + JWT + FluentValidation SmartZLogClient HTTP REST OUTBOUND Observability CONDITIONALLY ENABLED Envio para LogsSmartz:Url Esri ArcGIS Maps SDK OUTBOUND WEB (Logística) ACTIVE IN CODE SDK client side via WEB:esriApiKey Microsoft Entra ID (SSO) SDK BIDIRECTIONAL Segurança / Autenticação CONDITIONALLY ENABLED OAuth 2.0 / OIDC via WEB:entra. Vínculo com Modularização e Central de Escalation A tela Central de Integrações (/configuracao/central integracoes, submenu Modularização) e as flags de Funcionalidades por Estabelecimento controlam quais integrações estão habilitadas em cada unidade operacional. A Central de Escalation depende diretamente das integrações SMTP Corporativo e Blip / WhatsApp via Outbox de Mensageria.",
     "status": "verified"
   },
   {
@@ -772,6 +957,35 @@
       "3. Comparativo de CI e Validações: ZELLA vs. ZELLA-DOCS"
     ],
     "body": "1. Mapa Completo das Seções de appsettings .json (API/SmartZ.API/) Os arquivos appsettings.json, appsettings.Development.json, appsettings.Staging.json e appsettings.Production.json controlam o comportamento da SmartZ.API por ambiente. Nos pipelines IIS (pipeline prd api.yml e pipeline stg api.yml), o arquivo do ambiente substitui appsettings.json e recebe injeção de variáveis/segredos de deploy. Grupo Seções (appsettings .json) O que Configuram (Sem Expor Valores Sensíveis) Banco & Persistência TipoBanco, DefaultSchema, ConnectionStrings Seleciona provider (sqlserver padrão ou oracle), schema padrão (SMARTZ) e connection strings (DefaultConnection / OracleConnection) Autenticação & Criptografia AuthenticationSettings, Entra, SenhaExpiracao, CriptografiaDocumento, Criptografia, TDES, HashIntegracao Chave simétrica HS256/issuer/audience JWT, Entra ID condicional, política de aviso de expiração de senha (worker 6h), certificado/chaves de documentos (validado no startup) e chaves TDES/Hash CORS & Rede AllowedHosts, Cors, SignalRCorsUrl Origens permitidas (Cors:AllowedOrigins, fallback http://localhost:4200 em Dev com AllowCredentials) Observabilidade & Logs Logging, Serilog, SerilogSinkOptions, SerilogColumnOptions, LogsSmartz, Aspire Níveis de log, sinks Console e MSSqlServer (SMARTZ.Logs com coluna CorrelationId), configurações de logs internos e Aspire Importações & Hangfire Importacoes Ativação condicional do Hangfire (Importacoes:Hangfire:Habilitado=false por padrão), armazenamento de arquivos e validação no startup (ImportacoesHangfireOptions) IA, OCR & Autoatendimento Zeca, DocumentOcr, Autoatendimento, Blip URL base e segredo HMAC (Zeca:ContextSecret) para tickets ZECA, toggle DocumentOcr:Enabled, URL pública de autoatendimento e chave de integração Blip Integrações Externas Integracao, ExtApi, IntegraSAP, UrlControladorBalanca, Checklist, DataValid, ZIO, SMTP, EmailSettings Registro dinâmico de HttpClient com Polly (Integracao:BemBrasil, Integracao:saomartinho), OAuth2 Conecta (ExtApi), SAP, balanças, DataValid, ZIO e transporte SMTP 2. Validações Executadas no Startup da API CriptografiaDocumentoOptions (DependencyInjectionConfig.cs): validada na inicialização para garantir integridade da configuração de criptografia de documentos antes de atender requisições. ImportacoesHangfireOptions (ImportacoesHangfireConfig.cs): valida configurações do schema HangFireImportacoes, fila e parâmetros de worker quando habilitado em SQL Server. HealthChecksConfig.cs: disponibiliza sondas de runtime em /health, /alive, /api/v1/HealthCheck, /liveness e /readiness (incluindo MensageriaReadinessHealthCheck para ciclos Outbox/Disparo). 3. Comparativo de CI e Validações: ZELLA vs. ZELLA DOCS Validação ZELLA (.github/workflows/) ZELLA DOCS (.github/workflows/ci.yml) Deploy Contínuo (CD) Ativo em Windows IIS (CI ZELLA GERAL) para PRD e QAS com backup .zip e rollback automático na API Sem deploy automático (uso local/interno) Testes em Pull Request Apenas validate zeca integration.yml (filtro ZecaProxyTests\\ ZecaAccessTicket + ng build stg/prod) Completo: lint, architecture:check, docs:check:local, test (Vitest + node:test) e build Testes Locais Recomendados API/Scripts/Test SmartZ.ps1 Project Unit\\ Architecture\\ Integration\\ Migration + WEB: lint, test, architecture:types, i18n:validate, sdd:validate npm run lint && npm run architecture:check && npm run docs:check && npm test && npm run build",
+    "status": "verified"
+  },
+  {
+    "id": "page:devops-ambientes-web-e-api",
+    "title": "Ambientes e Configurações (WEB, API e Precedência)",
+    "category": "DevOps",
+    "kind": "page",
+    "route": "/docs/devops-ambientes-web-e-api",
+    "summary": "Inventário completo das 24 chaves de environment do WEB, 104 chaves de appsettings da API, 15 classes Options, ordem de precedência, build-time vs runtime e riscos de segurança.",
+    "tags": [
+      "environments",
+      "appsettings",
+      "options",
+      "configuracao",
+      "seguranca"
+    ],
+    "headings": [
+      "Visão geral",
+      "Frontend WEB — src/environments/ e fileReplacements",
+      "Configurações de build em WEB/angular.json",
+      "Build-time vs Runtime no WEB",
+      "Achados críticos verificados no WEB",
+      "Backend API — appsettings.json e Precedência",
+      "Principais grupos de configuração da API (104 chaves catalogadas)",
+      "Options Pattern e Validação",
+      "Matriz comparativa WEB × API por ambiente",
+      "Próximos passos recomendados"
+    ],
+    "body": "Visão geral As configurações do ZELLA estão distribuídas entre arquivos de build do Angular (WEB/src/environments/ ), arquivos appsettings .json e variáveis de ambiente do ASP.NET Core (API/SmartZ.API), além de configurações operacionais dinâmicas persistidas em banco de dados (como FuncionalidadesEstabelecimento e CentralIntegracoes). [!IMPORTANT] Para filtrar e inspecionar todas as 24 chaves WEB , 104 chaves API e 15 classes Options sem exposição de segredos, utilize o catálogo interativo em /configuracoes/catalogo. Frontend WEB — src/environments/ e fileReplacements O frontend utiliza um modelo de composição em build time : environment.common.ts define todas as 24 propriedades padrão e cada arquivo de ambiente (environment.ts, environment.debug.ts, environment.stg.ts, environment.prod.ts) sobrescreve apenas um subconjunto via spread ({ ...environmentCommon, ...override }). Configurações de build em WEB/angular.json Configuração Arquivo substituto (fileReplacements) optimization sourceMap development environment.ts → environment.debug.ts false true debug environment.ts → environment.debug.ts false true stg environment.ts → environment.stg.ts true false production environment.ts → environment.prod.ts true false prod environment.ts → environment.prod.ts true false performanceLocal Sem substituição (usa environment.ts) true false Build time vs Runtime no WEB Build time (embutido no bundle JS): urlAPI, iaZeca, urlBalanca, environmentName, modoAutenticacao, entra, production, esriApiKey, chaveTDES, ivTDES, logoCliente e os 12 caminhos relativos /api/v1/ . Qualquer valor aqui é acessível ao navegador do usuário final e nunca deve ser tratado como segredo. Runtime (CSS / Inicialização): paletaCores lê CSS custom properties ( cor ) via getComputedStyle(document.documentElement) no carregamento; já sessão (Autenticacao/me), menu (UsuarioService.getMenu()) e imagens (ImagensSistemaService.getImages()) são carregados dinamicamente via provideAppInitializer(initializer). Achados críticos verificados no WEB 1. Flag production não sobrescrita em environment.prod.ts: environment.common.ts define production: false e environment.prod.ts sobrescreve apenas environmentName, urlAPI e iaZeca. Consequentemente, environment.production permanece false mesmo em builds de produção (embora o Angular use !isDevMode() no app.config.ts). 2. Chaves sensíveis embutidas no bundle: esriApiKey, chaveTDES e ivTDES residem em environment.common.ts e são compiladas para o cliente. chaveTDES/ivTDES devem ser tratadas como legado de risco conhecido e jamais reutilizadas para proteção criptográfica forte. Backend API — appsettings .json e Precedência A SmartZ.API utiliza WebApplication.CreateBuilder(args) combinado com builder.AddServiceDefaults() (Aspire) e um override explícito em memória no Program.cs. Principais grupos de configuração da API (104 chaves catalogadas) Categoria Seções / Chaves principais Observações Banco de Dados ConnectionStrings:DefaultConnection, TipoBanco, DefaultSchema Padrão sqlserver; OracleConnection e OracleDocker aparecem apenas em Development. Autenticação e JWT AuthenticationSettings: , SenhaExpiracao:UrlPublica Chave de assinatura, expiração, emissor e audiência (nunca versionar segredos reais em produção). CORS e SignalR Cors:AllowedOrigins, SignalRCorsUrl, AllowedHosts Origens permitidas por ambiente para REST e hubs SignalR. Observabilidade Logging: , Serilog: , Aspire:CaptureHttpBodies, LogsSmartz: Sink SQL resolvido dinamicamente via GetConnectionString no Program.cs. Hangfire e Importações Importacoes:Hangfire: , Importacoes:Usuarios: Dashboard /hangfire importacoes habilitado condicionalmente por ImportacoesHangfireConfig. Integrações Externas Integracao:BemBrasil, Integracao:saomartinho, IntegraSAP, Blip, Checklist, ExtApi, DataValid, ZIO, Zeca, DocumentOcr DocumentOcr está presente em appsettings.Staging.json, ausente em Development e Production. Criptografia CriptografiaDocumento: , Criptografia:ChaveAES, TDES: Proteção de documentos e chaves legadas (consultar Criptografia e Runbooks). Options Pattern e Validação Foram identificadas 15 classes de Options/Settings na solução API/ (incluindo AuthenticationSettings, DocumentOcrOptions, NodeRedFaturamentoSapOptions, IntegracaoRumoOptions, MensageriaRetencaoOptions, SmtpServerSettings e MensageriaRoteamentoOptions). Validação confirmada: MensageriaRetencaoOptions possui validação explícita de limites via .Validate(...) em BackgroundServicesExtensions.cs. Lacuna identificada: a maioria das demais classes Options realiza apenas .Bind(...) sem ValidateDataAnnotations().ValidateOnStart(), fazendo com que ausências de configuração sejam detectadas apenas em runtime ao acionar a integração correspondente. Matriz comparativa WEB × API por ambiente Ambiente Configuração WEB Configuração API Banco Observações Development / Debug debug (environment.debug.ts) appsettings.Development.json SQL Server local (ou Oracle) modoAutenticacao = 1, sourceMap = true, Aspire HTTP body capture Staging (stg) stg (environment.stg.ts) appsettings.Staging.json SQL Server Staging modoAutenticacao = 3, DocumentOcr configurado em Staging Production (prod) production / prod (environment.prod.ts) appsettings.Production.json + Env Vars SQL Server Produção modoAutenticacao = 3, rate limiting ativo, variáveis injetadas por ambiente Próximos passos recomendados Explore todas as chaves e divergências no Catálogo de Configurações. Verifique como as integrações externas consomem essas chaves em Catálogo de Integrações Externas.",
     "status": "verified"
   },
   {
@@ -5014,5 +5228,501 @@
       "docs/generated/security/authorization-matrix.json"
     ],
     "body": "Algumas claims utilizadas em rotas ou botões do WEB não apareceram em chamadas RequireClaimPermission estáticas na API (podem usar nome diferente no backend, checagem dinâmica ou perfil). Exige conferência manual para confirmar se os endpoints consumidos possuem outra claim ou proteção contextual equivalente. Revisar os itens marcados como API_AUTHORIZATION_NOT_FOUND na Matriz WEB × API. docs/generated/security/authorization-matrix.json"
+  },
+  {
+    "id": "integration:sap-faturamento-nodered",
+    "title": "SAP Faturamento via Node-RED (Rodoviário & Ferroviário)",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "SAP ERP / Middleware Node-RED (BIDIRECTIONAL) — Outbox transacional (DispararEventoOutbox) + Worker de reconciliação + Timeout infinito no client HTTP",
+    "tags": [
+      "HTTP_REST",
+      "BIDIRECTIONAL",
+      "ACTIVE_IN_CODE",
+      "Integracao / Processos",
+      "IntegraSAP",
+      "HashIntegracao",
+      "NodeRedFaturamentoSap"
+    ],
+    "headings": [
+      "/api/v1/FaturamentoSap",
+      "/api/v1/CriarSolicitacaoFaturamentoSapFerroviario",
+      "/api/v1/IntegracaoParceirosSap"
+    ],
+    "body": "SAP ERP / Middleware Node-RED Integracao / Processos Header/Token + HashIntegracao (configurado por ambiente) Outbox transacional (DispararEventoOutbox) + Worker de reconciliação + Timeout infinito no client HTTP ProcessarOutboxFaturamentoSapWorker ProcessarOutboxFaturamentoFerroviarioSapWorker ReconciliacaoFaturamentoSapFerroviarioWorker",
+    "status": "verified"
+  },
+  {
+    "id": "integration:rumo-logistica",
+    "title": "Rumo Logística (Ferroviário)",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Rumo Malha Ferroviária (OUTBOUND) — Outbox transacional (EnvioRumoOutboxWorker)",
+    "tags": [
+      "HTTP_REST",
+      "OUTBOUND",
+      "ACTIVE_IN_CODE",
+      "Integracao / Processos (Transbordo)",
+      "IntegracaoRumo"
+    ],
+    "headings": [
+      "/api/v1/RumoLogs"
+    ],
+    "body": "Rumo Malha Ferroviária Integracao / Processos (Transbordo) OAuth2 Client Credentials (ClientCredentialsTokenClient) Outbox transacional (EnvioRumoOutboxWorker) EnvioRumoOutboxWorker",
+    "status": "verified"
+  },
+  {
+    "id": "integration:saomartinho-frota",
+    "title": "São Martinho — Cadastros de Frota",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "API Externa São Martinho (OUTBOUND) — AddStandardResilienceHandler (15s attempt / 45s total / circuit breaker 50% / retry desativado especificamente para saomartinho)",
+    "tags": [
+      "HTTP_REST",
+      "OUTBOUND",
+      "CONDITIONALLY_ENABLED",
+      "Integracao / Frota",
+      "Integracao:saomartinho:*"
+    ],
+    "headings": [
+      "/api/v1/SaomartinhoCadastrosFrotaLogs"
+    ],
+    "body": "API Externa São Martinho Integracao / Frota BearerLoginAuthHandler (login dinâmico em saomartinho.Login) AddStandardResilienceHandler (15s attempt / 45s total / circuit breaker 50% / retry desativado especificamente para saomartinho) ProcessarCadastroFrotaSaomartinhoWorker",
+    "status": "verified"
+  },
+  {
+    "id": "integration:bembrasil-external-api",
+    "title": "BemBrasil — API Externa Genérica",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "API Externa BemBrasil (BIDIRECTIONAL) — AddStandardResilienceHandler (3 retries exponenciais 2s, 15s attempt, 45s total, Circuit Breaker 50% / 60s)",
+    "tags": [
+      "HTTP_REST",
+      "BIDIRECTIONAL",
+      "CONDITIONALLY_ENABLED",
+      "Integracao",
+      "Integracao:BemBrasil:*"
+    ],
+    "headings": [
+      "/api/v1/IntegraAgendamento",
+      "/api/v2/IntegraAgendamento"
+    ],
+    "body": "API Externa BemBrasil Integracao BearerLoginAuthHandler / NoOpAuthHandler conforme AuthType AddStandardResilienceHandler (3 retries exponenciais 2s, 15s attempt, 45s total, Circuit Breaker 50% / 60s) ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:blip-whatsapp",
+    "title": "Blip / WhatsApp (Mensageria & Autoatendimento)",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Take Blip / WhatsApp Business API (BIDIRECTIONAL) — OutboxMensageria + Timeout 20s + AllowAutoRedirect=false + ProviderEndpointPolicy (anti-SSRF) + RateLimit 30 req/min no inbound Blip",
+    "tags": [
+      "HTTP_REST",
+      "BIDIRECTIONAL",
+      "ACTIVE_IN_CODE",
+      "Configuracao (Mensageria / Escalation) / IA (Autoatendimento)",
+      "Blip:*",
+      "Autoatendimento:Blip:*"
+    ],
+    "headings": [
+      "/api/v1/IntegracaoBlipAutoatendimento",
+      "/api/v1/Mensageria"
+    ],
+    "body": "Take Blip / WhatsApp Business API Configuracao (Mensageria / Escalation) / IA (Autoatendimento) Header Authorization Key (resolvido via ConfigurationSecretResolver) OutboxMensageria + Timeout 20s + AllowAutoRedirect=false + ProviderEndpointPolicy (anti-SSRF) + RateLimit 30 req/min no inbound Blip OutboxMensageriaWorker DisparoMensageriaWorker",
+    "status": "verified"
+  },
+  {
+    "id": "integration:smtp-email",
+    "title": "Servidor SMTP Corporativo (E-mail)",
+    "category": "Integração · SMTP",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Provedor SMTP Configurado (OUTBOUND) — OutboxMensageria + Polling 1 min (NotificacaoEscalationEmailWorker)",
+    "tags": [
+      "SMTP",
+      "OUTBOUND",
+      "ACTIVE_IN_CODE",
+      "Configuracao (Mensageria / Escalation / Segurança)",
+      "EmailSettings:*",
+      "SMTP:*"
+    ],
+    "headings": [
+      "/api/v1/Mensageria",
+      "/api/v1/MensageriaAdmin"
+    ],
+    "body": "Provedor SMTP Configurado Configuracao (Mensageria / Escalation / Segurança) SMTP UserName/Password + SSL/TLS (EnableSsl) OutboxMensageria + Polling 1 min (NotificacaoEscalationEmailWorker) DisparoMensageriaWorker NotificacaoEscalationEmailWorker AvisoExpiracaoSenhaWorker",
+    "status": "verified"
+  },
+  {
+    "id": "integration:zeca-ia",
+    "title": "ZECA — Assistente de IA e Access Tickets",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Serviço Externo ZECA IA (BIDIRECTIONAL) — ZecaProxy timeout 5 min (ResilienceHandler removido para streaming), ZecaChat 3 min, AccessTicket 15s + ZecaMaintenanceCache",
+    "tags": [
+      "HTTP_REST",
+      "BIDIRECTIONAL",
+      "ACTIVE_IN_CODE",
+      "IA",
+      "Zeca:BaseUrl",
+      "Zeca:ZellaBaseUrl",
+      "Zeca:ClientId",
+      "WEB:iaZeca"
+    ],
+    "headings": [
+      "/api/v1/ZecaProxy",
+      "/api/v1/ZecaAccessTicket",
+      "/api/v1/Chat",
+      "/api/v1/IaConsulta"
+    ],
+    "body": "Serviço Externo ZECA IA IA Access Tickets efêmeros (ADR-2026-10-zeca-access-tickets) + JWT ZecaProxy timeout 5 min (ResilienceHandler removido para streaming), ZecaChat 3 min, AccessTicket 15s + ZecaMaintenanceCache ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:document-ocr",
+    "title": "Serviço de OCR de Documentos",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Serviço Externo Document OCR (OUTBOUND) — Timeout controlado por CancellationToken (HttpClient InfiniteTimeSpan, ResilienceHandler removido)",
+    "tags": [
+      "HTTP_REST",
+      "OUTBOUND",
+      "CONDITIONALLY_ENABLED",
+      "Documentos",
+      "DocumentOcr:Enabled",
+      "DocumentOcr:BaseUrl",
+      "DocumentOcr:TimeoutSeconds"
+    ],
+    "headings": [
+      "/api/v1/Documentos"
+    ],
+    "body": "Serviço Externo Document OCR Documentos HTTP interno / AllowAutoRedirect=false / UseCookies=false Timeout controlado por CancellationToken (HttpClient InfiniteTimeSpan, ResilienceHandler removido) ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:datavalid-serpro",
+    "title": "DataValid (Serpro — Validação Biométrica/Cadastral)",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Serpro DataValid API (OUTBOUND) — HttpClient padrão via IHttpClientFactory",
+    "tags": [
+      "HTTP_REST",
+      "OUTBOUND",
+      "CONDITIONALLY_ENABLED",
+      "Integracao / Frota (Motorista)",
+      "DataValid:ConsumerKey",
+      "DataValid:ConsumerSecret"
+    ],
+    "headings": [
+      "/api/v1/Facial"
+    ],
+    "body": "Serpro DataValid API Integracao / Frota (Motorista) OAuth2 Client Credentials (ConsumerKey / ConsumerSecret) HttpClient padrão via IHttpClientFactory ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:sefaz-nfe-cte",
+    "title": "SEFAZ (Consulta NF-e e CT-e)",
+    "category": "Integração · SOAP",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "SEFAZ / Webservices Fiscais (OUTBOUND) — Sem Polly explícito no client (validação no handler)",
+    "tags": [
+      "SOAP",
+      "OUTBOUND",
+      "IMPLEMENTED_NOT_CONFIRMED_ACTIVE",
+      "Integracao / Documentos",
+      "Certificados/Configuração fiscal em banco"
+    ],
+    "headings": [
+      "/api/v1/IntegraOrdemPesagem"
+    ],
+    "body": "SEFAZ / Webservices Fiscais Integracao / Documentos Certificado digital ICP-Brasil (quando configurado) Sem Polly explícito no client (validação no handler) ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:conecta-checklist",
+    "title": "Conecta Checklist (Checklist Externo)",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "API Externa Conecta Checklist (BIDIRECTIONAL) — Timeout 2 min + Workers dedicados de reconciliação e reenvio",
+    "tags": [
+      "HTTP_REST",
+      "BIDIRECTIONAL",
+      "ACTIVE_IN_CODE",
+      "Processos (Checklists)",
+      "ExtApi:BaseUrl",
+      "ExtApi:TokenUrl",
+      "Checklist:*"
+    ],
+    "headings": [
+      "/api/v1/ChecklistVagao"
+    ],
+    "body": "API Externa Conecta Checklist Processos (Checklists) Bearer Token via ExtApi:TokenUrl (Email/Password) Timeout 2 min + Workers dedicados de reconciliação e reenvio ValidacaoChecklistWorker ReconciliacaoChecklistVagaoWorker ReenvioChecklistVagaoWorker",
+    "status": "verified"
+  },
+  {
+    "id": "integration:zio-telemetria",
+    "title": "ZIO (Telemetria e Indicadores de Pátio/IoT)",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Serviço ZIO IoT (BIDIRECTIONAL) — Sem Polly explícito no ZioRepository",
+    "tags": [
+      "HTTP_REST",
+      "BIDIRECTIONAL",
+      "ACTIVE_IN_CODE",
+      "Integracao / Dashboards / IoT",
+      "ZIO:Url"
+    ],
+    "headings": [
+      "/api/v1/Zio"
+    ],
+    "body": "Serviço ZIO IoT Integracao / Dashboards / IoT Configuração por URL interna Sem Polly explícito no ZioRepository ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:automacao-balanca-tolflux-tulha",
+    "title": "Automação de Pátio, Balança, Tolflux, Tulha e Impressora de Tickets",
+    "category": "Integração · DEVICE",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Equipamentos de Balança, Tolflux, Tulha, Monitor Automação e Impressora (BIDIRECTIONAL) — Timeout 15s (Tolflux/Tulha) e 5s (MonitorAutomacao)",
+    "tags": [
+      "DEVICE",
+      "BIDIRECTIONAL",
+      "ACTIVE_IN_CODE",
+      "Balanca / Processos / IoT",
+      "UrlControladorBalanca",
+      "WEB:urlBalanca"
+    ],
+    "headings": [
+      "/api/v1/RegistroPeso",
+      "/api/v1/OrdensPesagem",
+      "/api/v1/TicketImpressao"
+    ],
+    "body": "Equipamentos de Balança, Tolflux, Tulha, Monitor Automação e Impressora Balanca / Processos / IoT Rede industrial local (AllowAutoRedirect=false em Tolflux/Tulha) Timeout 15s (Tolflux/Tulha) e 5s (MonitorAutomacao) ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:talend-contratos",
+    "title": "Talend — Integração de Contratos (Inbound)",
+    "category": "Integração · WEBHOOK",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Talend ESB / ETL (INBOUND) — Validação FluentValidation + ProblemDetails",
+    "tags": [
+      "WEBHOOK",
+      "INBOUND",
+      "ACTIVE_IN_CODE",
+      "Integracao / Logistica",
+      "AuthenticationSettings / Claims de integração"
+    ],
+    "headings": [
+      "/api/v1/Talend/Contratos"
+    ],
+    "body": "Talend ESB / ETL Integracao / Logistica JWT Bearer / Claims Validação FluentValidation + ProblemDetails ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:smartz-log-externo",
+    "title": "SmartZLogClient (Envio de Logs Externo)",
+    "category": "Integração · HTTP_REST",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Serviço LogsSmartz (OUTBOUND) — Fire-and-forget / tratamento de erro no client",
+    "tags": [
+      "HTTP_REST",
+      "OUTBOUND",
+      "CONDITIONALLY_ENABLED",
+      "Observability",
+      "LogsSmartz:Url",
+      "LogsSmartz:TipoLog"
+    ],
+    "headings": [],
+    "body": "Serviço LogsSmartz Observability URL interna configurada Fire-and-forget / tratamento de erro no client ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:esri-arcgis-maps",
+    "title": "Esri ArcGIS (Mapas no Frontend WEB)",
+    "category": "Integração · SDK",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "ArcGIS Location Services (OUTBOUND) — SDK client-side",
+    "tags": [
+      "SDK",
+      "OUTBOUND",
+      "ACTIVE_IN_CODE",
+      "WEB (Logística / Localização)",
+      "WEB:esriApiKey"
+    ],
+    "headings": [],
+    "body": "ArcGIS Location Services WEB (Logística / Localização) API Key embutida no bundle Angular (pública client-side) SDK client-side ",
+    "status": "verified"
+  },
+  {
+    "id": "integration:entra-id-sso",
+    "title": "Microsoft Entra ID (SSO Corporativo)",
+    "category": "Integração · SDK",
+    "kind": "spec",
+    "route": "/integracoes/catalogo",
+    "summary": "Microsoft Entra ID (Azure AD) (BIDIRECTIONAL) — Fallback para autenticação padrão JWT",
+    "tags": [
+      "SDK",
+      "BIDIRECTIONAL",
+      "CONDITIONALLY_ENABLED",
+      "Seguranca / Autenticacao",
+      "WEB:entra.clientId",
+      "WEB:entra.tenantId",
+      "WEB:entra.apiScope"
+    ],
+    "headings": [
+      "/api/v1/Autenticacao"
+    ],
+    "body": "Microsoft Entra ID (Azure AD) Seguranca / Autenticacao OAuth 2.0 / OIDC Fallback para autenticação padrão JWT ",
+    "status": "verified"
+  },
+  {
+    "id": "modularization:imagens-sistema",
+    "title": "Modularização · Imagens do Sistema",
+    "category": "Modularização",
+    "kind": "module",
+    "route": "/modulos/modularizacao",
+    "summary": "Personalização de logotipos, identidade visual e imagens carregadas no inicializador do WEB e em relatórios/tickets.",
+    "tags": [
+      "imgsys",
+      "ImagensSistema",
+      "Global / Estabelecimento",
+      "Layout/Shell WEB (app.config.ts)",
+      "Relatórios e Tickets de Impressão",
+      "Tela de Login"
+    ],
+    "headings": [
+      "/configuracao/imagens-sistema",
+      "/api/v1/ImagensSistema"
+    ],
+    "body": "Personalização de logotipos, identidade visual e imagens carregadas no inicializador do WEB e em relatórios/tickets. Layout/Shell WEB (app.config.ts) Relatórios e Tickets de Impressão Tela de Login Indireta (identidade visual em e-mails/telas)",
+    "status": "verified"
+  },
+  {
+    "id": "modularization:campo-complementar",
+    "title": "Modularização · Campos Complementares",
+    "category": "Modularização",
+    "kind": "module",
+    "route": "/modulos/modularizacao",
+    "summary": "Definição dinâmica de campos extras customizados por cliente/operação sem alteração de schema fixo.",
+    "tags": [
+      "campcomp",
+      "CampoComplementar",
+      "Global / Recurso",
+      "Agendamentos",
+      "Ordens de Pesagem",
+      "Cadastros Operacionais"
+    ],
+    "headings": [
+      "/configuracao/campo-complementar",
+      "/api/v1/CamposComplementares"
+    ],
+    "body": "Definição dinâmica de campos extras customizados por cliente/operação sem alteração de schema fixo. Agendamentos Ordens de Pesagem Cadastros Operacionais Nenhuma relação direta verificada",
+    "status": "verified"
+  },
+  {
+    "id": "modularization:modelo-agendamento",
+    "title": "Modularização · Modelo de Agendamento",
+    "category": "Modularização",
+    "kind": "module",
+    "route": "/modulos/modularizacao",
+    "summary": "Configuração modular dos campos, etapas e regras de preenchimento exibidos nos formulários de agendamento.",
+    "tags": [
+      "modagt",
+      "ModeloAgendamento",
+      "Estabelecimento / Tipo de Operação",
+      "Agendamento Rodoviário",
+      "Autoatendimento",
+      "Validações de Criação de Agendamento"
+    ],
+    "headings": [
+      "/configuracao/modelo-agendamento",
+      "/api/v1/ModeloAgendamento"
+    ],
+    "body": "Configuração modular dos campos, etapas e regras de preenchimento exibidos nos formulários de agendamento. Agendamento Rodoviário Autoatendimento Validações de Criação de Agendamento Indireta (eventos de agendamento podem disparar regras de Escalation)",
+    "status": "verified"
+  },
+  {
+    "id": "modularization:cartoes-kanban",
+    "title": "Modularização · Modelo de Card (Cartões Kanban)",
+    "category": "Modularização",
+    "kind": "module",
+    "route": "/modulos/modularizacao",
+    "summary": "Configuração modular dos campos visíveis, ordenação e destaque visual nos cartões do Workflow/Kanban de pátio.",
+    "tags": [
+      "cartoeskanban",
+      "ConfiguracaoCardWorkflow",
+      "Estabelecimento / Fluxo",
+      "Workflow Kanban",
+      "Monitoramento de Pátio",
+      "Fluxo de Processo"
+    ],
+    "headings": [
+      "/configuracao/cartoes-kanban",
+      "/api/v1/ConfiguracaoCardWorkflow"
+    ],
+    "body": "Configuração modular dos campos visíveis, ordenação e destaque visual nos cartões do Workflow/Kanban de pátio. Workflow Kanban Monitoramento de Pátio Fluxo de Processo Indireta (cards do Kanban exibem bloqueios/ocorrências que podem exigir Escalation)",
+    "status": "verified"
+  },
+  {
+    "id": "modularization:funcionalidades-estabelecimento",
+    "title": "Modularização · Funcionalidades por Estabelecimento",
+    "category": "Modularização",
+    "kind": "module",
+    "route": "/modulos/modularizacao",
+    "summary": "Matriz central de feature flags operacionais por estabelecimento (14+ flags) que habilitam ou bloqueiam validações de pesagem, divergência, autoatendimento, OCR, PIMS e integrações.",
+    "tags": [
+      "funcestab",
+      "FuncionalidadeEstabelecimento",
+      "Estabelecimento + Recurso + TipoOperacao + TipoFluxo + Material (hierárquico)",
+      "Agendamento",
+      "Balança / Ordem de Pesagem",
+      "Autoatendimento",
+      "PIMS / Unidades de Medida",
+      "Validações de Handlers"
+    ],
+    "headings": [
+      "/configuracao/funcionalidades-estabelecimento",
+      "/api/v1/FuncionalidadesEstabelecimento"
+    ],
+    "body": "Matriz central de feature flags operacionais por estabelecimento (14+ flags) que habilitam ou bloqueiam validações de pesagem, divergência, autoatendimento, OCR, PIMS e integrações. Agendamento Balança / Ordem de Pesagem Autoatendimento PIMS / Unidades de Medida Validações de Handlers Direta/Condicional — controla validações de divergência/tolerância que originam eventos de Escalation na balança",
+    "status": "verified"
+  },
+  {
+    "id": "modularization:central-integracoes",
+    "title": "Modularização · Central de Integrações",
+    "category": "Modularização",
+    "kind": "module",
+    "route": "/modulos/modularizacao",
+    "summary": "Painel modular de habilitação, parametrização e status das integrações externas por estabelecimento (SAP, Rumo, São Martinho, Blip, OCR, ZIO, etc.).",
+    "tags": [
+      "centralintegracoes",
+      "CentralIntegracoes",
+      "Estabelecimento / Integração",
+      "Workers de Outbox/Integração",
+      "Clientes HTTP Externos",
+      "Logs de Integração"
+    ],
+    "headings": [
+      "/configuracao/central-integracoes",
+      "/api/v1/CentralIntegracoes"
+    ],
+    "body": "Painel modular de habilitação, parametrização e status das integrações externas por estabelecimento (SAP, Rumo, São Martinho, Blip, OCR, ZIO, etc.). Workers de Outbox/Integração Clientes HTTP Externos Logs de Integração Indireta — habilita integrações e canais externos usados pela Mensageria/Escalation",
+    "status": "verified"
   }
 ]

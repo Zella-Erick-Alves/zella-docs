@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-12-01T11:09:24.598Z",
+  "states": [
+    {
+      "value": 1,
+      "name": "Pendente",
+      "description": "Instância criada no nível 1 ou avançando para o próximo nível de aprovação."
+    },
+    {
+      "value": 2,
+      "name": "Aprovada",
+      "description": "Todos os níveis aprovaram sequencialmente. Permite concluir a ação de negócio (TentarRegistrarAcaoNegocioConcluida)."
+    },
+    {
+      "value": 3,
+      "name": "Reprovada",
+      "description": "Qualquer nível reprovou. Encerra a instância e emite smartz.escalation.encerrado.v1."
+    },
+    {
+      "value": 4,
+      "name": "Cancelada",
+      "description": "Cancelada exclusivamente pelo solicitante original enquanto Pendente; níveis pendentes viram Ignorados."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "Inicio",
+      "to": "Pendente",
+      "trigger": "IniciarEscalationCommand",
+      "actor": "Solicitante / Processo Operacional",
+      "event": "smartz.escalation.pendente.v1"
+    },
+    {
+      "from": "Pendente (Nível k < N)",
+      "to": "Pendente (Nível k+1)",
+      "trigger": "DecidirEscalationCommand (aprovar=true)",
+      "actor": "Aprovador do Perfil do Nível k (≠ Solicitante)",
+      "event": "smartz.escalation.decisao.v1 + smartz.escalation.pendente.v1"
+    },
+    {
+      "from": "Pendente (Nível N)",
+      "to": "Aprovada",
+      "trigger": "DecidirEscalationCommand (aprovar=true)",
+      "actor": "Aprovador do Perfil do Nível N (≠ Solicitante)",
+      "event": "smartz.escalation.decisao.v1"
+    },
+    {
+      "from": "Pendente",
+      "to": "Reprovada",
+      "trigger": "DecidirEscalationCommand (aprovar=false)",
+      "actor": "Aprovador do Perfil do Nível atual",
+      "event": "smartz.escalation.decisao.v1 + smartz.escalation.encerrado.v1"
+    },
+    {
+      "from": "Pendente",
+      "to": "Cancelada",
+      "trigger": "CancelarEscalationCommand",
+      "actor": "Somente SolicitanteId original",
+      "event": "smartz.escalation.encerrado.v1"
+    }
+  ],
+  "integrationEvents": [
+    "smartz.escalation.pendente.v1",
+    "smartz.escalation.decisao.v1",
+    "smartz.escalation.encerrado.v1"
+  ],
+  "invariants": [
+    "Solicitante não pode aprovar a própria instância (usuarioId != SolicitanteId).",
+    "Aprovador deve pertencer ao PerfilAcessoId do NivelAtual e ter acesso ao EstabelecimentoId.",
+    "ChaveIdempotencia obrigatória (máx. 200 chars) impede duplicidade de instâncias.",
+    "Justificativa limitada a 2000 caracteres.",
+    "ADR-2026-10: vínculo operacional por tupla (EscalationOperacionalId, EventoSistemaOperacionalId, MaterialId) sem FK rígida para o legado."
+  ]
+}

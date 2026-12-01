@@ -18,6 +18,7 @@ O **ZELLA Docs** (`ZELLA-DOCS`) é um portal independente de documentação téc
 - **Interfaces e types separados:** é proibido declarar `interface` ou `type` nomeados em componentes, services, guards, interceptors ou rotas. Extraia para `*.model.ts` ou `*.types.ts` próximos à feature proprietária e use `import type`.
 - **Documentação baseada em evidências:** todo documento em `docs/content/` exige frontmatter válido (schema Zod), referências ao código (`sources`) e status real (`verified`, `partial`, `proposed`, `pending-review`). Nunca sobrescreva conteúdo editorial com scripts de sincronização.
 - **Matriz de Autorização WEB × API:** sempre que rotas, guards, claims, policies ou endpoints forem alterados no ZELLA, atualize os catálogos de segurança via `npm run docs:auth:scan`, `npm run docs:auth:validate` e `npm run docs:auth:report` (mantendo o ZELLA em modo somente leitura).
+- **Catálogos Técnicos Automatizados:** mantenha sincronizados os catálogos de ambientes (`npm run docs:config:scan`), Modularização (`npm run docs:modules:scan`), Central de Escalation (`npm run docs:escalation:scan`), Minimal APIs/Mediator/Transações (`npm run docs:api:scan`) e Integrações Externas (`npm run docs:integrations:scan`), sempre validados pelo `npm run docs:check`.
 
 ## Governança
 

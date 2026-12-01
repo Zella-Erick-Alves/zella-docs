@@ -1,0 +1,97 @@
+{
+  "id": "arquitetura-central-escalation",
+  "title": "Central de Escalation (Arquitetura, Estados e Regras)",
+  "section": "arquitetura",
+  "sectionLabel": "Arquitetura",
+  "order": 9,
+  "summary": "Documentação técnica completa da Central de Escalation do ZELLA — shell unificado mensageria-central, workflow multinível de aprovação, máquina de estados, ADR-2026-10, eventos Outbox e matriz de permissões.",
+  "tags": [
+    "escalation",
+    "workflow",
+    "mensageria",
+    "aprovacao",
+    "outbox"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Visão geral e propósito de negócio\n\nA **Central de Escalation** unifica no ZELLA a governança de **aprovações multinível** (Workflow de Aprovação) com o **cadastro operacional de Escalation** e os recursos de **Mensageria** (modelos de mensagem, canais SMTP/WhatsApp/InApp, eventos de sistema e histórico de disparos). Ela é acessada no menu em **Configuração → Mensageria → Central de Escalation** (`/configuracao/integracao/mensageria/modelo-mensagem/central`).\n\nAs rotas legadas em `/configuracao/escalation` (`listar`, `novo`, `editar/:id`) não mantêm mais uma tela isolada: todas redirecionam automaticamente para `/central/cadastros-escalation`.\n\n> [!TIP]\n> Consulte a visão interativa de componentes, estados, invariantes e matriz de permissões em `/modulos/central-escalation`.\n\n## Arquitetura dos componentes\n\n| Camada | Componente | Caminho real no ZELLA | Papel |\n| --- | --- | --- | --- |\n| WEB | `MensageriaCentralComponent` | `WEB/src/app/features/configuracao/mensageria-central/mensageria-central.component.ts` | Shell da Central com abas Início, Modelos, Canais, Mensagens, Eventos, Cadastros e Workflow. |\n| WEB | `WorkflowAprovacaoComponent` | `WEB/src/app/features/configuracao/mensageria-central/workflow/workflow-aprovacao.component.ts` | Gestão de regras multinível, acompanhamento de instâncias, decisão e cancelamento. |\n| API | `EscalationWorkflowEndpoints` | `API/SmartZ.API/Endpoints/Balanca/EscalationWorkflowEndpoints.cs` | Minimal APIs `/api/v1/EscalationWorkflow/estabelecimentos/{id}/...`. |\n| API | `EscalationsEndpoints` | `API/SmartZ.API/Endpoints/Balanca/EscalationsEndpoints.cs` | Minimal APIs CRUD `/api/v1/Escalation` para cadastros operacionais legados. |\n| Domain | `InstanciaEscalation` / `RegraEscalation` | `API/SmartZ.Domain/Models/Escalation/InstanciaEscalation.cs` | Máquina de estados, regras de segregação, snapshot de níveis e emissão de eventos. |\n| Workers | `OutboxMensageriaWorker` & `DisparoMensageriaWorker` | `API/SmartZ.API/Background/Mensageria/OutboxMensageriaWorker.cs` | Processam eventos de integração persistidos no Outbox e entregam via Email, WhatsApp (Blip) ou InApp. |\n| Workers | `NotificacaoEscalationEmailWorker` | `API/SmartZ.API/Background/Notificacoes/NotificacaoEscalationEmailWorker.cs` | Polling a cada 1 minuto para envio de e-mails pendentes do fluxo operacional de Escalation. |\n\n## Máquina de estados de `InstanciaEscalation`\n\nOs estados são definidos em `SmartZ.Domain.Models.Aprovacao.EscalationStatus` (`Pendente = 1`, `Aprovada = 2`, `Reprovada = 3`, `Cancelada = 4`).\n\n```mermaid\nstateDiagram-v2\n  [*] --> Pendente: IniciarEscalationCommand (NivelAtual = 1)\n  Pendente --> Pendente: Decidir(aprovar=true) e NivelAtual < TotalNiveis\n  Pendente --> Aprovada: Decidir(aprovar=true) no último nível\n  Pendente --> Reprovada: Decidir(aprovar=false) em qualquer nível\n  Pendente --> Cancelada: Cancelar(solicitanteId) pelo solicitante original\n  Aprovada --> [*]\n  Reprovada --> [*]\n  Cancelada --> [*]\n```\n\n## Regras de negócio e invariantes verificadas no código\n\n1. **Segregação de função:** o solicitante **nunca pode aprovar a própria instância** (`usuarioId == SolicitanteId` lança `EscalationDomainException`).\n2. **Aprovação por nível e perfil:** somente um usuário cujo `PerfilAcessoId` corresponda ao `NivelAtual` e que possua autorização no `EstabelecimentoId` pode decidir.\n3. **Cancelamento exclusivo:** apenas o `SolicitanteId` original pode cancelar uma instância, e somente enquanto `Status == Pendente` (os níveis pendentes passam para `DecisaoNivelEscalation.Ignorada`).\n4. **Idempotência obrigatória:** toda instância exige `ChaveIdempotencia` (máx. 200 caracteres), prevenindo duplicação de solicitações em retries.\n5. **Conclusão idempotente da ação de negócio:** `TentarRegistrarAcaoNegocioConcluida()` exige `Status == Aprovada` e marca `AcaoNegocioConcluidaEmUtc` uma única vez (retorna `false` em chamadas repetidas).\n6. **Vínculo com o cadastro operacional (`ADR-2026-10`):** `RegraEscalation` armazena a tupla `(EscalationOperacionalId, EventoSistemaOperacionalId, MaterialId)` **sem Foreign Key SQL** para as tabelas legadas (que sofrem remoção física em edições), validando consistência em runtime na camada Application.\n\n## Eventos de integração e entrega assíncrona\n\nAo transitar de estado, `InstanciaEscalation` gera eventos de contrato `IEventoIntegracao` versionados que alimentam o **Outbox de Mensageria**:\n\n- `smartz.escalation.pendente.v1` (`EventoEscalationPendente`) — emitido na criação e a cada avanço de nível para notificar o perfil aprovador da etapa seguinte.\n- `smartz.escalation.decisao.v1` (`EventoEscalationDecidido`) — emitido em toda decisão (aprovação intermediária, aprovação final ou reprovação).\n- `smartz.escalation.encerrado.v1` (`EventoEscalationEncerrado`) — emitido ao encerrar por reprovação ou cancelamento para notificar o solicitante.\n\n## Matriz de permissões (WEB × API)\n\n| Área / Operação | Claim | Ação |\n| --- | --- | --- |\n| Central → Workflow (tela e consultas GET) | `Escalation` | `Consultar` |\n| Criar regra ou iniciar instância (POST) | `Escalation` | `Adicionar` |\n| Decidir (aprovar/reprovar) ou cancelar instância (POST) | `Escalation` | `Atualizar` |\n| Cadastros de Escalation (CRUD legado) | `Escalation` | `Consultar`, `Adicionar`, `Atualizar`, `Excluir` |\n| Modelos de Mensagem | `TemplateMensagem` | `Consultar`, `Adicionar`, `Atualizar` |\n| Canais e Mensagens/Disparos | `MensageriaNotificacoes` | `Consultar` |\n| Eventos do Sistema | `EventoSistema` | `Consultar`, `Adicionar`, `Atualizar` |\n\n## Observabilidade e diagnóstico\n\n- Todas as instâncias carregam `CorrelationId`, `Revisao` (controle de versão) e timestamps UTC (`CriadaEmUtc`, `AtualizadaEmUtc`, `ConcluidaEmUtc`, `AcaoNegocioConcluidaEmUtc`).\n- O backlog de entregas e falhas é monitorado por `MensageriaBacklogMetricsWorker`, `MensageriaWorkerHealthState` e `MensageriaReadinessHealthCheck` (exposto no `/health`).",
+  "toc": [
+    {
+      "id": "visao-geral-e-proposito-de-negocio",
+      "text": "Visão geral e propósito de negócio",
+      "level": 2
+    },
+    {
+      "id": "arquitetura-dos-componentes",
+      "text": "Arquitetura dos componentes",
+      "level": 2
+    },
+    {
+      "id": "maquina-de-estados-de-instanciaescalation",
+      "text": "Máquina de estados de InstanciaEscalation",
+      "level": 2
+    },
+    {
+      "id": "regras-de-negocio-e-invariantes-verificadas-no-codigo",
+      "text": "Regras de negócio e invariantes verificadas no código",
+      "level": 2
+    },
+    {
+      "id": "eventos-de-integracao-e-entrega-assincrona",
+      "text": "Eventos de integração e entrega assíncrona",
+      "level": 2
+    },
+    {
+      "id": "matriz-de-permissoes-web-api",
+      "text": "Matriz de permissões (WEB × API)",
+      "level": 2
+    },
+    {
+      "id": "observabilidade-e-diagnostico",
+      "text": "Observabilidade e diagnóstico",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "WEB/src/app/features/configuracao/mensageria-central/mensageria-central.routes.ts",
+      "symbol": "MENSAGERIA_CENTRAL_ROUTES",
+      "note": "Rotas unificadas da Central de Escalation (modelos, canais, mensagens, eventos, cadastros-escalation, workflow)"
+    },
+    {
+      "path": "API/SmartZ.API/Endpoints/Balanca/EscalationWorkflowEndpoints.cs",
+      "symbol": "EscalationWorkflowEndpoints",
+      "note": "Minimal APIs de regras, configurações operacionais, instâncias, decisões e cancelamento"
+    },
+    {
+      "path": "API/SmartZ.Domain/Models/Escalation/InstanciaEscalation.cs",
+      "symbol": "InstanciaEscalation",
+      "note": "Agregado de domínio com máquina de estados, invariantes e emissão de eventos de integração"
+    },
+    {
+      "path": "docs/architecture/decisions/adr-2026-10-vinculo-escalation-workflow.md",
+      "symbol": "ADR-2026-10",
+      "note": "Decisão de vínculo entre RegraEscalation e o cadastro operacional legado sem FK restritiva"
+    },
+    {
+      "path": "API/SmartZ.API/Background/Notificacoes/NotificacaoEscalationEmailWorker.cs",
+      "symbol": "NotificacaoEscalationEmailWorker",
+      "note": "Worker de envio de notificações de e-mail de Escalation"
+    }
+  ],
+  "related": [
+    "arquitetura-modularizacao-sistema",
+    "backend-transacoes-unit-of-work",
+    "integracoes-catalogo-externo"
+  ],
+  "prev": {
+    "id": "arquitetura-modularizacao-sistema",
+    "title": "Submenu Modularização (WEB e API)",
+    "route": "/docs/arquitetura-modularizacao-sistema"
+  },
+  "next": {
+    "id": "frontend-arquitetura-angular",
+    "title": "Arquitetura Frontend Angular",
+    "route": "/docs/frontend-arquitetura-angular"
+  }
+}

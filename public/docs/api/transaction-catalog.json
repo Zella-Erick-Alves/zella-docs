@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-12-01T11:09:26.737Z",
+  "adrReference": {
+    "id": "ADR-ARQ-2026-11-UOW-01",
+    "path": "docs/architecture/decisions/adr-2026-11-unit-of-work-smartz.md",
+    "verified": true,
+    "decisionSummary": "Não criar IUnitOfWork; SmartZDbContext scoped é a unidade de persistência; ITransactionExecutor + TransactionBehavior controlam a transação root."
+  },
+  "components": [
+    {
+      "name": "ITransactionExecutor / ITransactionScope / TransactionOptions",
+      "project": "SmartZ.TransactionAbstractions",
+      "path": "API/SmartZ.TransactionAbstractions/Transactions/ITransactionExecutor.cs",
+      "role": "Contratos neutros (zero dependências EF/HTTP) que evitam ciclo Data ↔ Application.",
+      "verified": true
+    },
+    {
+      "name": "TransactionExecutionContext / Middleware",
+      "project": "SmartZ.API + SmartZ.TransactionAbstractions",
+      "path": "API/SmartZ.API/Infrastructure/Execution/TransactionExecutionContextMiddleware.cs",
+      "role": "Propaga identidade, origem (Http/Hangfire/HostedWorker), SessionId, CorrelationId e TraceId.",
+      "verified": true
+    },
+    {
+      "name": "TransactionBehavior<TRequest, TResponse>",
+      "project": "SmartZ.Application",
+      "path": "API/SmartZ.Application/Common/Behaviors/TransactionBehavior.cs",
+      "role": "Orquestra ciclo transacional para ITransactionalCommand, auditoria Transacao/Sessao, rollback e PostCommitNotificationQueue.",
+      "verified": true
+    },
+    {
+      "name": "EfCoreTransactionExecutor / EfCoreTransactionScope",
+      "project": "SmartZ.Data",
+      "path": "API/SmartZ.Data/Transaction/EfCoreTransactionExecutor.cs",
+      "role": "Implementa transação root única no SmartZDbContext scoped e scopes participantes (nested dispatch sem commit antecipado). Recusa ExecutionStrategy com retry.",
+      "verified": true
+    },
+    {
+      "name": "SmartZDbContext (Unit of Work implícito)",
+      "project": "SmartZ.Data",
+      "path": "API/SmartZ.Data/Context/SmartZDbContext.cs",
+      "role": "Unidade de persistência scoped (ADR-ARQ-2026-11-UOW-01 decidiu NÃO criar IUnitOfWork).",
+      "verified": true
+    },
+    {
+      "name": "PostCommitNotificationQueue",
+      "project": "SmartZ.Application",
+      "path": "API/SmartZ.Application/Common/Services/PostCommitNotificationQueue.cs",
+      "role": "Posterga notificações/eventos em memória para execução somente após CommitAsync bem-sucedido.",
+      "verified": true
+    },
+    {
+      "name": "ResilientTransactionExtensions",
+      "project": "SmartZ.Data",
+      "path": "API/SmartZ.Data/Extensions/ResilientTransactionExtensions.cs",
+      "role": "Helper interno especializado para transações Serializable com ExecutionStrategy e Clear do ChangeTracker em retry.",
+      "verified": true
+    }
+  ],
+  "specializedTransactions": [
+    {
+      "area": "Importações",
+      "file": "API/SmartZ.Data/Importacoes/SqlImportacaoExecucaoGuard.cs",
+      "mechanism": "BeginTransactionAsync direto (guard de concorrência SQL)"
+    },
+    {
+      "area": "Agendamento",
+      "file": "API/SmartZ.Data/Repository/Logistica/Agendamento/AgendamentoRepository.cs",
+      "mechanism": "BeginTransactionAsync(IsolationLevel.Serializable)"
+    },
+    {
+      "area": "Recálculo Etanol",
+      "file": "API/SmartZ.Data/Repository/Processos/Etanol/RecalculoEtanolRepository.cs",
+      "mechanism": "BeginTransactionAsync(IsolationLevel.Serializable)"
+    },
+    {
+      "area": "Cancelamento Vagão / Faturamento",
+      "file": "API/SmartZ.Data/Repository/Processos/Transbordo/CancelamentoVagaoRepository.cs",
+      "mechanism": "BeginTransactionAsync especializado no fluxo ferroviário"
+    },
+    {
+      "area": "Layout Dashboard",
+      "file": "API/SmartZ.Data/Repository/Gestao/DashboardLayoutRepository.cs",
+      "mechanism": "BeginTransactionAsync local para troca atômica de layout"
+    }
+  ],
+  "outboxFlows": [
+    {
+      "name": "Outbox Mensageria / Escalation",
+      "entity": "OutboxMensagem",
+      "worker": "OutboxMensageriaWorker + DisparoMensageriaWorker",
+      "scope": "Eventos smartz.escalation.* e mensageria corporativa"
+    },
+    {
+      "name": "Outbox Faturamento SAP Rodoviário",
+      "entity": "DispararEventoOutbox",
+      "worker": "ProcessarOutboxFaturamentoSapWorker",
+      "scope": "Integração Node-RED / SAP Faturamento"
+    },
+    {
+      "name": "Outbox Faturamento SAP Ferroviário",
+      "entity": "DispararEventoOutbox",
+      "worker": "ProcessarOutboxFaturamentoFerroviarioSapWorker",
+      "scope": "Integração SAP Faturamento Ferroviário + Reconciliação"
+    },
+    {
+      "name": "Outbox Rumo Logística",
+      "entity": "DispararEventoOutbox",
+      "worker": "EnvioRumoOutboxWorker",
+      "scope": "Envio assíncrono de eventos ferroviários para a Rumo"
+    }
+  ]
+}

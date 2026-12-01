@@ -1,0 +1,107 @@
+{
+  "id": "devops-ambientes-web-e-api",
+  "title": "Ambientes e Configurações (WEB, API e Precedência)",
+  "section": "devops",
+  "sectionLabel": "DevOps",
+  "order": 3,
+  "summary": "Inventário completo das 24 chaves de environment do WEB, 104 chaves de appsettings da API, 15 classes Options, ordem de precedência, build-time vs runtime e riscos de segurança.",
+  "tags": [
+    "environments",
+    "appsettings",
+    "options",
+    "configuracao",
+    "seguranca"
+  ],
+  "status": "verified",
+  "audience": "internal",
+  "markdown": "## Visão geral\n\nAs configurações do **ZELLA** estão distribuídas entre arquivos de build do Angular (`WEB/src/environments/*`), arquivos `appsettings*.json` e variáveis de ambiente do ASP.NET Core (`API/SmartZ.API`), além de configurações operacionais dinâmicas persistidas em banco de dados (como `FuncionalidadesEstabelecimento` e `CentralIntegracoes`).\n\n> [!IMPORTANT]\n> Para filtrar e inspecionar todas as **24 chaves WEB**, **104 chaves API** e **15 classes Options** sem exposição de segredos, utilize o catálogo interativo em `/configuracoes/catalogo`.\n\n## Frontend WEB — `src/environments/` e `fileReplacements`\n\nO frontend utiliza um modelo de composição em **build-time**: `environment.common.ts` define todas as 24 propriedades padrão e cada arquivo de ambiente (`environment.ts`, `environment.debug.ts`, `environment.stg.ts`, `environment.prod.ts`) sobrescreve apenas um subconjunto via spread (`{ ...environmentCommon, ...override }`).\n\n### Configurações de build em `WEB/angular.json`\n\n| Configuração | Arquivo substituto (`fileReplacements`) | `optimization` | `sourceMap` |\n| --- | --- | --- | --- |\n| `development` | `environment.ts` → `environment.debug.ts` | `false` | `true` |\n| `debug` | `environment.ts` → `environment.debug.ts` | `false` | `true` |\n| `stg` | `environment.ts` → `environment.stg.ts` | `true` | `false` |\n| `production` | `environment.ts` → `environment.prod.ts` | `true` | `false` |\n| `prod` | `environment.ts` → `environment.prod.ts` | `true` | `false` |\n| `performanceLocal` | Sem substituição (usa `environment.ts`) | `true` | `false` |\n\n### Build-time vs Runtime no WEB\n\n- **Build-time (embutido no bundle JS):** `urlAPI`, `iaZeca`, `urlBalanca`, `environmentName`, `modoAutenticacao`, `entra`, `production`, `esriApiKey`, `chaveTDES`, `ivTDES`, `logoCliente` e os 12 caminhos relativos `/api/v1/*`. Qualquer valor aqui **é acessível ao navegador do usuário final** e nunca deve ser tratado como segredo.\n- **Runtime (CSS / Inicialização):** `paletaCores` lê CSS custom properties (`--cor-*`) via `getComputedStyle(document.documentElement)` no carregamento; já sessão (`Autenticacao/me`), menu (`UsuarioService.getMenu()`) e imagens (`ImagensSistemaService.getImages()`) são carregados dinamicamente via `provideAppInitializer(initializer)`.\n\n### Achados críticos verificados no WEB\n\n1. **Flag `production` não sobrescrita em `environment.prod.ts`:** `environment.common.ts` define `production: false` e `environment.prod.ts` sobrescreve apenas `environmentName`, `urlAPI` e `iaZeca`. Consequentemente, `environment.production` permanece `false` mesmo em builds de produção (embora o Angular use `!isDevMode()` no `app.config.ts`).\n2. **Chaves sensíveis embutidas no bundle:** `esriApiKey`, `chaveTDES` e `ivTDES` residem em `environment.common.ts` e são compiladas para o cliente. `chaveTDES`/`ivTDES` devem ser tratadas como legado de risco conhecido e jamais reutilizadas para proteção criptográfica forte.\n\n## Backend API — `appsettings*.json` e Precedência\n\nA `SmartZ.API` utiliza `WebApplication.CreateBuilder(args)` combinado com `builder.AddServiceDefaults()` (Aspire) e um override explícito em memória no `Program.cs`.\n\n```mermaid\nflowchart TD\n  A[\"1. appsettings.json (base)\"] --> B[\"2. appsettings.{Environment}.json\"]\n  B --> C[\"3. User Secrets (apenas Development)\"]\n  C --> D[\"4. Variáveis de Ambiente (__)\"]\n  D --> E[\"5. Argumentos CLI (args)\"]\n  E --> F[\"6. InMemoryCollection (Program.cs: Serilog MSSqlServer)\"]\n```\n\n### Principais grupos de configuração da API (104 chaves catalogadas)\n\n| Categoria | Seções / Chaves principais | Observações |\n| --- | --- | --- |\n| Banco de Dados | `ConnectionStrings:DefaultConnection`, `TipoBanco`, `DefaultSchema` | Padrão `sqlserver`; `OracleConnection` e `OracleDocker` aparecem apenas em `Development`. |\n| Autenticação e JWT | `AuthenticationSettings:*`, `SenhaExpiracao:UrlPublica` | Chave de assinatura, expiração, emissor e audiência (nunca versionar segredos reais em produção). |\n| CORS e SignalR | `Cors:AllowedOrigins`, `SignalRCorsUrl`, `AllowedHosts` | Origens permitidas por ambiente para REST e hubs SignalR. |\n| Observabilidade | `Logging:*`, `Serilog:*`, `Aspire:CaptureHttpBodies`, `LogsSmartz:*` | Sink SQL resolvido dinamicamente via `GetConnectionString` no `Program.cs`. |\n| Hangfire e Importações | `Importacoes:Hangfire:*`, `Importacoes:Usuarios:*` | Dashboard `/hangfire-importacoes` habilitado condicionalmente por `ImportacoesHangfireConfig`. |\n| Integrações Externas | `Integracao:BemBrasil`, `Integracao:saomartinho`, `IntegraSAP`, `Blip`, `Checklist`, `ExtApi`, `DataValid`, `ZIO`, `Zeca`, `DocumentOcr` | `DocumentOcr` está presente em `appsettings.Staging.json`, ausente em `Development` e `Production`. |\n| Criptografia | `CriptografiaDocumento:*`, `Criptografia:ChaveAES`, `TDES:*` | Proteção de documentos e chaves legadas (consultar [Criptografia e Runbooks](/docs/devops-criptografia-runbooks)). |\n\n### Options Pattern e Validação\n\nForam identificadas **15 classes de Options/Settings** na solução `API/` (incluindo `AuthenticationSettings`, `DocumentOcrOptions`, `NodeRedFaturamentoSapOptions`, `IntegracaoRumoOptions`, `MensageriaRetencaoOptions`, `SmtpServerSettings` e `MensageriaRoteamentoOptions`).\n\n- **Validação confirmada:** `MensageriaRetencaoOptions` possui validação explícita de limites via `.Validate(...)` em `BackgroundServicesExtensions.cs`.\n- **Lacuna identificada:** a maioria das demais classes `*Options` realiza apenas `.Bind(...)` sem `ValidateDataAnnotations().ValidateOnStart()`, fazendo com que ausências de configuração sejam detectadas apenas em runtime ao acionar a integração correspondente.\n\n## Matriz comparativa WEB × API por ambiente\n\n| Ambiente | Configuração WEB | Configuração API | Banco | Observações |\n| --- | --- | --- | --- | --- |\n| Development / Debug | `debug` (`environment.debug.ts`) | `appsettings.Development.json` | SQL Server local (ou Oracle) | `modoAutenticacao = 1`, `sourceMap = true`, Aspire HTTP body capture |\n| Staging (`stg`) | `stg` (`environment.stg.ts`) | `appsettings.Staging.json` | SQL Server Staging | `modoAutenticacao = 3`, `DocumentOcr` configurado em Staging |\n| Production (`prod`) | `production` / `prod` (`environment.prod.ts`) | `appsettings.Production.json` + Env Vars | SQL Server Produção | `modoAutenticacao = 3`, rate limiting ativo, variáveis injetadas por ambiente |\n\n## Próximos passos recomendados\n\n- Explore todas as chaves e divergências no [Catálogo de Configurações](/configuracoes/catalogo).\n- Verifique como as integrações externas consomem essas chaves em [Catálogo de Integrações Externas](/docs/integracoes-catalogo-externo).",
+  "toc": [
+    {
+      "id": "visao-geral",
+      "text": "Visão geral",
+      "level": 2
+    },
+    {
+      "id": "frontend-web-srcenvironments-e-filereplacements",
+      "text": "Frontend WEB — src/environments/ e fileReplacements",
+      "level": 2
+    },
+    {
+      "id": "configuracoes-de-build-em-webangularjson",
+      "text": "Configurações de build em WEB/angular.json",
+      "level": 3
+    },
+    {
+      "id": "build-time-vs-runtime-no-web",
+      "text": "Build-time vs Runtime no WEB",
+      "level": 3
+    },
+    {
+      "id": "achados-criticos-verificados-no-web",
+      "text": "Achados críticos verificados no WEB",
+      "level": 3
+    },
+    {
+      "id": "backend-api-appsettingsjson-e-precedencia",
+      "text": "Backend API — appsettings.json e Precedência",
+      "level": 2
+    },
+    {
+      "id": "principais-grupos-de-configuracao-da-api-104-chaves-catalogadas",
+      "text": "Principais grupos de configuração da API (104 chaves catalogadas)",
+      "level": 3
+    },
+    {
+      "id": "options-pattern-e-validacao",
+      "text": "Options Pattern e Validação",
+      "level": 3
+    },
+    {
+      "id": "matriz-comparativa-web-api-por-ambiente",
+      "text": "Matriz comparativa WEB × API por ambiente",
+      "level": 2
+    },
+    {
+      "id": "proximos-passos-recomendados",
+      "text": "Próximos passos recomendados",
+      "level": 2
+    }
+  ],
+  "sources": [
+    {
+      "path": "WEB/src/environments/environment.common.ts",
+      "symbol": "environmentCommon",
+      "note": "Base comum das 24 chaves de configuração do frontend Angular"
+    },
+    {
+      "path": "WEB/angular.json",
+      "symbol": "fileReplacements",
+      "note": "Mapeamento de builds development, debug, stg, production, prod e performanceLocal"
+    },
+    {
+      "path": "API/SmartZ.API/appsettings.json",
+      "symbol": "appsettings",
+      "note": "Configuração base da SmartZ.API"
+    },
+    {
+      "path": "API/SmartZ.API/Program.cs",
+      "symbol": "WebApplication.CreateBuilder",
+      "note": "Ordem de precedência e override em memória do sink MSSqlServer do Serilog"
+    }
+  ],
+  "related": [
+    "devops-appsettings-ci-validacoes",
+    "arquitetura-configuracoes-ambientes",
+    "integracoes-catalogo-externo"
+  ],
+  "prev": {
+    "id": "devops-appsettings-ci-validacoes",
+    "title": "Guia de appsettings, CI/CD e Validações",
+    "route": "/docs/devops-appsettings-ci-validacoes"
+  },
+  "next": {
+    "id": "devops-criptografia-runbooks",
+    "title": "Criptografia de Documentos e Runbooks Operacionais",
+    "route": "/docs/devops-criptografia-runbooks"
+  }
+}

@@ -6,9 +6,9 @@
     "sourceCommit": "8bb9533a6dc21a3b8a33b162a485bfe6b9b999e2",
     "analysisDate": "2026-11-30",
     "portalVersion": "1.0.0",
-    "generatedAt": "2026-11-30T19:03:27.778Z",
-    "pageCount": 40,
-    "diagramCount": 17,
+    "generatedAt": "2026-12-01T11:22:00.123Z",
+    "pageCount": 48,
+    "diagramCount": 24,
     "moduleCount": 10,
     "adrCount": 16,
     "endpointModuleCount": 15
@@ -190,6 +190,24 @@
           "route": "/docs/arquitetura-classes-base-toasts-endpoints"
         },
         {
+          "id": "arquitetura-interceptors-guards-middlewares",
+          "title": "Interceptors, Guards, Middlewares e Filters (WEB e API)",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 7,
+          "summary": "Inventário completo e ordem real de execução de todos os interceptors, guards, resolvers, middlewares, endpoint filters, EF Core interceptors e DelegatingHandlers no ZELLA.",
+          "tags": [
+            "interceptors",
+            "guards",
+            "middlewares",
+            "filters",
+            "pipeline"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-interceptors-guards-middlewares"
+        },
+        {
           "id": "arquitetura-fluxos-negocio-pims",
           "title": "Fluxos de Negócio por Tipo de Fluxo (PIMS e Processos)",
           "section": "arquitetura",
@@ -208,6 +226,42 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/arquitetura-fluxos-negocio-pims"
+        },
+        {
+          "id": "arquitetura-modularizacao-sistema",
+          "title": "Submenu Modularização (WEB e API)",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 8,
+          "summary": "Documentação funcional e técnica completa do submenu Configuração → Modularização no ZELLA, cobrindo seus 6 subitens reais, 23 rotas API, 81 consumidores na Application e matriz de impacto.",
+          "tags": [
+            "modularizacao",
+            "funcionalidades-estabelecimento",
+            "central-integracoes",
+            "kanban",
+            "configuracao"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-modularizacao-sistema"
+        },
+        {
+          "id": "arquitetura-central-escalation",
+          "title": "Central de Escalation (Arquitetura, Estados e Regras)",
+          "section": "arquitetura",
+          "sectionLabel": "Arquitetura",
+          "order": 9,
+          "summary": "Documentação técnica completa da Central de Escalation do ZELLA — shell unificado mensageria-central, workflow multinível de aprovação, máquina de estados, ADR-2026-10, eventos Outbox e matriz de permissões.",
+          "tags": [
+            "escalation",
+            "workflow",
+            "mensageria",
+            "aprovacao",
+            "outbox"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/arquitetura-central-escalation"
         }
       ]
     },
@@ -430,6 +484,24 @@
           "route": "/docs/backend-cqrs-conceito-e-pratica"
         },
         {
+          "id": "backend-minimal-apis-catalogo",
+          "title": "Minimal APIs — Implementação, Contratos e Guia",
+          "section": "backend",
+          "sectionLabel": "Backend",
+          "order": 5,
+          "summary": "Auditoria técnica das 1.430 operações Minimal API em 199 arquivos da SmartZ.API, padrão EndpointBase, binding, respostas HTTP/ProblemDetails, autorização, OpenAPI e guia de criação.",
+          "tags": [
+            "minimal-apis",
+            "endpoints",
+            "endpoint-base",
+            "problemdetails",
+            "openapi"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/backend-minimal-apis-catalogo"
+        },
+        {
           "id": "backend-regras-calculos-dominio",
           "title": "Motor de Regras e Cálculos de Domínio (SmartZ.Domain)",
           "section": "backend",
@@ -464,6 +536,42 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/backend-classes-funcoes-compartilhadas"
+        },
+        {
+          "id": "backend-smartz-mediator-pipeline",
+          "title": "SmartZ.Mediator, Pipeline Behaviors e Exemplos CQRS",
+          "section": "backend",
+          "sectionLabel": "Backend",
+          "order": 6,
+          "summary": "Análise profunda da biblioteca interna SmartZ.Mediator, registro DI, ordem exata dos 4 Pipeline Behaviors, 5 exemplos reais de Commands/Queries e guia prático de implementação CQRS.",
+          "tags": [
+            "smartz-mediator",
+            "cqrs",
+            "pipeline-behaviors",
+            "fluentvalidation",
+            "opentelemetry"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/backend-smartz-mediator-pipeline"
+        },
+        {
+          "id": "backend-transacoes-unit-of-work",
+          "title": "Camada Transacional, Unit of Work e Outbox",
+          "section": "backend",
+          "sectionLabel": "Backend",
+          "order": 7,
+          "summary": "Documentação fiel ao código e ao ADR-ARQ-2026-11-UOW-01 sobre SmartZ.TransactionAbstractions, EfCoreTransactionExecutor, TransactionBehavior, Unit of Work implícito, concorrência e Outbox.",
+          "tags": [
+            "transacoes",
+            "unit-of-work",
+            "transaction-behavior",
+            "outbox",
+            "ef-core"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/backend-transacoes-unit-of-work"
         }
       ]
     },
@@ -529,6 +637,25 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/integracoes-importacoes-planilhas"
+        },
+        {
+          "id": "integracoes-catalogo-externo",
+          "title": "Catálogo Completo de Integrações Externas",
+          "section": "integracoes",
+          "sectionLabel": "Integrações",
+          "order": 4,
+          "summary": "Inventário auditado de todas as 17 integrações externas reais do ZELLA (SAP/Node-RED, Rumo, São Martinho, BemBrasil, Blip, SMTP, ZECA, OCR, DataValid, SEFAZ, Conecta, ZIO, Balança/IoT, Talend, Logs, Esri e Entra ID).",
+          "tags": [
+            "integracoes",
+            "sap",
+            "rumo",
+            "blip",
+            "zeca",
+            "resiliencia"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/integracoes-catalogo-externo"
         }
       ]
     },
@@ -663,6 +790,24 @@
           "status": "verified",
           "audience": "internal",
           "route": "/docs/devops-appsettings-ci-validacoes"
+        },
+        {
+          "id": "devops-ambientes-web-e-api",
+          "title": "Ambientes e Configurações (WEB, API e Precedência)",
+          "section": "devops",
+          "sectionLabel": "DevOps",
+          "order": 3,
+          "summary": "Inventário completo das 24 chaves de environment do WEB, 104 chaves de appsettings da API, 15 classes Options, ordem de precedência, build-time vs runtime e riscos de segurança.",
+          "tags": [
+            "environments",
+            "appsettings",
+            "options",
+            "configuracao",
+            "seguranca"
+          ],
+          "status": "verified",
+          "audience": "internal",
+          "route": "/docs/devops-ambientes-web-e-api"
         },
         {
           "id": "devops-criptografia-runbooks",
@@ -992,6 +1137,24 @@
       "route": "/docs/arquitetura-classes-base-toasts-endpoints"
     },
     {
+      "id": "arquitetura-interceptors-guards-middlewares",
+      "title": "Interceptors, Guards, Middlewares e Filters (WEB e API)",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 7,
+      "summary": "Inventário completo e ordem real de execução de todos os interceptors, guards, resolvers, middlewares, endpoint filters, EF Core interceptors e DelegatingHandlers no ZELLA.",
+      "tags": [
+        "interceptors",
+        "guards",
+        "middlewares",
+        "filters",
+        "pipeline"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-interceptors-guards-middlewares"
+    },
+    {
       "id": "arquitetura-fluxos-negocio-pims",
       "title": "Fluxos de Negócio por Tipo de Fluxo (PIMS e Processos)",
       "section": "arquitetura",
@@ -1010,6 +1173,42 @@
       "status": "verified",
       "audience": "internal",
       "route": "/docs/arquitetura-fluxos-negocio-pims"
+    },
+    {
+      "id": "arquitetura-modularizacao-sistema",
+      "title": "Submenu Modularização (WEB e API)",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 8,
+      "summary": "Documentação funcional e técnica completa do submenu Configuração → Modularização no ZELLA, cobrindo seus 6 subitens reais, 23 rotas API, 81 consumidores na Application e matriz de impacto.",
+      "tags": [
+        "modularizacao",
+        "funcionalidades-estabelecimento",
+        "central-integracoes",
+        "kanban",
+        "configuracao"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-modularizacao-sistema"
+    },
+    {
+      "id": "arquitetura-central-escalation",
+      "title": "Central de Escalation (Arquitetura, Estados e Regras)",
+      "section": "arquitetura",
+      "sectionLabel": "Arquitetura",
+      "order": 9,
+      "summary": "Documentação técnica completa da Central de Escalation do ZELLA — shell unificado mensageria-central, workflow multinível de aprovação, máquina de estados, ADR-2026-10, eventos Outbox e matriz de permissões.",
+      "tags": [
+        "escalation",
+        "workflow",
+        "mensageria",
+        "aprovacao",
+        "outbox"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/arquitetura-central-escalation"
     },
     {
       "id": "frontend-arquitetura-angular",
@@ -1216,6 +1415,24 @@
       "route": "/docs/backend-cqrs-conceito-e-pratica"
     },
     {
+      "id": "backend-minimal-apis-catalogo",
+      "title": "Minimal APIs — Implementação, Contratos e Guia",
+      "section": "backend",
+      "sectionLabel": "Backend",
+      "order": 5,
+      "summary": "Auditoria técnica das 1.430 operações Minimal API em 199 arquivos da SmartZ.API, padrão EndpointBase, binding, respostas HTTP/ProblemDetails, autorização, OpenAPI e guia de criação.",
+      "tags": [
+        "minimal-apis",
+        "endpoints",
+        "endpoint-base",
+        "problemdetails",
+        "openapi"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/backend-minimal-apis-catalogo"
+    },
+    {
       "id": "backend-regras-calculos-dominio",
       "title": "Motor de Regras e Cálculos de Domínio (SmartZ.Domain)",
       "section": "backend",
@@ -1250,6 +1467,42 @@
       "status": "verified",
       "audience": "internal",
       "route": "/docs/backend-classes-funcoes-compartilhadas"
+    },
+    {
+      "id": "backend-smartz-mediator-pipeline",
+      "title": "SmartZ.Mediator, Pipeline Behaviors e Exemplos CQRS",
+      "section": "backend",
+      "sectionLabel": "Backend",
+      "order": 6,
+      "summary": "Análise profunda da biblioteca interna SmartZ.Mediator, registro DI, ordem exata dos 4 Pipeline Behaviors, 5 exemplos reais de Commands/Queries e guia prático de implementação CQRS.",
+      "tags": [
+        "smartz-mediator",
+        "cqrs",
+        "pipeline-behaviors",
+        "fluentvalidation",
+        "opentelemetry"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/backend-smartz-mediator-pipeline"
+    },
+    {
+      "id": "backend-transacoes-unit-of-work",
+      "title": "Camada Transacional, Unit of Work e Outbox",
+      "section": "backend",
+      "sectionLabel": "Backend",
+      "order": 7,
+      "summary": "Documentação fiel ao código e ao ADR-ARQ-2026-11-UOW-01 sobre SmartZ.TransactionAbstractions, EfCoreTransactionExecutor, TransactionBehavior, Unit of Work implícito, concorrência e Outbox.",
+      "tags": [
+        "transacoes",
+        "unit-of-work",
+        "transaction-behavior",
+        "outbox",
+        "ef-core"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/backend-transacoes-unit-of-work"
     },
     {
       "id": "integracoes-workers",
@@ -1307,6 +1560,25 @@
       "status": "verified",
       "audience": "internal",
       "route": "/docs/integracoes-importacoes-planilhas"
+    },
+    {
+      "id": "integracoes-catalogo-externo",
+      "title": "Catálogo Completo de Integrações Externas",
+      "section": "integracoes",
+      "sectionLabel": "Integrações",
+      "order": 4,
+      "summary": "Inventário auditado de todas as 17 integrações externas reais do ZELLA (SAP/Node-RED, Rumo, São Martinho, BemBrasil, Blip, SMTP, ZECA, OCR, DataValid, SEFAZ, Conecta, ZIO, Balança/IoT, Talend, Logs, Esri e Entra ID).",
+      "tags": [
+        "integracoes",
+        "sap",
+        "rumo",
+        "blip",
+        "zeca",
+        "resiliencia"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/integracoes-catalogo-externo"
     },
     {
       "id": "observabilidade-monitoramento",
@@ -1417,6 +1689,24 @@
       "status": "verified",
       "audience": "internal",
       "route": "/docs/devops-appsettings-ci-validacoes"
+    },
+    {
+      "id": "devops-ambientes-web-e-api",
+      "title": "Ambientes e Configurações (WEB, API e Precedência)",
+      "section": "devops",
+      "sectionLabel": "DevOps",
+      "order": 3,
+      "summary": "Inventário completo das 24 chaves de environment do WEB, 104 chaves de appsettings da API, 15 classes Options, ordem de precedência, build-time vs runtime e riscos de segurança.",
+      "tags": [
+        "environments",
+        "appsettings",
+        "options",
+        "configuracao",
+        "seguranca"
+      ],
+      "status": "verified",
+      "audience": "internal",
+      "route": "/docs/devops-ambientes-web-e-api"
     },
     {
       "id": "devops-criptografia-runbooks",
