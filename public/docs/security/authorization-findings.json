@@ -44,39 +44,6 @@
     "confirmationStatus": "REQUER_REVISAO_SEMANTICA"
   },
   {
-    "id": "FIND-API-NOAUTH-VAGOESENDPOINTS.IMPORTACAO",
-    "severity": "MEDIUM",
-    "category": "Endpoint sem metadata explícita de autorização",
-    "title": "VagoesEndpoints.Importacao: 1 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "description": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /importar.",
-    "evidence": "API/SmartZ.API/Endpoints/Frota/VagoesEndpoints.Importacao.cs",
-    "impact": "Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer.",
-    "recommendation": "Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.",
-    "confirmationStatus": "REQUER_REVISAO_SEMANTICA"
-  },
-  {
-    "id": "FIND-API-NOAUTH-CRIARSOLICITACAOFATURAMENTOSAPFERROVIARIOENDPOINTS",
-    "severity": "MEDIUM",
-    "category": "Endpoint sem metadata explícita de autorização",
-    "title": "CriarSolicitacaoFaturamentoSapFerroviarioEndpoints: 1 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "description": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/solicitacoes.",
-    "evidence": "API/SmartZ.API/Endpoints/Integracao/CriarSolicitacaoFaturamentoSapFerroviarioEndpoints.cs",
-    "impact": "Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer.",
-    "recommendation": "Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.",
-    "confirmationStatus": "REQUER_REVISAO_SEMANTICA"
-  },
-  {
-    "id": "FIND-API-NOAUTH-FATURAMENTOFERROVIARIODIAGNOSTICOENDPOINTS",
-    "severity": "MEDIUM",
-    "category": "Endpoint sem metadata explícita de autorização",
-    "title": "FaturamentoFerroviarioDiagnosticoEndpoints: 5 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "description": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/solicitacoes/{id:guid}/ordens-venda/{envioId:guid}/reenviar, POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/solicitacoes/{id:guid}/ordens-venda/{envioId:guid}/conciliar, GET /api/v2/integracao/sap/faturamento-ferroviario-proprio/{operacaoId:guid}/diagnostico, GET /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/reenvio, POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/reenviar.",
-    "evidence": "API/SmartZ.API/Endpoints/Integracao/FaturamentoFerroviarioDiagnosticoEndpoints.cs",
-    "impact": "Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer.",
-    "recommendation": "Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.",
-    "confirmationStatus": "REQUER_REVISAO_SEMANTICA"
-  },
-  {
     "id": "FIND-API-NOAUTH-INTEGRAAGENDAMENTOENDPOINTS",
     "severity": "MEDIUM",
     "category": "Endpoint sem metadata explícita de autorização",
@@ -99,17 +66,6 @@
     "confirmationStatus": "REQUER_REVISAO_SEMANTICA"
   },
   {
-    "id": "FIND-API-NOAUTH-INTEGRATAAENDPOINTS",
-    "severity": "MEDIUM",
-    "category": "Endpoint sem metadata explícita de autorização",
-    "title": "IntegraTAAEndpoints: 1 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "description": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v1/IntegraTAA.",
-    "evidence": "API/SmartZ.API/Endpoints/Integracao/IntegraTAAEndpoints.cs",
-    "impact": "Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer.",
-    "recommendation": "Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.",
-    "confirmationStatus": "REQUER_REVISAO_SEMANTICA"
-  },
-  {
     "id": "FIND-API-NOAUTH-AGENDAMENTOHISTORICOENDPOINTS",
     "severity": "MEDIUM",
     "category": "Endpoint sem metadata explícita de autorização",
@@ -127,17 +83,6 @@
     "title": "AgendamentoEndpoints: 4 rota(s) sem RequireAuthorization/AllowAnonymous",
     "description": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: GET /checklist/{agendamentoId:guid}, PUT /ValidarFluxoProcesso, GET /exportar-csv, POST /estabelecimento-metricas.",
     "evidence": "API/SmartZ.API/Endpoints/Logistica/AgendamentoEndpoints.cs",
-    "impact": "Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer.",
-    "recommendation": "Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.",
-    "confirmationStatus": "REQUER_REVISAO_SEMANTICA"
-  },
-  {
-    "id": "FIND-API-NOAUTH-PARAMETROSSISTEMAENDPOINTS",
-    "severity": "MEDIUM",
-    "category": "Endpoint sem metadata explícita de autorização",
-    "title": "ParametrosSistemaEndpoints: 9 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "description": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: GET /api/v1/ParametroSistema, POST /api/v1/ParametroSistema/pesquisa, GET /api/v1/ParametroSistema/{id:guid}, GET /api/v1/ParametroSistema/{codigo}, POST /api/v1/ParametroSistema....",
-    "evidence": "API/SmartZ.API/Endpoints/Sistema/ParametrosSistemaEndpoints.cs",
     "impact": "Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer.",
     "recommendation": "Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.",
     "confirmationStatus": "REQUER_REVISAO_SEMANTICA"
@@ -179,7 +124,7 @@
     "id": "FIND-MATRIX-WEB-ONLY",
     "severity": "INFO",
     "category": "Mapeamento WEB × API",
-    "title": "46 claim(s) encontradas no WEB sem RequireClaimPermission direta correspondente na API",
+    "title": "4 claim(s) encontradas no WEB sem RequireClaimPermission direta correspondente na API",
     "description": "Algumas claims utilizadas em rotas ou botões do WEB não apareceram em chamadas RequireClaimPermission estáticas na API (podem usar nome diferente no backend, checagem dinâmica ou perfil).",
     "evidence": "docs/generated/security/authorization-matrix.json",
     "impact": "Exige conferência manual para confirmar se os endpoints consumidos possuem outra claim ou proteção contextual equivalente.",

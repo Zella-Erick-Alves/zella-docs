@@ -15,6 +15,17 @@ import type {
 } from '../../models/authorization-matrix.model';
 import { PermissionCatalogService } from '../../services/permission-catalog.service';
 
+function normalizeSearchText(value: string): string {
+  return value
+    .toLocaleLowerCase()
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .replace(/\/?dashboard\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
 @Component({
   selector: 'zd-authorization-matrix',
   standalone: true,
@@ -33,18 +44,21 @@ export class AuthorizationMatrixComponent implements OnInit {
   readonly expandedId = signal<string | null>(null);
 
   readonly filtered = computed(() => {
-    const q = this.query().trim().toLowerCase();
+    const q = normalizeSearchText(this.query());
     const st = this.statusFilter();
     return this.rows().filter((r) => {
       if (st !== 'all' && r.status !== st) return false;
       if (!q) return true;
-      return (
-        r.module.toLowerCase().includes(q) ||
-        r.claimName.toLowerCase().includes(q) ||
-        r.screen.toLowerCase().includes(q) ||
-        r.endpoint.toLowerCase().includes(q) ||
-        (r.cqrsRequest ?? '').toLowerCase().includes(q)
-      );
+      return [
+        r.module,
+        r.claimName,
+        r.screen,
+        r.action,
+        r.webPermission,
+        r.endpoint,
+        r.apiAuthorization,
+        r.cqrsRequest ?? '',
+      ].some((value) => normalizeSearchText(value).includes(q));
     });
   });
 

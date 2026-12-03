@@ -1,6 +1,6 @@
 # AUTH-DOC-04 — Divergências e Achados de Autorização
 
-Total de registros: **17**
+Total de registros: **12**
 
 ## [HIGH] FIND-HUB-DIGITALTWINHUB — Hub SignalR "DigitalTwinHub" sem atributo [Authorize]
 
@@ -30,27 +30,6 @@ Total de registros: **17**
 - **Descrição:** Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v1/Sefaz/consultar-nfe, POST /api/v1/Sefaz/consultar-cte.
 - **Recomendação:** Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.
 
-## [MEDIUM] FIND-API-NOAUTH-VAGOESENDPOINTS.IMPORTACAO — VagoesEndpoints.Importacao: 1 rota(s) sem RequireAuthorization/AllowAnonymous
-
-- **Categoria:** Endpoint sem metadata explícita de autorização
-- **Evidência:** `API/SmartZ.API/Endpoints/Frota/VagoesEndpoints.Importacao.cs`
-- **Descrição:** Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /importar.
-- **Recomendação:** Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.
-
-## [MEDIUM] FIND-API-NOAUTH-CRIARSOLICITACAOFATURAMENTOSAPFERROVIARIOENDPOINTS — CriarSolicitacaoFaturamentoSapFerroviarioEndpoints: 1 rota(s) sem RequireAuthorization/AllowAnonymous
-
-- **Categoria:** Endpoint sem metadata explícita de autorização
-- **Evidência:** `API/SmartZ.API/Endpoints/Integracao/CriarSolicitacaoFaturamentoSapFerroviarioEndpoints.cs`
-- **Descrição:** Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/solicitacoes.
-- **Recomendação:** Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.
-
-## [MEDIUM] FIND-API-NOAUTH-FATURAMENTOFERROVIARIODIAGNOSTICOENDPOINTS — FaturamentoFerroviarioDiagnosticoEndpoints: 5 rota(s) sem RequireAuthorization/AllowAnonymous
-
-- **Categoria:** Endpoint sem metadata explícita de autorização
-- **Evidência:** `API/SmartZ.API/Endpoints/Integracao/FaturamentoFerroviarioDiagnosticoEndpoints.cs`
-- **Descrição:** Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/solicitacoes/{id:guid}/ordens-venda/{envioId:guid}/reenviar, POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/solicitacoes/{id:guid}/ordens-venda/{envioId:guid}/conciliar, GET /api/v2/integracao/sap/faturamento-ferroviario-proprio/{operacaoId:guid}/diagnostico, GET /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/reenvio, POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/reenviar.
-- **Recomendação:** Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.
-
 ## [MEDIUM] FIND-API-NOAUTH-INTEGRAAGENDAMENTOENDPOINTS — IntegraAgendamentoEndpoints: 2 rota(s) sem RequireAuthorization/AllowAnonymous
 
 - **Categoria:** Endpoint sem metadata explícita de autorização
@@ -65,13 +44,6 @@ Total de registros: **17**
 - **Descrição:** Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v1/integracoes/blip/autoatendimento/agendamento/convites.
 - **Recomendação:** Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.
 
-## [MEDIUM] FIND-API-NOAUTH-INTEGRATAAENDPOINTS — IntegraTAAEndpoints: 1 rota(s) sem RequireAuthorization/AllowAnonymous
-
-- **Categoria:** Endpoint sem metadata explícita de autorização
-- **Evidência:** `API/SmartZ.API/Endpoints/Integracao/IntegraTAAEndpoints.cs`
-- **Descrição:** Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v1/IntegraTAA.
-- **Recomendação:** Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.
-
 ## [MEDIUM] FIND-API-NOAUTH-AGENDAMENTOHISTORICOENDPOINTS — AgendamentoHistoricoEndpoints: 9 rota(s) sem RequireAuthorization/AllowAnonymous
 
 - **Categoria:** Endpoint sem metadata explícita de autorização
@@ -84,13 +56,6 @@ Total de registros: **17**
 - **Categoria:** Endpoint sem metadata explícita de autorização
 - **Evidência:** `API/SmartZ.API/Endpoints/Logistica/AgendamentoEndpoints.cs`
 - **Descrição:** Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: GET /checklist/{agendamentoId:guid}, PUT /ValidarFluxoProcesso, GET /exportar-csv, POST /estabelecimento-metricas.
-- **Recomendação:** Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.
-
-## [MEDIUM] FIND-API-NOAUTH-PARAMETROSSISTEMAENDPOINTS — ParametrosSistemaEndpoints: 9 rota(s) sem RequireAuthorization/AllowAnonymous
-
-- **Categoria:** Endpoint sem metadata explícita de autorização
-- **Evidência:** `API/SmartZ.API/Endpoints/Sistema/ParametrosSistemaEndpoints.cs`
-- **Descrição:** Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: GET /api/v1/ParametroSistema, POST /api/v1/ParametroSistema/pesquisa, GET /api/v1/ParametroSistema/{id:guid}, GET /api/v1/ParametroSistema/{codigo}, POST /api/v1/ParametroSistema....
 - **Recomendação:** Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas.
 
 ## [MEDIUM] FIND-ROLE-JWT-MISMATCH — TiposMovimentacaoEndpoints usa IsInRole sem roles emitidas no JwtTokenGenerator
@@ -114,7 +79,7 @@ Total de registros: **17**
 - **Descrição:** ClaimHelperService.validarClaims retorna true quando o usuário possui SmartzAdm na claim, mas BaseFormComponent.verificarClaim exige correspondência exata do valor sem checar SmartzAdm.
 - **Recomendação:** Unificar a verificação no ClaimHelperService no repositório ZELLA.
 
-## [INFO] FIND-MATRIX-WEB-ONLY — 46 claim(s) encontradas no WEB sem RequireClaimPermission direta correspondente na API
+## [INFO] FIND-MATRIX-WEB-ONLY — 4 claim(s) encontradas no WEB sem RequireClaimPermission direta correspondente na API
 
 - **Categoria:** Mapeamento WEB × API
 - **Evidência:** `docs/generated/security/authorization-matrix.json`

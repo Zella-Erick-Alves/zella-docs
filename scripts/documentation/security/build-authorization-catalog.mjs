@@ -4,6 +4,49 @@ import { readJson, resolveZellaSourcePath } from '../lib.mjs';
 import { SECURITY_GENERATED_DIR, scanApiAuthorization } from './scan-api-authorization.mjs';
 import { scanWebAuthorization } from './scan-web-authorization.mjs';
 
+function normalizeScreenPath(value) {
+  return value.replace(/^\/dashboard(?=\/)/, '').replace(/\/+$/, '') || '/';
+}
+
+export function buildUnmappedScreenRows(webData, existingMatrix = []) {
+  const mappedScreens = new Set(existingMatrix.map((row) => normalizeScreenPath(row.screen)));
+  const seenScreens = new Set();
+  const rows = [];
+
+  for (const menuItem of webData.menuItems ?? []) {
+    const screen = menuItem.route;
+    if (!screen?.startsWith('/')) continue;
+
+    const normalizedScreen = normalizeScreenPath(screen);
+    if (mappedScreens.has(normalizedScreen) || seenScreens.has(normalizedScreen)) continue;
+
+    const route = [...webData.routes].reverse().find(
+      (candidate) => normalizeScreenPath(candidate.path) === normalizedScreen,
+    );
+    if (!route || route.effectiveClaims.length > 0) continue;
+
+    seenScreens.add(normalizedScreen);
+    const guards = route.effectiveGuards.length > 0 ? route.effectiveGuards.join(', ') : 'nenhum identificado';
+    rows.push({
+      id: `screen-${normalizedScreen.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
+      module: route.feature,
+      claimName: '(nenhuma claim explícita na rota)',
+      screen,
+      action: 'Acesso à tela',
+      webPermission: `Sem claim explícita em data.claims; guard: ${guards}; menu filtrado dinamicamente`,
+      webFile: route.file,
+      httpMethod: '-',
+      endpoint: '(não mapeado automaticamente)',
+      apiAuthorization: 'Relação entre esta tela e seus endpoints não resolvida automaticamente',
+      apiFile: '',
+      cqrsRequest: null,
+      status: 'UNRESOLVED_MAPPING',
+    });
+  }
+
+  return rows;
+}
+
 export function buildAuthorizationCatalog(options = {}) {
   const zellaRoot = options.sourcePath ?? resolveZellaSourcePath();
   const webData = options.webData ?? scanWebAuthorization(zellaRoot);
@@ -242,6 +285,8 @@ export function buildAuthorizationCatalog(options = {}) {
       });
     }
   }
+
+  matrix.push(...buildUnmappedScreenRows(webData, matrix));
 
   // Build Findings (real evidence-backed observations)
   const findings = [];

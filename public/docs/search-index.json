@@ -1247,7 +1247,7 @@
       "4. Fluxo Básico de Trabalho com Git",
       "Regras Adicionais de Clean Code (.agents/rules/workspace-rules.md)"
     ],
-    "body": "1. Padrões de Projeto Reais no ZELLA Padrão Onde está Implementado Exemplo Real no Código CQRS + Mediator SmartZ.Mediator + SmartZ.Application AssociarEmLoteCommand / AssociarEmLoteCommandHandler despachado via IMediator.Send(...) Chain of Responsibility (Pipeline) SmartZ.Application/Common/Behaviors/ e WEB/src/app/core/interceptors/ TracingBehavior LoggingBehavior ValidationBehavior TransactionBehavior (API); 5 HTTP Interceptors encadeados (WEB) Transactional Outbox SmartZ.Data + BackgroundServicesExtensions.cs OutboxMensagem + OutboxMensageriaWorker; DispararEventoOutbox + EnvioRumoOutboxWorker; SolicitacaoFaturamentoSap Strategy SmartZ.API / SmartZ.Data Mensageria e Respostas HTTP MessageDispatcher (EmailMessageSender, WhatsAppMessageSender, InAppMessageSender); ResponseHandlerProvider (DefaultResponseHandler, BemBrasilResponseHandler) Factory SmartZ.Data/HttpRequests/ e Integrações ExternalHttpServiceFactory, RumoPayloadFactory Interceptor / Filter SmartZ.Data/Interceptors/ e SmartZ.API/Extensions/Claims/ AuditLogInterceptor (SaveChangesInterceptor), ClaimsEndpointFilterExtensions (IEndpointFilter), PerfilIaEndpointFilter Template Method (Base Classes) WEB/src/app/shared/ e SmartZ.API/Endpoints/ BaseFormComponent, ListarBaseComponent, EndpointBase (EndpointEnvelope<T ) Atenção: IUnitOfWork não é utilizado (ADR ARQ 2026 11 UOW 01), e MediatR é proibido. A proposta backend strategy.md (Strategy por fluxo) ainda é uma proposta não confirmada . Exemplo Prático — Minimal API + CQRS + Claim Filter (Padrão ZELLA) Exemplo Prático — Model Separado + Component Standalone (Padrão Angular) 2. Estilização e Design System (WEB/src/styles/) Biblioteca UI: PrimeNG ^21.0.0 configurado em app.config.ts com SmartzPreset (derivado do preset Aura, paleta primária laranja, darkModeSelector: '.dark', ripple: true) + PrimeFlex 4 + PrimeIcons 7 . Estrutura SCSS: styles/core/ variables.scss: tokens CSS ( cor principal, cor azulmedio, cor laranja, gutter) e variáveis dark ($dark bg color, $dark surface color, $dark border color). styles/themes/ dark theme.scss e high contrast.scss: sobrescritas isoladas por tema. styles/layout/: 7 modos de sidebar, 13 temas de menu ( menu zella.scss) e 20 temas de topbar ( topbar zella.scss). Boa prática: utilize sempre tokens CSS/SCSS e classes utilitárias sem criar overrides globais para telas individuais. 3. Padrão de Commits e Hooks (WEB/.commitlintrc.cjs) O repositório ZELLA utiliza Husky e @commitlint/cli para validar a mensagem no hook Git WEB/.husky/commit msg. O hook chama commitlint edit para analisar a mensagem do commit; se o cabeçalho não corresponder à regra, o commit é rejeitado. A regra header match team pattern, configurada em WEB/.commitlintrc.cjs, exige este formato: Use o identificador da tarefa (SMZ ou ZIA), seguido de hífen e um ou mais dígitos, dois pontos, um espaço e uma descrição não vazia. O padrão não exige um tipo Conventional Commit como feat ou fix. Exemplo Situação SMZ 1420: Corrige validação de tolerância na ordem de pesagem Válido ZIA 318: Ajusta bridge postMessage do iframe ZECA Válido feat: adiciona tela de agendamento Rejeitado pelo commitlint (ausência do código SMZ ou ZIA ) SMZ 1420 Corrige validação Rejeitado pelo commitlint (faltam os dois pontos e o espaço exigidos) ZIA 318: sem descrição após o espaço obrigatório Rejeitado pelo commitlint (descrição vazia) 4. Fluxo Básico de Trabalho com Git Comece atualizando stg e crie uma branch de trabalho a partir dela. Use o código da tarefa no nome da branch para facilitar a identificação: Implemente e salve suas alterações. Antes de incorporar atualizações recentes de stg, guarde o trabalho local, atualize a branch atual com stg e reaplique as alterações guardadas: Se houver conflitos após o pull ou o stash pop, resolva os nos arquivos afetados e confira o resultado. Arquivos novos ainda não rastreados não entram no git stash padrão; para incluí los, use git stash u. Depois, prepare e registre as alterações usando a convenção de commit acima: Como o trabalho foi criado em uma branch própria, publique essa branch para revisão. git push origin stg envia a branch local chamada stg; use esse comando somente quando a intenção e o fluxo da equipe forem publicar diretamente nela. Regras Adicionais de Clean Code (.agents/rules/workspace rules.md) Sem comentários no código de produção ou teste no ZELLA (ao editar arquivos, remover comentários inline, XML, HTML e SCSS pré existentes). Sem sufixos ad hoc como Novo, Old, v2 ou DTO em classes novas. Imports C : um using por linha no topo do arquivo, sem namespaces inline e sem aliases de tipo para contornar conflitos.",
+    "body": "1. Padrões de Projeto Reais no ZELLA Padrão Onde está Implementado Exemplo Real no Código CQRS + Mediator SmartZ.Mediator + SmartZ.Application AssociarEmLoteCommand / AssociarEmLoteCommandHandler despachado via IMediator.Send(...) Chain of Responsibility (Pipeline) SmartZ.Application/Common/Behaviors/ e WEB/src/app/core/interceptors/ TracingBehavior LoggingBehavior ValidationBehavior TransactionBehavior (API); 5 HTTP Interceptors encadeados (WEB) Transactional Outbox SmartZ.Data + BackgroundServicesExtensions.cs OutboxMensagem + OutboxMensageriaWorker; DispararEventoOutbox + EnvioRumoOutboxWorker; SolicitacaoFaturamentoSap Strategy SmartZ.API / SmartZ.Data Mensageria e Respostas HTTP MessageDispatcher (EmailMessageSender, WhatsAppMessageSender, InAppMessageSender); ResponseHandlerProvider (DefaultResponseHandler, BemBrasilResponseHandler) Factory SmartZ.Data/HttpRequests/ e Integrações ExternalHttpServiceFactory, RumoPayloadFactory Interceptor / Filter SmartZ.Data/Interceptors/ e SmartZ.API/Extensions/Claims/ AuditLogInterceptor (SaveChangesInterceptor), ClaimsEndpointFilterExtensions (IEndpointFilter), PerfilIaEndpointFilter Template Method (Base Classes) WEB/src/app/shared/ e SmartZ.API/Endpoints/ BaseFormComponent, ListarBaseComponent, EndpointBase (EndpointEnvelope<T ) Atenção: IUnitOfWork não é utilizado (ADR ARQ 2026 11 UOW 01), e MediatR é proibido. A proposta backend strategy.md (Strategy por fluxo) ainda é uma proposta não confirmada . Exemplo Prático — Minimal API + CQRS + Claim Filter (Padrão ZELLA) Exemplo Prático — Model Separado + Component Standalone (Padrão Angular) 2. Estilização e Design System (WEB/src/styles/) Biblioteca UI: PrimeNG ^21.0.0 configurado em app.config.ts com SmartzPreset (derivado do preset Aura, paleta primária laranja, darkModeSelector: '.dark', ripple: true) + PrimeFlex 4 + PrimeIcons 7 . Estrutura SCSS: styles/core/ variables.scss: tokens CSS ( cor principal, cor azulmedio, cor laranja, gutter) e variáveis dark ($dark bg color, $dark surface color, $dark border color). styles/themes/ dark theme.scss e high contrast.scss: sobrescritas isoladas por tema. styles/layout/: 7 modos de sidebar, 13 temas de menu ( menu zella.scss) e 20 temas de topbar ( topbar zella.scss). Boa prática: utilize sempre tokens CSS/SCSS e classes utilitárias sem criar overrides globais para telas individuais. 3. Padrão de Commits e Hooks (WEB/.commitlintrc.cjs) O repositório ZELLA utiliza Husky e @commitlint/cli para validar a mensagem no hook Git WEB/.husky/commit msg. O hook chama commitlint edit para analisar a mensagem do commit; se o cabeçalho não corresponder à regra, o commit é rejeitado. A regra header match team pattern, configurada em WEB/.commitlintrc.cjs, exige este formato: Use o identificador da tarefa (SMZ ou ZIA), seguido de hífen e um ou mais dígitos, dois pontos, um espaço e uma descrição não vazia. O padrão não exige um tipo Conventional Commit como feat ou fix. Exemplo Situação SMZ 1420: Corrige validação de tolerância na ordem de pesagem Válido ZIA 318: Ajusta bridge postMessage do iframe ZECA Válido feat: adiciona tela de agendamento Rejeitado pelo commitlint (ausência do código SMZ ou ZIA ) SMZ 1420 Corrige validação Rejeitado pelo commitlint (faltam os dois pontos e o espaço exigidos) ZIA 318: sem descrição após o espaço obrigatório Rejeitado pelo commitlint (descrição vazia) 4. Fluxo Básico de Trabalho com Git Comece atualizando stg e crie uma branch de trabalho a partir dela. Use o código da tarefa no nome da branch para facilitar a identificação: Implemente e salve suas alterações. Antes de incorporar atualizações recentes de stg, guarde o trabalho local, atualize a branch atual com stg e reaplique as alterações guardadas: Se houver conflitos após o pull ou o stash pop, resolva os nos arquivos afetados e confira o resultado. Arquivos novos ainda não rastreados não entram no git stash padrão; para incluí los, use git stash u. Depois de revisar os arquivos alterados, prepare todos eles para o commit, registre o conjunto em um commit com a mensagem no formato exigido e publique a branch de trabalho no remoto: git add . prepara as alterações do diretório atual para inclusão no commit; git commit registra esse conjunto no histórico local, e o hook valida a mensagem. git push envia a branch e seus commits para origin, onde ela pode ser revisada. Confira com git status se todos os arquivos esperados foram incluídos antes de finalizar. Como o trabalho foi criado em uma branch própria, publique essa branch para revisão. git push origin stg envia a branch local chamada stg; use esse comando somente quando a intenção e o fluxo da equipe forem publicar diretamente nela. Regras Adicionais de Clean Code (.agents/rules/workspace rules.md) Sem comentários no código de produção ou teste no ZELLA (ao editar arquivos, remover comentários inline, XML, HTML e SCSS pré existentes). Sem sufixos ad hoc como Novo, Old, v2 ou DTO em classes novas. Imports C : um using por linha no topo do arquivo, sem namespaces inline e sem aliases de tipo para contornar conflitos.",
     "status": "verified"
   },
   {
@@ -2153,36 +2153,12 @@
     "body": "RequireAuthorization Geração de relatórios operacionais e dinâmicos. API/SmartZ.API/Endpoints/RelatoriosEndpoints.cs"
   },
   {
-    "id": "claim:agendamento",
-    "title": "Permissão Agendamento (claim)",
-    "category": "Segurança · logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 12 usos · API: 68 usos · Ações: Adicionar, Atualizar, AtualizarAgendamentoIntegracao, Consultar, Excluir, SolicitarAgendamentoIntegracao",
-    "tags": [
-      "Agendamento",
-      "claim",
-      "logistica",
-      "Adicionar",
-      "Atualizar",
-      "AtualizarAgendamentoIntegracao",
-      "Consultar",
-      "Excluir",
-      "SolicitarAgendamentoIntegracao"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Agendamento logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar AtualizarAgendamentoIntegracao Consultar Excluir SolicitarAgendamentoIntegracao",
-    "status": "verified"
-  },
-  {
     "id": "claim:usuarioclaims",
     "title": "Permissão UsuarioClaims (claim)",
     "category": "Segurança · configuracao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 28 usos · API: 51 usos · Ações: Adicionar, Atualizar, IntegraAgendamento, IntegracaoAutorizacaoAgendamento, Mobile, SmartzAdm, SmartzTAA",
+    "summary": "WEB: 28 usos · API: 101 usos · Ações: Adicionar, Atualizar, IntegraAgendamento, IntegracaoAutorizacaoAgendamento, Mobile, SmartzAdm, SmartzTAA",
     "tags": [
       "UsuarioClaims",
       "claim",
@@ -2207,11 +2183,12 @@
     "category": "Segurança · balanca",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 22 usos · API: 42 usos · Ações: Adicionar, Atualizar, CapturarPesoBalanca, Consultar, Excluir",
+    "summary": "WEB: 22 usos · API: 73 usos · Ações: AceitarOrdemPesagem, Adicionar, Atualizar, CapturarPesoBalanca, Consultar, Excluir",
     "tags": [
       "OrdemPesagem",
       "claim",
       "balanca",
+      "AceitarOrdemPesagem",
       "Adicionar",
       "Atualizar",
       "CapturarPesoBalanca",
@@ -2221,7 +2198,53 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "OrdemPesagem balanca WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar CapturarPesoBalanca Consultar Excluir",
+    "body": "OrdemPesagem balanca WEB Route data.claims / ClaimPerfilAcesso AceitarOrdemPesagem Adicionar Atualizar CapturarPesoBalanca Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:agendamento",
+    "title": "Permissão Agendamento (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 12 usos · API: 71 usos · Ações: Adicionar, Atualizar, AtualizarAgendamentoIntegracao, Consultar, Excluir, SolicitarAgendamentoIntegracao",
+    "tags": [
+      "Agendamento",
+      "claim",
+      "logistica",
+      "Adicionar",
+      "Atualizar",
+      "AtualizarAgendamentoIntegracao",
+      "Consultar",
+      "Excluir",
+      "SolicitarAgendamentoIntegracao"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Agendamento logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar AtualizarAgendamentoIntegracao Consultar Excluir SolicitarAgendamentoIntegracao",
+    "status": "verified"
+  },
+  {
+    "id": "claim:ordensrecebimentovagao",
+    "title": "Permissão OrdensRecebimentoVagao (claim)",
+    "category": "Segurança · processos",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 26 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "OrdensRecebimentoVagao",
+      "claim",
+      "processos",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "OrdensRecebimentoVagao processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -2230,7 +2253,7 @@
     "category": "Segurança · frota",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 9 usos · API: 23 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 9 usos · API: 24 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
       "Motorista",
       "claim",
@@ -2247,16 +2270,39 @@
     "status": "verified"
   },
   {
-    "id": "claim:ordensrecebimentovagao",
-    "title": "Permissão OrdensRecebimentoVagao (claim)",
-    "category": "Segurança · processos",
+    "id": "claim:equipamento",
+    "title": "Permissão Equipamento (claim)",
+    "category": "Segurança · frota",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 20 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 11 usos · API: 18 usos · Ações: Adicionar, Atualizar, AtualizarStatus, Consultar, Excluir",
     "tags": [
-      "OrdensRecebimentoVagao",
+      "Equipamento",
       "claim",
-      "processos",
+      "frota",
+      "Adicionar",
+      "Atualizar",
+      "AtualizarStatus",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Equipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar AtualizarStatus Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:cliente",
+    "title": "Permissão Cliente (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 21 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Cliente",
+      "claim",
+      "logistica",
       "Adicionar",
       "Atualizar",
       "Consultar",
@@ -2265,7 +2311,7 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "OrdensRecebimentoVagao processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "body": "Cliente logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -2332,12 +2378,56 @@
     "status": "verified"
   },
   {
+    "id": "claim:transportador",
+    "title": "Permissão Transportador (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 16 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Transportador",
+      "claim",
+      "logistica",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Transportador logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:material",
+    "title": "Permissão Material (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 15 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Material",
+      "claim",
+      "logistica",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Material logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
     "id": "claim:registrolog",
     "title": "Permissão RegistroLog (claim)",
     "category": "Segurança · configuracao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 10 usos · API: 7 usos · Ações: Consultar, Listar",
+    "summary": "WEB: 10 usos · API: 12 usos · Ações: Consultar, Listar",
     "tags": [
       "RegistroLog",
       "claim",
@@ -2349,6 +2439,204 @@
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
     "body": "RegistroLog configuracao WEB Route data.claims / ClaimPerfilAcesso Consultar Listar",
+    "status": "verified"
+  },
+  {
+    "id": "claim:escalation",
+    "title": "Permissão Escalation (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 10 usos · API: 11 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Escalation",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Escalation configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:fornecedor",
+    "title": "Permissão Fornecedor (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 13 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Fornecedor",
+      "claim",
+      "logistica",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Fornecedor logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:contrato",
+    "title": "Permissão Contrato (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 12 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Contrato",
+      "claim",
+      "logistica",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Contrato logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:estabelecimento",
+    "title": "Permissão Estabelecimento (claim)",
+    "category": "Segurança · organizacao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 3 usos · API: 16 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Estabelecimento",
+      "claim",
+      "organizacao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Estabelecimento organizacao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:modeloequipamento",
+    "title": "Permissão ModeloEquipamento (claim)",
+    "category": "Segurança · frota",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 7 usos · API: 11 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "ModeloEquipamento",
+      "claim",
+      "frota",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "ModeloEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:categoriacontrato",
+    "title": "Permissão CategoriaContrato (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 10 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "CategoriaContrato",
+      "claim",
+      "logistica",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "CategoriaContrato logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:cota",
+    "title": "Permissão Cota (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 7 usos · API: 11 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Cota",
+      "claim",
+      "logistica",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Cota logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:tipoequipamento",
+    "title": "Permissão TipoEquipamento (claim)",
+    "category": "Segurança · frota",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 7 usos · API: 10 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "TipoEquipamento",
+      "claim",
+      "frota",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "TipoEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:veiculo",
+    "title": "Permissão Veiculo (claim)",
+    "category": "Segurança · frota",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 9 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Veiculo",
+      "claim",
+      "frota",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Veiculo frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -2371,6 +2659,50 @@
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
     "body": "Checklist checklist WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:identificacao",
+    "title": "Permissão Identificacao (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 5 usos · API: 11 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Identificacao",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Identificacao configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:autonomo",
+    "title": "Permissão Autonomo (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 5 usos · API: 11 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Autonomo",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Autonomo configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -2418,6 +2750,28 @@
     "status": "verified"
   },
   {
+    "id": "claim:fabricanteequipamento",
+    "title": "Permissão FabricanteEquipamento (claim)",
+    "category": "Segurança · frota",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 7 usos · API: 9 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "FabricanteEquipamento",
+      "claim",
+      "frota",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "FabricanteEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
     "id": "claim:unidademovimentacao",
     "title": "Permissão UnidadeMovimentacao (claim)",
     "category": "Segurança · processos",
@@ -2437,6 +2791,94 @@
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
     "body": "UnidadeMovimentacao processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:temperaturamedicao",
+    "title": "Permissão TemperaturaMedicao (claim)",
+    "category": "Segurança · processos",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 8 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "TemperaturaMedicao",
+      "claim",
+      "processos",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "TemperaturaMedicao processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:regracodif",
+    "title": "Permissão RegraCodif (claim)",
+    "category": "Segurança · processos",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 6 usos · API: 10 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "RegraCodif",
+      "claim",
+      "processos",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "RegraCodif processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:campocomplementar",
+    "title": "Permissão CampoComplementar (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 7 usos · API: 8 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "CampoComplementar",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "CampoComplementar configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:parametrosistema",
+    "title": "Permissão ParametroSistema (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 8 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "ParametroSistema",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "ParametroSistema configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -2462,14 +2904,14 @@
     "status": "verified"
   },
   {
-    "id": "claim:cliente",
-    "title": "Permissão Cliente (claim)",
+    "id": "claim:categoriamaterial",
+    "title": "Permissão CategoriaMaterial (claim)",
     "category": "Segurança · logistica",
     "kind": "spec",
     "route": "/seguranca/claims",
     "summary": "WEB: 8 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
-      "Cliente",
+      "CategoriaMaterial",
       "claim",
       "logistica",
       "Adicionar",
@@ -2480,7 +2922,29 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "Cliente logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "body": "CategoriaMaterial logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:unidademedida",
+    "title": "Permissão UnidadeMedida (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 4 usos · API: 11 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "UnidadeMedida",
+      "claim",
+      "logistica",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "UnidadeMedida logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -2571,16 +3035,16 @@
     "status": "verified"
   },
   {
-    "id": "claim:transportador",
-    "title": "Permissão Transportador (claim)",
-    "category": "Segurança · logistica",
+    "id": "claim:categoriaequipamento",
+    "title": "Permissão CategoriaEquipamento (claim)",
+    "category": "Segurança · frota",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 6 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 4 usos · API: 10 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
-      "Transportador",
+      "CategoriaEquipamento",
       "claim",
-      "logistica",
+      "frota",
       "Adicionar",
       "Atualizar",
       "Consultar",
@@ -2589,7 +3053,51 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "Transportador logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "body": "CategoriaEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:identificacaoequipamento",
+    "title": "Permissão IdentificacaoEquipamento (claim)",
+    "category": "Segurança · frota",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 7 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "IdentificacaoEquipamento",
+      "claim",
+      "frota",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "IdentificacaoEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:proprietario",
+    "title": "Permissão Proprietario (claim)",
+    "category": "Segurança · frota",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 4 usos · API: 10 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Proprietario",
+      "claim",
+      "frota",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Proprietario frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -2637,6 +3145,138 @@
     "status": "verified"
   },
   {
+    "id": "claim:motivoocorrencia",
+    "title": "Permissão MotivoOcorrencia (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 6 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "MotivoOcorrencia",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "MotivoOcorrencia configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:municipio",
+    "title": "Permissão Municipio (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 4 usos · API: 9 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Municipio",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Municipio configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:perfilequipamento",
+    "title": "Permissão PerfilEquipamento (claim)",
+    "category": "Segurança · frota",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 7 usos · API: 6 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "PerfilEquipamento",
+      "claim",
+      "frota",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "PerfilEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:local",
+    "title": "Permissão Local (claim)",
+    "category": "Segurança · gestao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 4 usos · API: 9 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Local",
+      "claim",
+      "gestao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Local gestao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:grupoempresa",
+    "title": "Permissão GrupoEmpresa (claim)",
+    "category": "Segurança · organizacao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 3 usos · API: 10 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "GrupoEmpresa",
+      "claim",
+      "organizacao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "GrupoEmpresa organizacao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:producaolevedura",
+    "title": "Permissão ProducaoLevedura (claim)",
+    "category": "Segurança · processos",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 6 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "ProducaoLevedura",
+      "claim",
+      "processos",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "ProducaoLevedura processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
     "id": "claim:perfilacesso-permitevisualizardocumentos",
     "title": "Permissão PerfilAcesso.permiteVisualizarDocumentos (contextual-rule)",
     "category": "Segurança · configuracao",
@@ -2656,14 +3296,36 @@
     "status": "partial"
   },
   {
-    "id": "claim:identificacao",
-    "title": "Permissão Identificacao (claim)",
+    "id": "claim:processooperacao",
+    "title": "Permissão ProcessoOperacao (claim)",
+    "category": "Segurança · Integracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 13 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "ProcessoOperacao",
+      "claim",
+      "Integracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "ProcessoOperacao Integracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
+    "id": "claim:pais",
+    "title": "Permissão Pais (claim)",
     "category": "Segurança · configuracao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 5 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 4 usos · API: 8 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
-      "Identificacao",
+      "Pais",
       "claim",
       "configuracao",
       "Adicionar",
@@ -2674,53 +3336,118 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "Identificacao configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "body": "Pais configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
-    "id": "claim:equipamento",
-    "title": "Permissão Equipamento (claim)",
-    "category": "Segurança · frota",
+    "id": "claim:redistribuicao",
+    "title": "Permissão Redistribuicao (claim)",
+    "category": "Segurança · logistica",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 11 usos · API: 1 usos · Ações: Adicionar, Atualizar, AtualizarStatus, Consultar, Excluir",
+    "summary": "WEB: 7 usos · API: 5 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
-      "Equipamento",
+      "Redistribuicao",
       "claim",
-      "frota",
+      "logistica",
       "Adicionar",
       "Atualizar",
-      "AtualizarStatus",
       "Consultar",
       "Excluir"
     ],
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "Equipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar AtualizarStatus Consultar Excluir",
+    "body": "Redistribuicao logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
-    "id": "claim:processooperacao",
-    "title": "Permissão ProcessoOperacao (claim)",
-    "category": "Segurança · Logistica",
+    "id": "claim:empresa",
+    "title": "Permissão Empresa (claim)",
+    "category": "Segurança · organizacao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 0 usos · API: 12 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 3 usos · API: 9 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
-      "ProcessoOperacao",
+      "Empresa",
       "claim",
-      "Logistica",
+      "organizacao",
       "Adicionar",
       "Atualizar",
       "Consultar",
       "Excluir"
     ],
     "headings": [
-      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+      "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "ProcessoOperacao Logistica SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
+    "body": "Empresa organizacao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:indicadorqualidadematerial",
+    "title": "Permissão IndicadorQualidadeMaterial (claim)",
+    "category": "Segurança · processos",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 3 usos · API: 9 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "IndicadorQualidadeMaterial",
+      "claim",
+      "processos",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "IndicadorQualidadeMaterial processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:eventosistema",
+    "title": "Permissão EventoSistema (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 4 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "EventoSistema",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "EventoSistema configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:estado",
+    "title": "Permissão Estado (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 4 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Estado",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "Estado configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
   },
   {
     "id": "claim:permissoessistema",
@@ -2743,6 +3470,51 @@
     "status": "verified"
   },
   {
+    "id": "claim:fatorreducao",
+    "title": "Permissão FatorReducao (claim)",
+    "category": "Segurança · processos",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 3 usos · API: 8 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "FatorReducao",
+      "claim",
+      "processos",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "FatorReducao processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:registropeso",
+    "title": "Permissão RegistroPeso (claim)",
+    "category": "Segurança · balanca",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 2 usos · API: 9 usos · Ações: Adicionar, Cancelar, CapturarPesoBalanca, Consultar, ExcluirPesoManual",
+    "tags": [
+      "RegistroPeso",
+      "claim",
+      "balanca",
+      "Adicionar",
+      "Cancelar",
+      "CapturarPesoBalanca",
+      "Consultar",
+      "ExcluirPesoManual"
+    ],
+    "headings": [
+      "BaseFormComponent.verificarClaim"
+    ],
+    "body": "RegistroPeso balanca BaseFormComponent.verificarClaim Adicionar Cancelar CapturarPesoBalanca Consultar ExcluirPesoManual",
+    "status": "verified"
+  },
+  {
     "id": "claim:perfilacesso-permiteutilizaria",
     "title": "Permissão PerfilAcesso.permiteUtilizarIA (contextual-rule)",
     "category": "Segurança · configuracao",
@@ -2762,14 +3534,80 @@
     "status": "partial"
   },
   {
-    "id": "claim:escalation",
-    "title": "Permissão Escalation (claim)",
+    "id": "claim:grupocliente",
+    "title": "Permissão GrupoCliente (claim)",
+    "category": "Segurança · Organizacao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 11 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "GrupoCliente",
+      "claim",
+      "Organizacao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "GrupoCliente Organizacao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
+    "id": "claim:grupofornecedor",
+    "title": "Permissão GrupoFornecedor (claim)",
+    "category": "Segurança · Organizacao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 11 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "GrupoFornecedor",
+      "claim",
+      "Organizacao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "GrupoFornecedor Organizacao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
+    "id": "claim:grupotransportador",
+    "title": "Permissão GrupoTransportador (claim)",
+    "category": "Segurança · Organizacao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 11 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "GrupoTransportador",
+      "claim",
+      "Organizacao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "GrupoTransportador Organizacao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
+    "id": "claim:motivoacionamento",
+    "title": "Permissão MotivoAcionamento (claim)",
     "category": "Segurança · configuracao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 10 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 3 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
-      "Escalation",
+      "MotivoAcionamento",
       "claim",
       "configuracao",
       "Adicionar",
@@ -2780,8 +3618,53 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "Escalation configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
+    "body": "MotivoAcionamento configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:templatemensagem",
+    "title": "Permissão TemplateMensagem (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 4 usos · API: 6 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "TemplateMensagem",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "TemplateMensagem configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:mensagemsistema",
+    "title": "Permissão MensagemSistema (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 1 usos · API: 9 usos · Ações: Adicionar, Atualizar, Consultar, Enviar, Excluir",
+    "tags": [
+      "MensagemSistema",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Enviar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "MensagemSistema configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Enviar Excluir",
+    "status": "verified"
   },
   {
     "id": "claim:tipodocumentoveiculo",
@@ -2806,16 +3689,16 @@
     "status": "verified"
   },
   {
-    "id": "claim:fornecedor",
-    "title": "Permissão Fornecedor (claim)",
-    "category": "Segurança · logistica",
+    "id": "claim:modelocarroceria",
+    "title": "Permissão ModeloCarroceria (claim)",
+    "category": "Segurança · frota",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 2 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 3 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
-      "Fornecedor",
+      "ModeloCarroceria",
       "claim",
-      "logistica",
+      "frota",
       "Adicionar",
       "Atualizar",
       "Consultar",
@@ -2824,18 +3707,18 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "Fornecedor logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "body": "ModeloCarroceria frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
-    "id": "claim:material",
-    "title": "Permissão Material (claim)",
+    "id": "claim:categoriafluxo",
+    "title": "Permissão CategoriaFluxo (claim)",
     "category": "Segurança · logistica",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 2 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 3 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
-      "Material",
+      "CategoriaFluxo",
       "claim",
       "logistica",
       "Adicionar",
@@ -2846,7 +3729,29 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "Material logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "body": "CategoriaFluxo logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:perfillocal",
+    "title": "Permissão PerfilLocal (claim)",
+    "category": "Segurança · organizacao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 3 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "PerfilLocal",
+      "claim",
+      "organizacao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "PerfilLocal organizacao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -2938,28 +3843,6 @@
     "status": "verified"
   },
   {
-    "id": "claim:registropeso",
-    "title": "Permissão RegistroPeso (claim)",
-    "category": "Segurança · balanca",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 2 usos · API: 8 usos · Ações: Adicionar, Cancelar, Consultar, ExcluirPesoManual",
-    "tags": [
-      "RegistroPeso",
-      "claim",
-      "balanca",
-      "Adicionar",
-      "Cancelar",
-      "Consultar",
-      "ExcluirPesoManual"
-    ],
-    "headings": [
-      "BaseFormComponent.verificarClaim"
-    ],
-    "body": "RegistroPeso balanca BaseFormComponent.verificarClaim Adicionar Cancelar Consultar ExcluirPesoManual",
-    "status": "verified"
-  },
-  {
     "id": "claim:vaga",
     "title": "Permissão Vaga (claim)",
     "category": "Segurança · Logistica",
@@ -3001,6 +3884,28 @@
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
     "body": "ConjuntoTransporte frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:regraprocesso",
+    "title": "Permissão RegraProcesso (claim)",
+    "category": "Segurança · logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 3 usos · API: 6 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "RegraProcesso",
+      "claim",
+      "logistica",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "RegraProcesso logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -3070,6 +3975,25 @@
     "status": "verified"
   },
   {
+    "id": "claim:perfil",
+    "title": "Permissão Perfil (claim)",
+    "category": "Segurança · Configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 9 usos · Ações: Consultar",
+    "tags": [
+      "Perfil",
+      "claim",
+      "Configuracao",
+      "Consultar"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "Perfil Configuracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Consultar",
+    "status": "partial"
+  },
+  {
     "id": "claim:ticketimpressao",
     "title": "Permissão TicketImpressao (claim)",
     "category": "Segurança · Configuracao",
@@ -3137,36 +4061,14 @@
     "status": "verified"
   },
   {
-    "id": "claim:parametrosistema",
-    "title": "Permissão ParametroSistema (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "ParametroSistema",
-      "claim",
-      "configuracao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "ParametroSistema configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:veiculo",
-    "title": "Permissão Veiculo (claim)",
+    "id": "claim:vagao",
+    "title": "Permissão Vagao (claim)",
     "category": "Segurança · frota",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 1 usos · API: 7 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
     "tags": [
-      "Veiculo",
+      "Vagao",
       "claim",
       "frota",
       "Adicionar",
@@ -3177,161 +4079,7 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "Veiculo frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:categoriacontrato",
-    "title": "Permissão CategoriaContrato (claim)",
-    "category": "Segurança · logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "CategoriaContrato",
-      "claim",
-      "logistica",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "CategoriaContrato logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:categoriamaterial",
-    "title": "Permissão CategoriaMaterial (claim)",
-    "category": "Segurança · logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "CategoriaMaterial",
-      "claim",
-      "logistica",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "CategoriaMaterial logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:contrato",
-    "title": "Permissão Contrato (claim)",
-    "category": "Segurança · logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "Contrato",
-      "claim",
-      "logistica",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Contrato logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:cota",
-    "title": "Permissão Cota (claim)",
-    "category": "Segurança · logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 7 usos · API: 1 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "Cota",
-      "claim",
-      "logistica",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Cota logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "verified"
-  },
-  {
-    "id": "claim:redistribuicao",
-    "title": "Permissão Redistribuicao (claim)",
-    "category": "Segurança · logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 7 usos · API: 1 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "Redistribuicao",
-      "claim",
-      "logistica",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Redistribuicao logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "verified"
-  },
-  {
-    "id": "claim:temperaturamedicao",
-    "title": "Permissão TemperaturaMedicao (claim)",
-    "category": "Segurança · processos",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 8 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "TemperaturaMedicao",
-      "claim",
-      "processos",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "TemperaturaMedicao processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:regracodif",
-    "title": "Permissão RegraCodif (claim)",
-    "category": "Segurança · processos",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 6 usos · API: 2 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "RegraCodif",
-      "claim",
-      "processos",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "RegraCodif processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "body": "Vagao frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "verified"
   },
   {
@@ -3377,6 +4125,47 @@
     "status": "verified"
   },
   {
+    "id": "claim:integracaofaturamento",
+    "title": "Permissão IntegracaoFaturamento (claim)",
+    "category": "Segurança · Integracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 8 usos · Ações: Reenviar",
+    "tags": [
+      "IntegracaoFaturamento",
+      "claim",
+      "Integracao",
+      "Reenviar"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "IntegracaoFaturamento Integracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Reenviar",
+    "status": "partial"
+  },
+  {
+    "id": "claim:localmodelocarroceria",
+    "title": "Permissão LocalModeloCarroceria (claim)",
+    "category": "Segurança · Organizacao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 8 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "LocalModeloCarroceria",
+      "claim",
+      "Organizacao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "LocalModeloCarroceria Organizacao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
     "id": "claim:ocorrenciachecklist",
     "title": "Permissão OcorrenciaChecklist (claim)",
     "category": "Segurança · Processos",
@@ -3399,14 +4188,34 @@
     "status": "partial"
   },
   {
-    "id": "claim:campocomplementar",
-    "title": "Permissão CampoComplementar (claim)",
+    "id": "claim:logcomandoautonomo",
+    "title": "Permissão LogComandoAutonomo (claim)",
     "category": "Segurança · configuracao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 7 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "summary": "WEB: 2 usos · API: 5 usos · Ações: Adicionar, Consultar",
     "tags": [
-      "CampoComplementar",
+      "LogComandoAutonomo",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Consultar"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "LogComandoAutonomo configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Consultar",
+    "status": "verified"
+  },
+  {
+    "id": "claim:motivocancelamento",
+    "title": "Permissão MotivoCancelamento (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 1 usos · API: 6 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "MotivoCancelamento",
       "claim",
       "configuracao",
       "Adicionar",
@@ -3417,8 +4226,8 @@
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "CampoComplementar configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
+    "body": "MotivoCancelamento configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
   },
   {
     "id": "claim:motivorecusavagao",
@@ -3465,94 +4274,6 @@
     "status": "verified"
   },
   {
-    "id": "claim:fabricanteequipamento",
-    "title": "Permissão FabricanteEquipamento (claim)",
-    "category": "Segurança · frota",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 7 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "FabricanteEquipamento",
-      "claim",
-      "frota",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "FabricanteEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:modeloequipamento",
-    "title": "Permissão ModeloEquipamento (claim)",
-    "category": "Segurança · frota",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 7 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "ModeloEquipamento",
-      "claim",
-      "frota",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "ModeloEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:perfilequipamento",
-    "title": "Permissão PerfilEquipamento (claim)",
-    "category": "Segurança · frota",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 7 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "PerfilEquipamento",
-      "claim",
-      "frota",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "PerfilEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:tipoequipamento",
-    "title": "Permissão TipoEquipamento (claim)",
-    "category": "Segurança · frota",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 7 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "TipoEquipamento",
-      "claim",
-      "frota",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "TipoEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
     "id": "claim:monitoramentotecnicoglobal",
     "title": "Permissão MonitoramentoTecnicoGlobal (claim)",
     "category": "Segurança · configuracao",
@@ -3570,6 +4291,27 @@
     ],
     "body": "MonitoramentoTecnicoGlobal configuracao ClaimHelperService.validarClaims Consultar",
     "status": "verified"
+  },
+  {
+    "id": "claim:tokenvalidacao",
+    "title": "Permissão TokenValidacao (claim)",
+    "category": "Segurança · Configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 7 usos · Ações: Atualizar, Consultar, Excluir",
+    "tags": [
+      "TokenValidacao",
+      "claim",
+      "Configuracao",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "TokenValidacao Configuracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Atualizar Consultar Excluir",
+    "status": "partial"
   },
   {
     "id": "claim:indicadorperformance",
@@ -3680,67 +4422,23 @@
     "status": "partial"
   },
   {
-    "id": "claim:motivoocorrencia",
-    "title": "Permissão MotivoOcorrencia (claim)",
+    "id": "claim:kanban",
+    "title": "Permissão Kanban (claim)",
     "category": "Segurança · configuracao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 6 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
+    "summary": "WEB: 3 usos · API: 3 usos · Ações: Atualizar, Consultar",
     "tags": [
-      "MotivoOcorrencia",
+      "Kanban",
       "claim",
       "configuracao",
-      "Adicionar",
       "Atualizar",
       "Consultar"
     ],
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "MotivoOcorrencia configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:identificacaoequipamento",
-    "title": "Permissão IdentificacaoEquipamento (claim)",
-    "category": "Segurança · frota",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 6 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "IdentificacaoEquipamento",
-      "claim",
-      "frota",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "IdentificacaoEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:local",
-    "title": "Permissão Local (claim)",
-    "category": "Segurança · gestao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 4 usos · API: 2 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "Local",
-      "claim",
-      "gestao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Local gestao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
+    "body": "Kanban configuracao WEB Route data.claims / ClaimPerfilAcesso Atualizar Consultar",
     "status": "verified"
   },
   {
@@ -3762,28 +4460,6 @@
     ],
     "body": "CalculoVolumeEtanolVagao processos WEB Route data.claims / ClaimPerfilAcesso Atualizar Consultar",
     "status": "verified"
-  },
-  {
-    "id": "claim:producaolevedura",
-    "title": "Permissão ProducaoLevedura (claim)",
-    "category": "Segurança · processos",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 6 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "ProducaoLevedura",
-      "claim",
-      "processos",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "ProducaoLevedura processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
   },
   {
     "id": "claim:transportadormotorista",
@@ -3851,6 +4527,28 @@
     "status": "partial"
   },
   {
+    "id": "claim:favorito",
+    "title": "Permissão Favorito (claim)",
+    "category": "Segurança · Configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 6 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "Favorito",
+      "claim",
+      "Configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "Favorito Configuracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
     "id": "claim:motivobloqueio",
     "title": "Permissão MotivoBloqueio (claim)",
     "category": "Segurança · Configuracao",
@@ -3870,6 +4568,28 @@
       "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
     ],
     "body": "MotivoBloqueio Configuracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
+    "id": "claim:tipoperfilevento",
+    "title": "Permissão TipoPerfilEvento (claim)",
+    "category": "Segurança · Configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 6 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "TipoPerfilEvento",
+      "claim",
+      "Configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "TipoPerfilEvento Configuracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "partial"
   },
   {
@@ -3939,28 +4659,6 @@
     "status": "partial"
   },
   {
-    "id": "claim:regraprocesso",
-    "title": "Permissão RegraProcesso (claim)",
-    "category": "Segurança · Logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 0 usos · API: 6 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "RegraProcesso",
-      "claim",
-      "Logistica",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
-    ],
-    "body": "RegraProcesso Logistica SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
     "id": "claim:elementofluxo",
     "title": "Permissão ElementoFluxo (claim)",
     "category": "Segurança · Logistica",
@@ -4005,24 +4703,129 @@
     "status": "partial"
   },
   {
-    "id": "claim:autonomo",
-    "title": "Permissão Autonomo (claim)",
+    "id": "claim:funcionalidadeestabelecimento",
+    "title": "Permissão FuncionalidadeEstabelecimento (claim)",
     "category": "Segurança · configuracao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 5 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
+    "summary": "WEB: 1 usos · API: 4 usos · Ações: Atualizar, Consultar",
     "tags": [
-      "Autonomo",
+      "FuncionalidadeEstabelecimento",
       "claim",
       "configuracao",
-      "Adicionar",
       "Atualizar",
       "Consultar"
     ],
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "Autonomo configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
+    "body": "FuncionalidadeEstabelecimento configuracao WEB Route data.claims / ClaimPerfilAcesso Atualizar Consultar",
+    "status": "verified"
+  },
+  {
+    "id": "claim:parametrosgerenciamentoservico",
+    "title": "Permissão ParametrosGerenciamentoServico (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 2 usos · API: 3 usos · Ações: Atualizar, Consultar",
+    "tags": [
+      "ParametrosGerenciamentoServico",
+      "claim",
+      "configuracao",
+      "Atualizar",
+      "Consultar"
+    ],
+    "headings": [
+      "WEB Route data.claims / ClaimPerfilAcesso"
+    ],
+    "body": "ParametrosGerenciamentoServico configuracao WEB Route data.claims / ClaimPerfilAcesso Atualizar Consultar",
+    "status": "verified"
+  },
+  {
+    "id": "claim:modeloagendamento",
+    "title": "Permissão ModeloAgendamento (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 1 usos · API: 4 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "ModeloAgendamento",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "BaseFormComponent.verificarClaim"
+    ],
+    "body": "ModeloAgendamento configuracao BaseFormComponent.verificarClaim Adicionar Atualizar Consultar Excluir",
+    "status": "verified"
+  },
+  {
+    "id": "claim:logordempesagem",
+    "title": "Permissão LogOrdemPesagem (claim)",
+    "category": "Segurança · configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 1 usos · API: 4 usos · Ações: Adicionar, Consultar",
+    "tags": [
+      "LogOrdemPesagem",
+      "claim",
+      "configuracao",
+      "Adicionar",
+      "Consultar"
+    ],
+    "headings": [
+      "ClaimHelperService.validarClaims"
+    ],
+    "body": "LogOrdemPesagem configuracao ClaimHelperService.validarClaims Adicionar Consultar",
+    "status": "verified"
+  },
+  {
+    "id": "claim:dashboardlayout",
+    "title": "Permissão DashboardLayout (claim)",
+    "category": "Segurança · Dashboards",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 5 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "DashboardLayout",
+      "claim",
+      "Dashboards",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "DashboardLayout Dashboards SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
+    "id": "claim:equipamentoagendamento",
+    "title": "Permissão EquipamentoAgendamento (claim)",
+    "category": "Segurança · Frota",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 5 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "EquipamentoAgendamento",
+      "claim",
+      "Frota",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "EquipamentoAgendamento Frota SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "partial"
   },
   {
@@ -4045,6 +4848,28 @@
       "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
     ],
     "body": "EquipamentoConjuntoTransp Frota SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
+    "id": "claim:materialagendamento",
+    "title": "Permissão MaterialAgendamento (claim)",
+    "category": "Segurança · Logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 5 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "MaterialAgendamento",
+      "claim",
+      "Logistica",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "MaterialAgendamento Logistica SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "partial"
   },
   {
@@ -4092,175 +4917,6 @@
     "status": "partial"
   },
   {
-    "id": "claim:templatemensagem",
-    "title": "Permissão TemplateMensagem (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 4 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "TemplateMensagem",
-      "claim",
-      "configuracao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "TemplateMensagem configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:eventosistema",
-    "title": "Permissão EventoSistema (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 4 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "EventoSistema",
-      "claim",
-      "configuracao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "EventoSistema configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:estado",
-    "title": "Permissão Estado (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 4 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "Estado",
-      "claim",
-      "configuracao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Estado configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:municipio",
-    "title": "Permissão Municipio (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 4 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "Municipio",
-      "claim",
-      "configuracao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Municipio configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:pais",
-    "title": "Permissão Pais (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 4 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "Pais",
-      "claim",
-      "configuracao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Pais configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:categoriaequipamento",
-    "title": "Permissão CategoriaEquipamento (claim)",
-    "category": "Segurança · frota",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 4 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "CategoriaEquipamento",
-      "claim",
-      "frota",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "CategoriaEquipamento frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:proprietario",
-    "title": "Permissão Proprietario (claim)",
-    "category": "Segurança · frota",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 4 usos · API: 0 usos · Ações: Adicionar, Consultar, Excluir",
-    "tags": [
-      "Proprietario",
-      "claim",
-      "frota",
-      "Adicionar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Proprietario frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Consultar Excluir",
-    "status": "partial"
-  },
-  {
-    "id": "claim:unidademedida",
-    "title": "Permissão UnidadeMedida (claim)",
-    "category": "Segurança · logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 4 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
-    "tags": [
-      "UnidadeMedida",
-      "claim",
-      "logistica",
-      "Adicionar",
-      "Atualizar",
-      "Consultar",
-      "Excluir"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "UnidadeMedida logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
-    "status": "partial"
-  },
-  {
     "id": "claim:faturamentovagao",
     "title": "Permissão FaturamentoVagao (claim)",
     "category": "Segurança · processos",
@@ -4281,22 +4937,66 @@
     "status": "verified"
   },
   {
-    "id": "claim:integracaofaturamento",
-    "title": "Permissão IntegracaoFaturamento (claim)",
-    "category": "Segurança · Integracao",
+    "id": "claim:monitoramentostacktrace",
+    "title": "Permissão MonitoramentoStackTrace (claim)",
+    "category": "Segurança · configuracao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 0 usos · API: 4 usos · Ações: Reenviar",
+    "summary": "WEB: 1 usos · API: 3 usos · Ações: Consultar",
     "tags": [
-      "IntegracaoFaturamento",
+      "MonitoramentoStackTrace",
       "claim",
-      "Integracao",
-      "Reenviar"
+      "configuracao",
+      "Consultar"
+    ],
+    "headings": [
+      "ClaimHelperService.validarClaims"
+    ],
+    "body": "MonitoramentoStackTrace configuracao ClaimHelperService.validarClaims Consultar",
+    "status": "verified"
+  },
+  {
+    "id": "claim:logintegracao",
+    "title": "Permissão LogIntegracao (claim)",
+    "category": "Segurança · Configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 4 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "LogIntegracao",
+      "claim",
+      "Configuracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
     ],
     "headings": [
       "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
     ],
-    "body": "IntegracaoFaturamento Integracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Reenviar",
+    "body": "LogIntegracao Configuracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
+    "status": "partial"
+  },
+  {
+    "id": "claim:eventotaa",
+    "title": "Permissão EventoTAA (claim)",
+    "category": "Segurança · Integracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 4 usos · Ações: Adicionar, Atualizar, Consultar, Excluir",
+    "tags": [
+      "EventoTAA",
+      "claim",
+      "Integracao",
+      "Adicionar",
+      "Atualizar",
+      "Consultar",
+      "Excluir"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "EventoTAA Integracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar Atualizar Consultar Excluir",
     "status": "partial"
   },
   {
@@ -4341,272 +5041,23 @@
     "status": "partial"
   },
   {
-    "id": "claim:kanban",
-    "title": "Permissão Kanban (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Atualizar, Consultar",
-    "tags": [
-      "Kanban",
-      "claim",
-      "configuracao",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Kanban configuracao WEB Route data.claims / ClaimPerfilAcesso Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:motivoacionamento",
-    "title": "Permissão MotivoAcionamento (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "MotivoAcionamento",
-      "claim",
-      "configuracao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "MotivoAcionamento configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:logcomandoautonomo",
-    "title": "Permissão LogComandoAutonomo (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 2 usos · API: 1 usos · Ações: Adicionar, Consultar",
-    "tags": [
-      "LogComandoAutonomo",
-      "claim",
-      "configuracao",
-      "Adicionar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "LogComandoAutonomo configuracao WEB Route data.claims / ClaimPerfilAcesso Adicionar Consultar",
-    "status": "verified"
-  },
-  {
-    "id": "claim:modelocarroceria",
-    "title": "Permissão ModeloCarroceria (claim)",
-    "category": "Segurança · frota",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "ModeloCarroceria",
-      "claim",
-      "frota",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "ModeloCarroceria frota WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:categoriafluxo",
-    "title": "Permissão CategoriaFluxo (claim)",
-    "category": "Segurança · logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "CategoriaFluxo",
-      "claim",
-      "logistica",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "CategoriaFluxo logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:regrafluxoprocesso",
-    "title": "Permissão RegraFluxoProcesso (claim)",
-    "category": "Segurança · logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "RegraFluxoProcesso",
-      "claim",
-      "logistica",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "RegraFluxoProcesso logistica WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:empresa",
-    "title": "Permissão Empresa (claim)",
-    "category": "Segurança · organizacao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "Empresa",
-      "claim",
-      "organizacao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Empresa organizacao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:estabelecimento",
-    "title": "Permissão Estabelecimento (claim)",
-    "category": "Segurança · organizacao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "Estabelecimento",
-      "claim",
-      "organizacao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Estabelecimento organizacao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:grupoempresa",
-    "title": "Permissão GrupoEmpresa (claim)",
-    "category": "Segurança · organizacao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "GrupoEmpresa",
-      "claim",
-      "organizacao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "GrupoEmpresa organizacao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:perfillocal",
-    "title": "Permissão PerfilLocal (claim)",
-    "category": "Segurança · organizacao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "PerfilLocal",
-      "claim",
-      "organizacao",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "PerfilLocal organizacao WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:fatorreducao",
-    "title": "Permissão FatorReducao (claim)",
+    "id": "claim:toleranciapesagemvagao",
+    "title": "Permissão ToleranciaPesagemVagao (claim)",
     "category": "Segurança · processos",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
+    "summary": "WEB: 1 usos · API: 2 usos · Ações: Atualizar, Consultar",
     "tags": [
-      "FatorReducao",
+      "ToleranciaPesagemVagao",
       "claim",
       "processos",
-      "Adicionar",
       "Atualizar",
       "Consultar"
     ],
     "headings": [
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
-    "body": "FatorReducao processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:indicadorqualidadematerial",
-    "title": "Permissão IndicadorQualidadeMaterial (claim)",
-    "category": "Segurança · processos",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 3 usos · API: 0 usos · Ações: Adicionar, Atualizar, Consultar",
-    "tags": [
-      "IndicadorQualidadeMaterial",
-      "claim",
-      "processos",
-      "Adicionar",
-      "Atualizar",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "IndicadorQualidadeMaterial processos WEB Route data.claims / ClaimPerfilAcesso Adicionar Atualizar Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:monitoramentostacktrace",
-    "title": "Permissão MonitoramentoStackTrace (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 1 usos · API: 2 usos · Ações: Consultar",
-    "tags": [
-      "MonitoramentoStackTrace",
-      "claim",
-      "configuracao",
-      "Consultar"
-    ],
-    "headings": [
-      "ClaimHelperService.validarClaims"
-    ],
-    "body": "MonitoramentoStackTrace configuracao ClaimHelperService.validarClaims Consultar",
+    "body": "ToleranciaPesagemVagao processos WEB Route data.claims / ClaimPerfilAcesso Atualizar Consultar",
     "status": "verified"
   },
   {
@@ -4630,42 +5081,42 @@
     "status": "partial"
   },
   {
-    "id": "claim:localmodelocarroceria",
-    "title": "Permissão LocalModeloCarroceria (claim)",
-    "category": "Segurança · Organizacao",
+    "id": "claim:politicasenha",
+    "title": "Permissão PoliticaSenha (claim)",
+    "category": "Segurança · Configuracao",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 0 usos · API: 3 usos · Ações: Consultar",
+    "summary": "WEB: 0 usos · API: 3 usos · Ações: Atualizar, Consultar",
     "tags": [
-      "LocalModeloCarroceria",
+      "PoliticaSenha",
       "claim",
-      "Organizacao",
+      "Configuracao",
+      "Atualizar",
       "Consultar"
     ],
     "headings": [
       "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
     ],
-    "body": "LocalModeloCarroceria Organizacao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Consultar",
+    "body": "PoliticaSenha Configuracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Atualizar Consultar",
     "status": "partial"
   },
   {
-    "id": "claim:parametrosgerenciamentoservico",
-    "title": "Permissão ParametrosGerenciamentoServico (claim)",
-    "category": "Segurança · configuracao",
+    "id": "claim:autorizacaoagendamento",
+    "title": "Permissão AutorizacaoAgendamento (claim)",
+    "category": "Segurança · Logistica",
     "kind": "spec",
     "route": "/seguranca/claims",
-    "summary": "WEB: 2 usos · API: 0 usos · Ações: Atualizar, Consultar",
+    "summary": "WEB: 0 usos · API: 2 usos · Ações: Consultar",
     "tags": [
-      "ParametrosGerenciamentoServico",
+      "AutorizacaoAgendamento",
       "claim",
-      "configuracao",
-      "Atualizar",
+      "Logistica",
       "Consultar"
     ],
     "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
     ],
-    "body": "ParametrosGerenciamentoServico configuracao WEB Route data.claims / ClaimPerfilAcesso Atualizar Consultar",
+    "body": "AutorizacaoAgendamento Logistica SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Consultar",
     "status": "partial"
   },
   {
@@ -4689,82 +5140,6 @@
     "status": "partial"
   },
   {
-    "id": "claim:funcionalidadeestabelecimento",
-    "title": "Permissão FuncionalidadeEstabelecimento (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 1 usos · API: 0 usos · Ações: Atualizar",
-    "tags": [
-      "FuncionalidadeEstabelecimento",
-      "claim",
-      "configuracao",
-      "Atualizar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "FuncionalidadeEstabelecimento configuracao WEB Route data.claims / ClaimPerfilAcesso Atualizar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:mensagemsistema",
-    "title": "Permissão MensagemSistema (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 1 usos · API: 0 usos · Ações: Consultar",
-    "tags": [
-      "MensagemSistema",
-      "claim",
-      "configuracao",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "MensagemSistema configuracao WEB Route data.claims / ClaimPerfilAcesso Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:motivocancelamento",
-    "title": "Permissão MotivoCancelamento (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 1 usos · API: 0 usos · Ações: Consultar",
-    "tags": [
-      "MotivoCancelamento",
-      "claim",
-      "configuracao",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "MotivoCancelamento configuracao WEB Route data.claims / ClaimPerfilAcesso Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:vagao",
-    "title": "Permissão Vagao (claim)",
-    "category": "Segurança · frota",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 1 usos · API: 0 usos · Ações: Consultar",
-    "tags": [
-      "Vagao",
-      "claim",
-      "frota",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "Vagao frota WEB Route data.claims / ClaimPerfilAcesso Consultar",
-    "status": "partial"
-  },
-  {
     "id": "claim:conjuntoferroviario",
     "title": "Permissão ConjuntoFerroviario (claim)",
     "category": "Segurança · frota",
@@ -4781,25 +5156,6 @@
       "WEB Route data.claims / ClaimPerfilAcesso"
     ],
     "body": "ConjuntoFerroviario frota WEB Route data.claims / ClaimPerfilAcesso Consultar",
-    "status": "partial"
-  },
-  {
-    "id": "claim:toleranciapesagemvagao",
-    "title": "Permissão ToleranciaPesagemVagao (claim)",
-    "category": "Segurança · processos",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 1 usos · API: 0 usos · Ações: Consultar",
-    "tags": [
-      "ToleranciaPesagemVagao",
-      "claim",
-      "processos",
-      "Consultar"
-    ],
-    "headings": [
-      "WEB Route data.claims / ClaimPerfilAcesso"
-    ],
-    "body": "ToleranciaPesagemVagao processos WEB Route data.claims / ClaimPerfilAcesso Consultar",
     "status": "partial"
   },
   {
@@ -4822,25 +5178,6 @@
     "status": "partial"
   },
   {
-    "id": "claim:logordempesagem",
-    "title": "Permissão LogOrdemPesagem (claim)",
-    "category": "Segurança · configuracao",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 1 usos · API: 0 usos · Ações: Consultar",
-    "tags": [
-      "LogOrdemPesagem",
-      "claim",
-      "configuracao",
-      "Consultar"
-    ],
-    "headings": [
-      "ClaimHelperService.validarClaims"
-    ],
-    "body": "LogOrdemPesagem configuracao ClaimHelperService.validarClaims Consultar",
-    "status": "partial"
-  },
-  {
     "id": "claim:logchecklistagendamento",
     "title": "Permissão LogChecklistAgendamento (claim)",
     "category": "Segurança · configuracao",
@@ -4857,6 +5194,25 @@
       "ClaimHelperService.validarClaims"
     ],
     "body": "LogChecklistAgendamento configuracao ClaimHelperService.validarClaims Consultar",
+    "status": "partial"
+  },
+  {
+    "id": "claim:logtecnico",
+    "title": "Permissão LogTecnico (claim)",
+    "category": "Segurança · Configuracao",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 1 usos · Ações: Consultar",
+    "tags": [
+      "LogTecnico",
+      "claim",
+      "Configuracao",
+      "Consultar"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "LogTecnico Configuracao SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Consultar",
     "status": "partial"
   },
   {
@@ -4939,25 +5295,6 @@
     "status": "partial"
   },
   {
-    "id": "claim:perfil",
-    "title": "Permissão Perfil (claim)",
-    "category": "Segurança · Logistica",
-    "kind": "spec",
-    "route": "/seguranca/claims",
-    "summary": "WEB: 0 usos · API: 1 usos · Ações: Consultar",
-    "tags": [
-      "Perfil",
-      "claim",
-      "Logistica",
-      "Consultar"
-    ],
-    "headings": [
-      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
-    ],
-    "body": "Perfil Logistica SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Consultar",
-    "status": "partial"
-  },
-  {
     "id": "claim:evento",
     "title": "Permissão Evento (claim)",
     "category": "Segurança · Logistica",
@@ -4974,6 +5311,25 @@
       "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
     ],
     "body": "Evento Logistica SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Adicionar",
+    "status": "partial"
+  },
+  {
+    "id": "claim:faixajanela",
+    "title": "Permissão FaixaJanela (claim)",
+    "category": "Segurança · Logistica",
+    "kind": "spec",
+    "route": "/seguranca/claims",
+    "summary": "WEB: 0 usos · API: 1 usos · Ações: Consultar",
+    "tags": [
+      "FaixaJanela",
+      "claim",
+      "Logistica",
+      "Consultar"
+    ],
+    "headings": [
+      "SmartZ.API RequireClaimPermission / ClaimPerfilAcesso"
+    ],
+    "body": "FaixaJanela Logistica SmartZ.API RequireClaimPermission / ClaimPerfilAcesso Consultar",
     "status": "partial"
   },
   {
@@ -5096,54 +5452,6 @@
     "body": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v1/Sefaz/consultar-nfe, POST /api/v1/Sefaz/consultar-cte. Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer. Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas. API/SmartZ.API/Endpoints/Documentos/SefazEndpoints.cs"
   },
   {
-    "id": "finding:FIND-API-NOAUTH-VAGOESENDPOINTS.IMPORTACAO",
-    "title": "[MEDIUM] VagoesEndpoints.Importacao: 1 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "category": "Segurança · Divergências",
-    "kind": "spec",
-    "route": "/seguranca/divergencias",
-    "summary": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /importar.",
-    "tags": [
-      "MEDIUM",
-      "Endpoint sem metadata explícita de autorização"
-    ],
-    "headings": [
-      "API/SmartZ.API/Endpoints/Frota/VagoesEndpoints.Importacao.cs"
-    ],
-    "body": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /importar. Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer. Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas. API/SmartZ.API/Endpoints/Frota/VagoesEndpoints.Importacao.cs"
-  },
-  {
-    "id": "finding:FIND-API-NOAUTH-CRIARSOLICITACAOFATURAMENTOSAPFERROVIARIOENDPOINTS",
-    "title": "[MEDIUM] CriarSolicitacaoFaturamentoSapFerroviarioEndpoints: 1 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "category": "Segurança · Divergências",
-    "kind": "spec",
-    "route": "/seguranca/divergencias",
-    "summary": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/solicitacoes.",
-    "tags": [
-      "MEDIUM",
-      "Endpoint sem metadata explícita de autorização"
-    ],
-    "headings": [
-      "API/SmartZ.API/Endpoints/Integracao/CriarSolicitacaoFaturamentoSapFerroviarioEndpoints.cs"
-    ],
-    "body": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/solicitacoes. Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer. Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas. API/SmartZ.API/Endpoints/Integracao/CriarSolicitacaoFaturamentoSapFerroviarioEndpoints.cs"
-  },
-  {
-    "id": "finding:FIND-API-NOAUTH-FATURAMENTOFERROVIARIODIAGNOSTICOENDPOINTS",
-    "title": "[MEDIUM] FaturamentoFerroviarioDiagnosticoEndpoints: 5 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "category": "Segurança · Divergências",
-    "kind": "spec",
-    "route": "/seguranca/divergencias",
-    "summary": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/solicitacoes/{id:guid}/ordens-venda/{envioId:guid}/reenviar, POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/solicitacoes/{id:guid}/ordens-venda/{envioId:guid}/conciliar, GET /api/v2/integracao/sap/faturamento-ferroviario-proprio/{operacaoId:guid}/diagnostico, GET /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/reenvio, POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/reenviar.",
-    "tags": [
-      "MEDIUM",
-      "Endpoint sem metadata explícita de autorização"
-    ],
-    "headings": [
-      "API/SmartZ.API/Endpoints/Integracao/FaturamentoFerroviarioDiagnosticoEndpoints.cs"
-    ],
-    "body": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/solicitacoes/{id:guid}/ordens-venda/{envioId:guid}/reenviar, POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/solicitacoes/{id:guid}/ordens-venda/{envioId:guid}/conciliar, GET /api/v2/integracao/sap/faturamento-ferroviario-proprio/{operacaoId:guid}/diagnostico, GET /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/reenvio, POST /api/v2/integracao/sap/faturamento-ferroviario-proprio/operacoes/{operacaoId:guid}/reenviar. Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer. Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas. API/SmartZ.API/Endpoints/Integracao/FaturamentoFerroviarioDiagnosticoEndpoints.cs"
-  },
-  {
     "id": "finding:FIND-API-NOAUTH-INTEGRAAGENDAMENTOENDPOINTS",
     "title": "[MEDIUM] IntegraAgendamentoEndpoints: 2 rota(s) sem RequireAuthorization/AllowAnonymous",
     "category": "Segurança · Divergências",
@@ -5176,22 +5484,6 @@
     "body": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v1/integracoes/blip/autoatendimento/agendamento/convites. Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer. Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas. API/SmartZ.API/Endpoints/Integracao/IntegracaoBlipAutoatendimentoEndpoints.cs"
   },
   {
-    "id": "finding:FIND-API-NOAUTH-INTEGRATAAENDPOINTS",
-    "title": "[MEDIUM] IntegraTAAEndpoints: 1 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "category": "Segurança · Divergências",
-    "kind": "spec",
-    "route": "/seguranca/divergencias",
-    "summary": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v1/IntegraTAA.",
-    "tags": [
-      "MEDIUM",
-      "Endpoint sem metadata explícita de autorização"
-    ],
-    "headings": [
-      "API/SmartZ.API/Endpoints/Integracao/IntegraTAAEndpoints.cs"
-    ],
-    "body": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: POST /api/v1/IntegraTAA. Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer. Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas. API/SmartZ.API/Endpoints/Integracao/IntegraTAAEndpoints.cs"
-  },
-  {
     "id": "finding:FIND-API-NOAUTH-AGENDAMENTOHISTORICOENDPOINTS",
     "title": "[MEDIUM] AgendamentoHistoricoEndpoints: 9 rota(s) sem RequireAuthorization/AllowAnonymous",
     "category": "Segurança · Divergências",
@@ -5222,22 +5514,6 @@
       "API/SmartZ.API/Endpoints/Logistica/AgendamentoEndpoints.cs"
     ],
     "body": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: GET /checklist/{agendamentoId:guid}, PUT /ValidarFluxoProcesso, GET /exportar-csv, POST /estabelecimento-metricas. Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer. Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas. API/SmartZ.API/Endpoints/Logistica/AgendamentoEndpoints.cs"
-  },
-  {
-    "id": "finding:FIND-API-NOAUTH-PARAMETROSSISTEMAENDPOINTS",
-    "title": "[MEDIUM] ParametrosSistemaEndpoints: 9 rota(s) sem RequireAuthorization/AllowAnonymous",
-    "category": "Segurança · Divergências",
-    "kind": "spec",
-    "route": "/seguranca/divergencias",
-    "summary": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: GET /api/v1/ParametroSistema, POST /api/v1/ParametroSistema/pesquisa, GET /api/v1/ParametroSistema/{id:guid}, GET /api/v1/ParametroSistema/{codigo}, POST /api/v1/ParametroSistema....",
-    "tags": [
-      "MEDIUM",
-      "Endpoint sem metadata explícita de autorização"
-    ],
-    "headings": [
-      "API/SmartZ.API/Endpoints/Sistema/ParametrosSistemaEndpoints.cs"
-    ],
-    "body": "Rotas observadas sem metadata declarativa de autenticação ou AllowAnonymous: GET /api/v1/ParametroSistema, POST /api/v1/ParametroSistema/pesquisa, GET /api/v1/ParametroSistema/{id:guid}, GET /api/v1/ParametroSistema/{codigo}, POST /api/v1/ParametroSistema.... Como não há FallbackPolicy configurada em AddAuthorization, rotas sem RequireAuthorization permanecem acessíveis sem autenticação Bearer. Revisar cada rota no ZELLA: adicionar .AllowAnonymous() para rotas intencionalmente públicas ou .RequireAuthorization()/.RequireClaimPermission() para operações protegidas. API/SmartZ.API/Endpoints/Sistema/ParametrosSistemaEndpoints.cs"
   },
   {
     "id": "finding:FIND-ROLE-JWT-MISMATCH",
@@ -5289,7 +5565,7 @@
   },
   {
     "id": "finding:FIND-MATRIX-WEB-ONLY",
-    "title": "[INFO] 46 claim(s) encontradas no WEB sem RequireClaimPermission direta correspondente na API",
+    "title": "[INFO] 4 claim(s) encontradas no WEB sem RequireClaimPermission direta correspondente na API",
     "category": "Segurança · Divergências",
     "kind": "spec",
     "route": "/seguranca/divergencias",
